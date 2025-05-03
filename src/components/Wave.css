@@ -1,0 +1,27 @@
+.wave {
+  position: absolute;
+  bottom: -5px;
+  height: 10px;
+  background: linear-gradient(45deg, transparent, transparent 45%, #0066ff 45%, #0066ff 55%, transparent 55%, transparent);
+  background-size: 20px 20px;
+  animation: wave 1s linear infinite;
+}
+
+.wave.left {
+  left: 0;
+  width: 240px; /* Adjust based on your content */
+}
+
+.wave.right {
+  right: 0;
+  width: 180px; /* Adjust based on your content */
+}
+
+@keyframes wave {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 20px 0;
+  }
+} 

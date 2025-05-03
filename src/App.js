@@ -1,0 +1,55 @@
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import GooeyNav from './components/GooeyNav';
+import Professional from './pages/Professional';
+import Personal from './pages/Personal';
+import Blogs from './pages/Blogs';
+import './App.css';
+
+// Import your logos - make sure to add these files to your assets folder
+import juliaLogo from './assets/julia-logo.png';
+import uwLogo from './assets/uw-logo.png';
+import linkedinIcon from './assets/linkedin.png';
+import githubIcon from './assets/github.png';
+
+function App() {
+  return (
+    <Router>
+      <div className="App">
+        <header className="header">
+          <div className="header-left">
+            <div className="logo-container">
+              <img src={juliaLogo} alt="Julia Logo" className="julia-logo" />
+              <img src={uwLogo} alt="UWaterloo Logo" className="uw-logo" />
+              <span className="subtitle">Software Engineering @ UWaterloo</span>
+            </div>
+          </div>
+
+          <GooeyNav />
+
+          <div className="header-right">
+            <div className="motto">Dream it? → Build it.</div>
+            <div className="social-links">
+              <a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer">
+                <img src={linkedinIcon} alt="LinkedIn" />
+              </a>
+              <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">
+                <img src={githubIcon} alt="GitHub" />
+              </a>
+            </div>
+          </div>
+        </header>
+        <div className="content-wrapper">
+          <Routes>
+            <Route path="/" element={<Professional />} />
+            <Route path="/personal" element={<Personal />} />
+            <Route path="/blogs" element={<Blogs />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </div>
+      </div>
+    </Router>
+  );
+}
+
+export default App;
