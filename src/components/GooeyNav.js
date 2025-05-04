@@ -10,15 +10,15 @@ const GooeyNav = () => {
   const filterRef = useRef(null);
   const textRef = useRef(null);
 
-  const items = [
-    { label: "Professional", path: "/" },
-    { label: "Personal", path: "/personal" },
-    { label: "Blogs", path: "/blogs" },
+  const navItems = [
+    { path: '/', label: 'Professional' },
+    { path: '/personal', label: 'Personal' },
+    { path: '/blogs', label: 'Blogs' }
   ];
 
   const [activeIndex, setActiveIndex] = useState(() => {
     const currentPath = location.pathname;
-    const index = items.findIndex(item => item.path === currentPath);
+    const index = navItems.findIndex(item => item.path === currentPath);
     return index >= 0 ? index : 0;
   });
 
@@ -97,34 +97,18 @@ const GooeyNav = () => {
     textRef.current.innerText = element.innerText;
   };
 
-  const handleClick = async (e, index, path) => {
-    e.preventDefault(); // Prevent default Link behavior
-    const liEl = e.currentTarget;
-    if (activeIndex === index) return;
-
-    setActiveIndex(index);
-    updateEffectPosition(liEl);
-
-    if (filterRef.current) {
-      const particles = filterRef.current.querySelectorAll(".particle");
-      particles.forEach((p) => filterRef.current.removeChild(p));
-      createParticles(filterRef.current);
+  const handleClick = (item) => {
+    if (item.external) {
+      window.open(item.href, '_blank', 'noopener,noreferrer');
+    } else {
+      navigate(item.path);
     }
-
-    if (textRef.current) {
-      textRef.current.classList.remove("active");
-      void textRef.current.offsetWidth;
-      textRef.current.classList.add("active");
-    }
-
-    // Use navigate instead of letting Link handle it
-    navigate(path);
   };
 
   // Update effect position on mount and route change
   useEffect(() => {
     const currentPath = location.pathname;
-    const index = items.findIndex(item => item.path === currentPath);
+    const index = navItems.findIndex(item => item.path === currentPath);
     if (index >= 0) {
       setActiveIndex(index);
       
@@ -167,13 +151,13 @@ const GooeyNav = () => {
     <div className="gooey-nav-container" ref={containerRef}>
       <nav>
         <ul ref={navRef}>
-          {items.map((item, index) => (
+          {navItems.map((item, index) => (
             <li
-              key={item.path}
+              key={item.label}
               className={activeIndex === index ? "active" : ""}
-              onClick={(e) => handleClick(e, index, item.path)}
+              onClick={() => handleClick(item)}
             >
-              <Link to={item.path}>{item.label}</Link>
+              {item.label}
             </li>
           ))}
         </ul>

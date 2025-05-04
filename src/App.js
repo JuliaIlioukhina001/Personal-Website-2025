@@ -4,6 +4,9 @@ import GooeyNav from './components/GooeyNav';
 import Professional from './pages/Professional';
 import Personal from './pages/Personal';
 import Blogs from './pages/Blogs';
+import TechStack from './components/TechStack';
+import CircleParticles from './components/CircleParticles';
+import HangingDecorations from './components/HangingDecorations';
 import './App.css';
 
 // Import your logos - make sure to add these files to your assets folder
@@ -11,6 +14,7 @@ import juliaLogo from './assets/julia-logo.png';
 import uwLogo from './assets/uw-logo.png';
 import linkedinIcon from './assets/linkedin.png';
 import githubIcon from './assets/github.png';
+import seWebringLogo from './assets/logo_bg_b.png';
 
 function App() {
   return (
@@ -36,10 +40,19 @@ function App() {
               <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">
                 <img src={githubIcon} alt="GitHub" />
               </a>
+              <a href="https://se-webring.xyz/" target="_blank" rel="noopener noreferrer">
+                <img src={seWebringLogo} alt="SE Webring" />
+              </a>
             </div>
           </div>
         </header>
-        <div className="content-wrapper">
+        
+        <TechStack />
+        
+        <CircleParticles />
+        <HangingDecorations />
+        
+        <div className="route-container">
           <Routes>
             <Route path="/" element={<Professional />} />
             <Route path="/personal" element={<Personal />} />

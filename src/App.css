@@ -16,7 +16,7 @@ body {
 .App {
   text-align: center;
   min-height: 100vh;
-  background: black;
+  background: transparent;
   position: relative;
   padding-top: 80px;
   overflow-x: hidden;
@@ -67,13 +67,13 @@ body {
   position: fixed;
   top: 0;
   z-index: 1000;
-  height: 80px;
+  height: 85px;
 }
 
 .header-left, .header-right {
   display: flex;
   align-items: flex-end;
-  height: 55px;
+  height: 60px;
   padding-bottom: 3px;
   position: relative;
   bottom: 0;
@@ -83,18 +83,19 @@ body {
   display: flex;
   align-items: flex-end;
   gap: 0;
-  height: 55px;
+  height: 60px;
   margin-left: 0;
 }
 
 .julia-logo {
-  height: 55px;
-  margin-right: -1.5rem;
+  height: 65px;
+  margin-right: -2rem;
+  transform: translateY(6px);
 }
 
 .uw-logo {
-  height: 50px;
-  margin-right: 0.25rem;
+  height: 55px;
+  margin-right: 0.1rem;
 }
 
 .subtitle, .motto, .social-links {
@@ -103,19 +104,22 @@ body {
 
 .subtitle {
   color: white;
-  font-size: 0.9rem;
+  font-size: 1.1rem;
   margin-left: 0;
   white-space: nowrap;
 }
 
 .header-right {
   margin-right: 1rem;
-  transform: translateY(8px);
+  transform: translateY(4px);
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 3px;
 }
 
 .motto {
   color: white;
-  font-size: 0.9rem;
+  font-size: 1.1rem;
   margin-right: 0.75rem;
   padding-bottom: 3px;
   line-height: 1;
@@ -150,6 +154,15 @@ body {
   filter: none;
 }
 
+/* Add specific styling for SE Webring logo */
+.social-links img[alt="SE Webring"] {
+  height: 48px;
+  width: 48px;
+  transform: translateY(3px);
+  margin-bottom: -3px;
+  margin-left: -2px;
+}
+
 .gooey-nav-container {
   margin: 0;
   padding: 0;
@@ -163,6 +176,7 @@ body {
   padding-bottom: 0;
   bottom: 3px;
   overflow: visible;
+  z-index: 1;
 }
 
 .gooey-nav-container nav {
@@ -176,6 +190,7 @@ body {
   padding-bottom: 3px;
   transform: translateY(8px);
   padding: 0.5rem;
+  font-size: 1.1rem;
 }
 
 .gooey-nav-container nav ul li {
@@ -191,3 +206,14 @@ body {
 .professional, .personal, .blogs {
   transition: opacity 0.3s ease;
 }
+
+/* Add these new styles */
+.route-container {
+  position: relative;
+  min-height: calc(100vh - 160px);
+  width: 100%;
+  background: transparent;
+  z-index: 0;
+}
+
+/* Wrap the Routes in App.js */

@@ -1,0 +1,113 @@
+.tech-stack {
+  width: 100%;
+  background: black;
+  padding: 0.5rem 0;
+  overflow: hidden;
+  position: fixed;
+  z-index: 1;
+  top: 123px;
+  left: 0;
+}
+
+.scroll-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+.scroll-content {
+  display: inline-flex;
+  animation: scroll 80s linear infinite;
+  white-space: nowrap;
+}
+
+/* Triple the items to ensure smooth looping */
+.scroll-content-inner {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.5rem;
+  padding: 0 1rem;
+}
+
+.tech-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4em 1em;
+  color: white;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 100vw;
+  margin: 0 0.5rem;
+}
+
+.tech-item:hover {
+  opacity: 1;
+}
+
+.tech-item img {
+  height: 24px;
+  width: 24px;
+  object-fit: contain;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Add gradient fade effect on edges */
+.tech-stack::before,
+.tech-stack::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 100px;
+  height: 100%;
+  z-index: 2; /* Back to original */
+}
+
+.tech-stack::before {
+  left: 0;
+  background: linear-gradient(to right, black, transparent);
+}
+
+.tech-stack::after {
+  right: 0;
+  background: linear-gradient(to left, black, transparent);
+}
+
+/* Add padding to the route container to account for fixed tech stack */
+.route-container {
+  padding-top: 90px;
+}
+
+/* Replace the existing line style */
+.tech-stack-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3);
+  z-index: 3;
+}
+
+.tech-stack-line.top {
+  top: 0;
+  z-index: 1001; /* Higher than header's z-index of 1000 */
+}
+
+.tech-stack-line:not(.top) {
+  bottom: 0;
+}
+
+/* Make sure the gradient doesn't cover the line */
+.tech-stack::after {
+  z-index: 2;
+}
+
+/* Remove the previous ::after style that was creating the line */ 

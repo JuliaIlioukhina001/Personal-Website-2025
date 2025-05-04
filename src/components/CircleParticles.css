@@ -1,0 +1,90 @@
+.circle-container {
+  position: fixed;
+  right: 30px;
+  top: 180px;
+  width: 260px;
+  height: 260px;
+  z-index: 2;
+  transform: translateX(-30px);
+}
+
+.metallic-circle {
+  width: 112%;
+  height: 112%;
+  object-fit: contain;
+  position: absolute;
+  z-index: 1;
+  left: -6%;
+  top: -2.5%;
+  pointer-events: none;
+}
+
+.particles-wrapper {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.particles-wrapper .particles-container {
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute;
+  inset: 0;
+  transform: translate(25%, 0);
+}
+
+.particles-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  animation: rotate 20s linear infinite;
+}
+
+.particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+.star {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: white;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  opacity: 0.8;
+}
+
+/* Position particles in a circle */
+.particle-0 { top: 50%; left: 0; }
+.particle-1 { top: 15%; left: 15%; }
+.particle-2 { top: 0; left: 50%; }
+.particle-3 { top: 15%; right: 15%; }
+.particle-4 { top: 50%; right: 0; }
+.particle-5 { bottom: 15%; right: 15%; }
+.particle-6 { bottom: 0; left: 50%; }
+.particle-7 { bottom: 15%; left: 15%; }
+.particle-8 { top: 30%; left: 30%; }
+.particle-9 { bottom: 30%; right: 30%; }
+
+/* Position stars */
+.star-0 { top: 20%; right: 10%; }
+.star-1 { top: 40%; left: 5%; }
+.star-2 { bottom: 30%; left: 15%; }
+.star-3 { bottom: 10%; right: 20%; }
+.star-4 { top: 60%; right: 5%; }
+.star-5 { top: 80%; left: 25%; }
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+} 

@@ -1,11 +1,15 @@
-.professional {
-  padding-top: 100px; /* Increase this value to ensure content is below the nav */
-  min-height: 100vh;
+/* Rename this to pages.css and move it to src/pages/pages.css */
+
+.page-container {
+  min-height: calc(100vh - 160px);
   background: black;
   color: white;
   width: 100%;
   position: relative;
   z-index: 1;
+  padding: 2rem;
+  opacity: 1;
+  transition: opacity 0.3s ease;
 }
 
 .section {

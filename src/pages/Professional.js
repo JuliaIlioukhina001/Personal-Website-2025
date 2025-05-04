@@ -1,6 +1,6 @@
 import React from 'react';
 import Carousel from '../components/Carousel';
-import './Professional.css';
+import './pages.css';
 
 const Professional = () => {
   const internships = [
@@ -53,7 +53,7 @@ const Professional = () => {
   ];
 
   return (
-    <div className="professional">
+    <div className="page-container">
       <section className="section internships">
         <h2>Internships</h2>
         <Carousel items={internships} />

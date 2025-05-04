@@ -16,15 +16,6 @@
   z-index: 1000;
 }
 
-.content-wrapper {
-  position: relative;
-  min-height: calc(100vh - 80px);
-  margin-top: 80px;
-  width: 100%;
-  overflow-x: hidden;
-  transition: opacity 0.3s ease;
-}
-
 .gooey-nav-container nav {
   display: flex;
   position: relative;
@@ -32,6 +23,7 @@
   background: rgba(0, 0, 0, 0.8);
   border-radius: 100vw;
   padding: 0.5rem;
+  z-index: 1;
 }
 
 .gooey-nav-container nav ul {
@@ -41,12 +33,13 @@
   padding: 0 0.5em;
   margin: 0;
   position: relative;
-  z-index: 3;
+  z-index: 2;
   color: white;
 }
 
 .gooey-nav-container nav ul li {
-  padding: 0.6em 1em;
+  padding: 0.4em 1em 0.3em;
+  margin-bottom: 4px;
   border-radius: 100vw;
   position: relative;
   cursor: pointer;
@@ -60,7 +53,10 @@
 }
 
 .gooey-nav-container nav ul li.active {
+  background: rgba(0, 0, 0, 0.3);
+  padding-bottom: 0.3em;
   color: black;
+  font-weight: normal;
 }
 
 .gooey-nav-container .effect {
