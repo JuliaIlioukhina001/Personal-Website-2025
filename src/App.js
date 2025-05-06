@@ -20,59 +20,61 @@ import seWebringLogo from './assets/logo_bg_b.png';
 
 function App() {
   return (
-    <Router>
-      <BlackBackground />
-      <ClickSpark
-        sparkColor='#fff'
-        sparkSize={10}
-        sparkRadius={15}
-        sparkCount={8}
-        duration={400}
-      >
-        <div className="App">
-          <header className="header">
-            <div className="header-left">
-              <div className="logo-container">
-                <img src={juliaLogo} alt="Julia Logo" className="julia-logo" />
-                <img src={uwLogo} alt="UWaterloo Logo" className="uw-logo" />
-                <span className="subtitle">Software Engineering @ UWaterloo</span>
+    <>
+      <Router>
+        <BlackBackground />
+        <ClickSpark
+          sparkColor='#fff'
+          sparkSize={10}
+          sparkRadius={15}
+          sparkCount={8}
+          duration={400}
+        >
+          <div className="App">
+            <header className="header">
+              <div className="header-left">
+                <div className="logo-container">
+                  <img src={juliaLogo} alt="Julia Logo" className="julia-logo" />
+                  <img src={uwLogo} alt="UWaterloo Logo" className="uw-logo" />
+                  <span className="subtitle">Software Engineering @ UWaterloo</span>
+                </div>
               </div>
-            </div>
 
-            <GooeyNav />
+              <GooeyNav />
 
-            <div className="header-right">
-              <div className="motto">Dream it? → Build it.</div>
-              <div className="social-links">
-                <a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer">
-                  <img src={linkedinIcon} alt="LinkedIn" />
-                </a>
-                <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">
-                  <img src={githubIcon} alt="GitHub" />
-                </a>
-                <a href="https://se-webring.xyz/" target="_blank" rel="noopener noreferrer">
-                  <img src={seWebringLogo} alt="SE Webring" />
-                </a>
+              <div className="header-right">
+                <div className="motto">Dream it? → Build it.</div>
+                <div className="social-links">
+                  <a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer">
+                    <img src={linkedinIcon} alt="LinkedIn" />
+                  </a>
+                  <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">
+                    <img src={githubIcon} alt="GitHub" />
+                  </a>
+                  <a href="https://se-webring.xyz/" target="_blank" rel="noopener noreferrer">
+                    <img src={seWebringLogo} alt="SE Webring" />
+                  </a>
+                </div>
               </div>
+            </header>
+            
+            <TechStack />
+            
+            <CircleParticles />
+            <HangingDecorations />
+            
+            <div className="route-container">
+              <Routes>
+                <Route path="/" element={<Professional />} />
+                <Route path="/personal" element={<Personal />} />
+                <Route path="/blogs" element={<Blogs />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
             </div>
-          </header>
-          
-          <TechStack />
-          
-          <CircleParticles />
-          <HangingDecorations />
-          
-          <div className="route-container">
-            <Routes>
-              <Route path="/" element={<Professional />} />
-              <Route path="/personal" element={<Personal />} />
-              <Route path="/blogs" element={<Blogs />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
           </div>
-        </div>
-      </ClickSpark>
-    </Router>
+        </ClickSpark>
+      </Router>
+    </>
   );
 }
 

@@ -1,43 +1,61 @@
 import React from 'react';
 import './ProjectSection.css';
 
+// Import images directly
+import faireImg from '../assets/faire.png';
+import jjImg from '../assets/j&j.png';
+import cloudClubImg from '../assets/CloudClub.png';
+import pokerImg from '../assets/poker.png';
+import rayTracerImg from '../assets/rayTracer.png';
+import compilerImg from '../assets/compiler.png';
+import octoprotectImg from '../assets/octoprotect.png';
+import soonImg from '../assets/soon.png';
+
 const ProjectSection = () => {
   const sections = {
     internships: [
       {
         title: "Faire",
         subtitle: "Software Engineering Intern",
-        description: "Recommendation System Feature, Latency Reductions, Impression/Context Providers, SDUI"
+        description: "Recommendation System Feature, Latency Reductions, Impression/Context Providers, SDUI",
+        image: faireImg
       },
       {
-        title: "Johnson & Johnson - Data + Backend",
-        description: "Backend for Snowflake data updating app, Batch frameworks for data ingestion, ML"
+        title: "Johnson & Johnson - Data + Backenddd",
+        description: "Backend for Snowflake data updating app, Batch frameworks for data ingestion, ML",
+        image: jjImg
       }
     ],
     projects: [
       {
         title: "AWS Cloud Club Founder",
-        description: "First one in North America, 400+ members"
+        description: "First one in North America, 400+ members",
+        image: cloudClubImg
       },
       {
         title: "CFR Poker Optimization",
-        description: "Recursive optimization, Nash equilibrium"
+        description: "Recursive optimization, Nash equilibrium",
+        image: pokerImg
       },
       {
         title: "RayTracer",
-        description: "Simulating light rays for image rendering"
+        description: "Simulating light rays for image rendering",
+        image: rayTracerImg
       },
       {
         title: "Compiler",
-        description: "Scala text to assembly"
+        description: "Scala text to assembly",
+        image: compilerImg
       },
       {
         title: "Octoproject",
-        description: "Bluetooth security for personal belongings"
+        description: "Bluetooth security for personal belongings",
+        image: octoprotectImg
       },
       {
         title: "Coming soon...",
-        description: ""
+        description: "",
+        image: soonImg
       }
     ],
     hackathons: [
@@ -102,9 +120,25 @@ const ProjectSection = () => {
           <div className="items-grid">
             {items.map((item, index) => (
               <div key={index} className="item">
-                <div className="placeholder-image"></div>
+                {sectionName === 'projects' ? (
+                  <div className="project-image-container">
+                    <img 
+                      src={item.image} 
+                      alt={item.title} 
+                      className="project-image"
+                    />
+                  </div>
+                ) : (
+                  <div className="company-image-container">
+                    <img 
+                      src={item.image} 
+                      alt={item.title} 
+                      className="company-image"
+                    />
+                  </div>
+                )}
                 <div className="item-content">
-                  <h3>{item.title}</h3>
+                  <h3>{item.title}{item.subtitle && ` - ${item.subtitle}`}</h3>
                   <p>{item.description}</p>
                 </div>
               </div>

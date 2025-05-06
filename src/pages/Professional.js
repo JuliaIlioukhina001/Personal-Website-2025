@@ -1,39 +1,53 @@
 import React from 'react';
 import './Professional.css';
+// Import the images from the assets folder
+import faireImage from '../assets/faire.png';
+import jjImage from '../assets/j&j.png';
+import awsImage from '../assets/CloudClub.png';
+import cfpImage from '../assets/poker.png';
+import raytracerImage from '../assets/rayTracer.png';
+import compilerImage from '../assets/compiler.png';
+import octoImage from '../assets/octoprotect.png';
 
 const Professional = () => {
   const sections = {
     internships: [
       {
-        title: "Faire",
-        subtitle: "Software Engineering Intern",
-        description: "Recommendation System Feature, Latency Reductions, Impression/Context Providers, SDUI"
+        title: "Faire - Software Engineering Intern",
+        description: "Recommendation System Feature, Latency Reductions, Impression/Context Providers, SDUI",
+        image: faireImage  // Use the imported image
       },
       {
         title: "Johnson & Johnson - Data + Backend",
-        description: "Backend for Snowflake data updating app, Recon frameworks for data ingestion, ML"
+        description: "Backend for Snowflake data updating app, Recon frameworks for data ingestion, ML",
+        image: jjImage  // Use the imported image
       }
     ],
     projects: [
       {
         title: "AWS Cloud Club Founder",
-        description: "First one in North America, 400+ members"
+        description: "First one in North America, 400+ members",
+        image: awsImage  // Add image property
       },
       {
         title: "CFR Poker Optimization",
-        description: "Recursive optimization, Nash equilibrium"
+        description: "Recursive optimization, Nash equilibrium",
+        image: cfpImage  // Add image property
       },
       {
         title: "RayTracer",
-        description: "Simulating light rays for image rendering"
+        description: "Simulating light rays for image rendering",
+        image: raytracerImage  // Add image property
       },
       {
         title: "Compiler",
-        description: "Scala - convert text to assembly"
+        description: "Scala - convert text to assembly",
+        image: compilerImage  // Add image property
       },
       {
         title: "Octoproject",
-        description: "Bluetooth security for personal belongings"
+        description: "Bluetooth security for personal belongings",
+        image: octoImage  // Add image property
       },
       {
         title: "Coming soon...",
@@ -100,19 +114,20 @@ const Professional = () => {
             <div className="items-grid">
               {items.map((item, index) => (
                 <div key={index} className="item">
-                  {item.title === "Faire" ? (
-                    <div className="logo-wrapper">
-                      <img src={require('../assets/faire.png')} alt="Faire" className="placeholder-image" />
-                    </div>
-                  ) : item.title === "Johnson & Johnson - Data + Backend" ? (
-                    <div className="logo-wrapper">
-                      <img src={require('../assets/j&j.png')} alt="Johnson & Johnson" className="placeholder-image" />
+                  {(sectionName === 'internships' || sectionName === 'projects') && item.image ? (
+                    <div className="company-image-container">
+                      <img 
+                        src={item.image}
+                        alt={item.title} 
+                        className="company-image"
+                      />
                     </div>
                   ) : (
                     <div className="placeholder-image"></div>
                   )}
                   <div className="item-content">
                     <h3>{item.title}</h3>
+                    {item.subtitle && <h4>{item.subtitle}</h4>}
                     <p>{item.description}</p>
                   </div>
                 </div>
