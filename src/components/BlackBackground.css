@@ -1,0 +1,16 @@
+.black-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 120px; /* Adjust this height to match where your horizontal white line is */
+  background-color: black;
+  z-index: 10; /* High enough to cover content but not navigation elements */
+  pointer-events: none; /* This allows clicks to pass through to elements below */
+} 
+
+/* If you want to add a hover effect to this component */
+.black-background:hover {
+  transform: scale(1.05); /* Enlarges by 5% on hover */
+  transition: transform 0.3s ease; /* Smooth transition */
+} 

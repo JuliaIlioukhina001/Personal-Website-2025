@@ -1,12 +1,13 @@
 .tech-stack {
+  position: fixed;
+  top: 100px;
+  left: 0;
   width: 100%;
+  z-index: 1002;
+  pointer-events: none;
   background: black;
   padding: 0.5rem 0;
   overflow: hidden;
-  position: fixed;
-  z-index: 1;
-  top: 123px;
-  left: 0;
 }
 
 .scroll-container {
@@ -68,7 +69,7 @@
   top: 0;
   width: 100px;
   height: 100%;
-  z-index: 2; /* Back to original */
+  z-index: 1003;
 }
 
 .tech-stack::before {
@@ -79,6 +80,7 @@
 .tech-stack::after {
   right: 0;
   background: linear-gradient(to left, black, transparent);
+  z-index: 1003;
 }
 
 /* Add padding to the route container to account for fixed tech stack */
@@ -93,12 +95,12 @@
   width: 100%;
   height: 1px;
   background: rgba(255, 255, 255, 0.3);
-  z-index: 3;
+  z-index: 1004;
 }
 
 .tech-stack-line.top {
   top: 0;
-  z-index: 1001; /* Higher than header's z-index of 1000 */
+  z-index: 1004;
 }
 
 .tech-stack-line:not(.top) {
@@ -107,7 +109,20 @@
 
 /* Make sure the gradient doesn't cover the line */
 .tech-stack::after {
-  z-index: 2;
+  z-index: 1003;
 }
 
-/* Remove the previous ::after style that was creating the line */ 
+/* Remove the previous ::after style that was creating the line */
+
+/* Adjust the position of the tech stack container */
+.tech-stack-container {
+  position: fixed;
+  right: 60px; /* Increase this value to move left (e.g., from 40px to 60px) */
+  top: 135px; /* Decrease this value to move up (e.g., from 150px to 135px) */
+  z-index: 1;
+}
+
+/* If there are specific styles for the stars inside the wheel, adjust those too */
+.tech-item {
+  /* Keep the same relative positioning within the wheel */
+} 

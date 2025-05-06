@@ -1,73 +1,126 @@
 import React from 'react';
-import Carousel from '../components/Carousel';
-import './pages.css';
+import './Professional.css';
 
 const Professional = () => {
-  const internships = [
-    {
-      title: "Faire - Software Engineering (2023)",
-      description: "Recommendation System Feature, Latency Reductions, Impression/Content Providers, SDUI",
-      image: "https://placehold.co/600x400?text=Faire"
-    },
-    {
-      title: "Johnson & Johnson - Data + Backend (2024)",
-      description: "Backend for Snowflake data updating app, Recon frameworks for data ingestion, ML",
-      image: "https://placehold.co/600x400?text=J%26J"
-    }
-  ];
-
-  const projects = [
-    {
-      title: "AWS Cloud Club Founder",
-      description: "First one in North America, 400+ members",
-      image: "https://placehold.co/600x400?text=AWS+Club"
-    },
-    {
-      title: "CFR Poker Optimization",
-      description: "Recursive optimization, Nash equilibrium",
-      image: "https://placehold.co/600x400?text=Poker"
-    },
-    {
-      title: "RayTracer",
-      description: "Simulating light rays for image rendering",
-      image: "https://placehold.co/600x400?text=RayTracer"
-    }
-  ];
-
-  const hackathons = [
-    {
-      title: "Technovax (WINNER)",
-      description: "Gamified stock investments",
-      image: "https://placehold.co/600x400?text=Technovax"
-    },
-    {
-      title: "Hack MIT",
-      description: "Mood adaptive VR environment",
-      image: "https://placehold.co/600x400?text=HackMIT"
-    },
-    {
-      title: "SheHacks (WINNER)",
-      description: "Squid Games for studying",
-      image: "https://placehold.co/600x400?text=SheHacks"
-    }
-  ];
+  const sections = {
+    internships: [
+      {
+        title: "Faire",
+        subtitle: "Software Engineering Intern",
+        description: "Recommendation System Feature, Latency Reductions, Impression/Context Providers, SDUI"
+      },
+      {
+        title: "Johnson & Johnson - Data + Backend",
+        description: "Backend for Snowflake data updating app, Recon frameworks for data ingestion, ML"
+      }
+    ],
+    projects: [
+      {
+        title: "AWS Cloud Club Founder",
+        description: "First one in North America, 400+ members"
+      },
+      {
+        title: "CFR Poker Optimization",
+        description: "Recursive optimization, Nash equilibrium"
+      },
+      {
+        title: "RayTracer",
+        description: "Simulating light rays for image rendering"
+      },
+      {
+        title: "Compiler",
+        description: "Scala - convert text to assembly"
+      },
+      {
+        title: "Octoproject",
+        description: "Bluetooth security for personal belongings"
+      },
+      {
+        title: "Coming soon...",
+        description: ""
+      }
+    ],
+    hackathons: [
+      {
+        title: "Technova (WINNER)",
+        description: "Gamified stock investments"
+      },
+      {
+        title: "HackMIT",
+        description: "Mood adaptive VR environment"
+      },
+      {
+        title: "SheHacks (WINNER)",
+        description: "Squid Games for studying"
+      },
+      {
+        title: "Hack the North",
+        description: "Home security discord bot"
+      },
+      {
+        title: "Web3Apps (WINNER)",
+        description: "Social media...redefined"
+      },
+      {
+        title: "HawkHacks",
+        description: "Computer vision water intake tracker"
+      }
+    ],
+    conferences: [
+      {
+        title: "Susquehanna Discovery",
+      },
+      {
+        title: "Citadel Boundless",
+      },
+      {
+        title: "Jane Street WISE & WISE Reunion",
+      },
+      {
+        title: "Grace Hopper",
+      },
+      {
+        title: "Harvard WeCode",
+      },
+      {
+        title: "OpenAI Leadership Exchange",
+      }
+    ]
+  };
 
   return (
-    <div className="page-container">
-      <section className="section internships">
-        <h2>Internships</h2>
-        <Carousel items={internships} />
-      </section>
-
-      <section className="section projects">
-        <h2>Projects</h2>
-        <Carousel items={projects} />
-      </section>
-
-      <section className="section hackathons">
-        <h2>Hackathons</h2>
-        <Carousel items={hackathons} />
-      </section>
+    <div className="professional">
+      <div className="sections-container">
+        {Object.entries(sections).map(([sectionName, items], index) => (
+          <section 
+            key={sectionName} 
+            className={`section ${sectionName === 'hackathons' || sectionName === 'conferences' ? 'compact-section' : ''}`}
+          >
+            <h2>{sectionName.charAt(0).toUpperCase() + sectionName.slice(1)}</h2>
+            <div className="items-grid">
+              {items.map((item, index) => (
+                <div key={index} className="item">
+                  {item.title === "Faire" ? (
+                    <div className="logo-wrapper">
+                      <img src={require('../assets/faire.png')} alt="Faire" className="placeholder-image" />
+                    </div>
+                  ) : item.title === "Johnson & Johnson - Data + Backend" ? (
+                    <div className="logo-wrapper">
+                      <img src={require('../assets/j&j.png')} alt="Johnson & Johnson" className="placeholder-image" />
+                    </div>
+                  ) : (
+                    <div className="placeholder-image"></div>
+                  )}
+                  <div className="item-content">
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
     </div>
   );
 };

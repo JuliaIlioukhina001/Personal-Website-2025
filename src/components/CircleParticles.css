@@ -1,7 +1,7 @@
 .circle-container {
-  position: fixed;
-  right: 30px;
-  top: 180px;
+  position: absolute;
+  right: 40px;
+  top: 172px;
   width: 260px;
   height: 260px;
   z-index: 2;
