@@ -1,11 +1,37 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import './CircleParticles.css';
 import circleImg from '../assets/circle.png';
 import Particles from './Particles';
 
 const CircleParticles = () => {
+  const location = useLocation();
+  const [isVisible, setIsVisible] = useState(location.pathname !== '/personal');
+  const [isLoaded, setIsLoaded] = useState(false);
+  
+  // Handle route changes with smooth transitions
+  useEffect(() => {
+    if (location.pathname === '/personal') {
+      // Fade out when navigating to personal page
+      setIsVisible(false);
+      // Don't unmount immediately, wait for fade out
+      // The component will still be in DOM but invisible
+    } else {
+      // Make visible when navigating to other pages
+      setIsVisible(true);
+    }
+  }, [location.pathname]);
+  
+  // Handle image loading
+  useEffect(() => {
+    const img = new Image();
+    img.src = circleImg;
+    img.onload = () => setIsLoaded(true);
+  }, []);
+  
+  // Always render the component, but control visibility with CSS
   return (
-    <div className="circle-container">
+    <div className={`circle-container ${isVisible ? 'visible' : 'hidden'} ${isLoaded ? 'loaded' : ''}`}>
       <img src={circleImg} alt="Metallic Circle" className="metallic-circle" />
       <div className="particles-wrapper">
         <Particles

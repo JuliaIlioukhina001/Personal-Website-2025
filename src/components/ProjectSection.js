@@ -28,7 +28,7 @@ const ProjectSection = () => {
     ],
     projects: [
       {
-        title: "AWS Cloud Club Founder",
+        title: "AWSw Cloud Club Founder",
         description: "First one in North America, 400+ members",
         image: cloudClubImg
       },
@@ -51,11 +51,6 @@ const ProjectSection = () => {
         title: "Octoproject",
         description: "Bluetooth security for personal belongings",
         image: octoprotectImg
-      },
-      {
-        title: "Coming soon...",
-        description: "",
-        image: soonImg
       }
     ],
     hackathons: [

@@ -13,7 +13,6 @@ const GooeyNav = () => {
   const navItems = [
     { path: '/', label: 'Professional' },
     { path: '/personal', label: 'Personal' },
-    { path: '/blogs', label: 'Blogs' }
   ];
 
   const [activeIndex, setActiveIndex] = useState(() => {

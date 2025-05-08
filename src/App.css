@@ -61,7 +61,6 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  padding: 0.5rem 2rem;
   background: black;
   width: 100%;
   position: fixed;
@@ -70,13 +69,21 @@ body {
   height: 85px;
 }
 
-.header-left, .header-right {
+.header-left {
   display: flex;
   align-items: flex-end;
   height: 60px;
   padding-bottom: 3px;
   position: relative;
   bottom: 0;
+}
+
+.header-right {
+  margin-right: 1rem;
+  transform: translateY(4px);
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 3px;
 }
 
 .logo-container {
@@ -98,10 +105,6 @@ body {
   margin-right: 0.1rem;
 }
 
-.subtitle, .motto, .social-links {
-  padding-bottom: 0;
-}
-
 .subtitle {
   color: white;
   font-size: 1.1rem;
@@ -109,12 +112,8 @@ body {
   white-space: nowrap;
 }
 
-.header-right {
-  margin-right: 1rem;
-  transform: translateY(4px);
-  display: flex;
-  align-items: flex-end;
-  padding-bottom: 3px;
+.motto, .social-links {
+  padding-bottom: 0;
 }
 
 .motto {
@@ -203,7 +202,7 @@ body {
   padding: 0.5rem;
 }
 
-.professional, .personal, .blogs {
+.professional, .personal {
   transition: opacity 0.3s ease;
 }
 

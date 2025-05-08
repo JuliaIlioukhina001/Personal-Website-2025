@@ -11,7 +11,6 @@ const Navbar = () => {
   const navItems = [
     { path: '/', label: 'Professional' },
     { path: '/personal', label: 'Personal' },
-    { path: '/blogs', label: 'Blogs' },
   ];
 
   useEffect(() => {

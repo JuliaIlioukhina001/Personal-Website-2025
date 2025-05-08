@@ -1,6 +1,6 @@
 .hanging-decorations {
   position: fixed;
-  right: 340px; /* Move more to the left */
+  right: 320px; /* Move more to the left */
   top: 130px; /* Moved up from 153px to 143px */
   display: flex;
   gap: 8px; /* Reduced from 12px */
@@ -52,4 +52,10 @@
   50% { transform: rotate(-15deg); }
   75% { transform: rotate(10deg); }
   100% { transform: rotate(0deg); }
+}
+
+/* Check if there are any fixed stars defined here */
+.hanging-decorations::before,
+.hanging-decorations::after {
+  display: none; /* Remove any fixed decorations */
 } 

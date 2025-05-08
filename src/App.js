@@ -3,12 +3,13 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import GooeyNav from './components/GooeyNav';
 import Professional from './pages/Professional';
 import Personal from './pages/Personal';
-import Blogs from './pages/Blogs';
 import TechStack from './components/TechStack';
 import CircleParticles from './components/CircleParticles';
 import HangingDecorations from './components/HangingDecorations';
 import ClickSpark from './components/ClickSpark';
 import BlackBackground from './components/BlackBackground';
+import Footer from './components/Footer';
+import MinWidthWarning from './components/MinWidthWarning';
 import './App.css';
 
 // Import your logos - make sure to add these files to your assets folder
@@ -22,6 +23,7 @@ function App() {
   return (
     <>
       <Router>
+        <MinWidthWarning />
         <BlackBackground />
         <ClickSpark
           sparkColor='#fff'
@@ -45,10 +47,10 @@ function App() {
               <div className="header-right">
                 <div className="motto">Dream it? → Build it.</div>
                 <div className="social-links">
-                  <a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer">
+                  <a href="https://www.linkedin.com/in/julia-ilioukhina/" target="_blank" rel="noopener noreferrer">
                     <img src={linkedinIcon} alt="LinkedIn" />
                   </a>
-                  <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">
+                  <a href="https://github.com/juliailioukhina001" target="_blank" rel="noopener noreferrer">
                     <img src={githubIcon} alt="GitHub" />
                   </a>
                   <a href="https://se-webring.xyz/" target="_blank" rel="noopener noreferrer">
@@ -67,10 +69,12 @@ function App() {
               <Routes>
                 <Route path="/" element={<Professional />} />
                 <Route path="/personal" element={<Personal />} />
-                <Route path="/blogs" element={<Blogs />} />
+                
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </div>
+            
+            <Footer />
           </div>
         </ClickSpark>
       </Router>

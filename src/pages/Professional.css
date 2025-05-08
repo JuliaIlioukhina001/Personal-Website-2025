@@ -34,10 +34,12 @@
   max-width: 96.5%;
   margin-left: auto;
   margin-right: auto;
+  display: flex;
+  flex-direction: column;
 }
 
 .section:not(:first-child) {
-  margin-top: -85px;
+  margin-top: 0 !important;
 }
 
 .item {
@@ -139,12 +141,12 @@
 
 /* Adjust spacing between sections with fewer rows */
 .section:not(:first-child) {
-  margin-top: -85px;
+  margin-top: 0 !important;
 }
 
 /* Add specific styling for compact sections */
 .compact-section {
-  margin-top: -100px !important;
+  margin-top: 0 !important;
 }
 
 .items-grid {
@@ -189,15 +191,758 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 5px;
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: white;
   border: 2px solid white;
   border-radius: 4px;
+  overflow: hidden;
 }
 
 .company-image {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  padding: 8px;
+  object-fit: cover;
+  padding: 0;
   box-sizing: border-box;
+}
+
+/* Direct targeting of the Projects heading to move it up */
+.section.projects-section h2,
+h2:contains("Projects") {
+  margin-top: -50px !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* Move the projects section up significantly */
+.section.projects-section {
+  transform: translateY(-80px) !important; /* Use transform instead of margin */
+  padding-top: 0 !important;
+}
+
+/* Move everything below projects up by the same amount */
+.section.open-source-section,
+.section.talks-section,
+.section.publications-section,
+.section.hackathons-section,
+.section.conferences-section {
+  transform: translateY(-80px) !important; /* Use transform instead of margin */
+}
+
+/* Add a specific class to the Projects heading in the HTML if possible */
+.projects-heading {
+  margin-top: -10px !important;
+}
+
+/* Reset all previous attempts */
+.section.projects-section,
+.section.open-source-section,
+.section.talks-section,
+.section.publications-section,
+.section.hackathons-section,
+.section.conferences-section {
+  margin-top: -85px; /* Reset to default */
+  transform: none; /* Remove any transforms */
+  position: static; /* Reset position */
+  z-index: auto; /* Reset z-index */
+}
+
+/* New approach: target the sections container */
+.sections-container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Target the projects section specifically */
+.sections-container > .section.projects-section {
+  margin-top: 60px !important;
+}
+
+/* Target all sections after projects */
+.sections-container > .section.projects-section ~ .section {
+  margin-top: 30px !important;
+}
+
+/* Target the internships section to create more space */
+.section.internships-section {
+  margin-top: 0;
+}
+
+/* Clean up the Professional.css file */
+
+/* Remove all previous conflicting rules */
+.section.projects-section,
+.section.open-source-section,
+.section.talks-section,
+.section.publications-section,
+.section.hackathons-section,
+.section.conferences-section {
+  transform: none;
+  position: static;
+  z-index: auto;
+}
+
+/* Simple approach to move projects section up */
+.section.projects-section {
+  margin-top: 60px !important;
+}
+
+/* Move sections below projects up */
+.section.open-source-section,
+.section.talks-section,
+.section.publications-section,
+.section.hackathons-section,
+.section.conferences-section {
+  margin-top: 30px !important;
+}
+
+/* Remove invalid selectors */
+h2:contains("Projects") {
+  display: none;
+}
+
+/* Clean solution for Professional.css */
+
+/* Reset all previous styles to avoid conflicts */
+.professional * {
+  transform: none !important;
+}
+
+/* Target sections directly based on their order in the component */
+.sections-container section:nth-child(1) {
+  /* Internships section - default spacing */
+  margin-bottom: -30px !important;
+}
+
+.sections-container section:nth-child(2) {
+  /* Projects section - move up */
+  margin-top: -40px !important;
+}
+
+.sections-container section:nth-child(3),
+.sections-container section:nth-child(4) {
+  /* Hackathons and Conferences sections - move up */
+  margin-top: -100px !important;
+}
+
+/* Adjust spacing for projects section and below */
+.section.projects-section {
+  margin-top: 20px !important; /* Move projects down */
+}
+
+/* Adjust spacing for sections below projects */
+.section.hackathons-section,
+.section.conferences-section {
+  margin-top: -60px !important; /* Less negative margin to move down */
+}
+
+/* Reset any transform properties that might be affecting layout */
+.professional * {
+  transform: none;
+}
+
+/* Override any other conflicting styles */
+.sections-container > .section,
+.sections-container > .section ~ .section,
+.sections-container section:nth-child(n) {
+  margin-top: initial !important; /* Reset all nth-child rules */
+}
+
+/* Re-apply our specific rules with adjusted values */
+.sections-container > .section.projects-section {
+  margin-top: 70px !important; /* Slightly more space after internships */
+}
+
+.sections-container > .section.hackathons-section {
+  margin-top: 15px !important; /* Less space after projects */
+}
+
+.sections-container > .section.conferences-section {
+  margin-top: 15px !important; /* Less space after hackathons */
+}
+
+/* Make sure these rules take precedence */
+.section.projects-section {
+  margin-top: 70px !important;
+}
+
+.section.hackathons-section {
+  margin-top: 15px !important;
+}
+
+.section.conferences-section {
+  margin-top: 15px !important;
+}
+
+/* Fine-tune section spacing - bring hackathons much closer to projects */
+
+/* Make sure these rules take precedence */
+.section.projects-section {
+  margin-top: 70px !important; /* Keep projects where it is */
+}
+
+.section.hackathons-section {
+  margin-top: -40px !important; /* Bring hackathons up much more */
+}
+
+.section.conferences-section {
+  margin-top: -10px !important; /* Keep conferences where it is relative to hackathons */
+}
+
+/* Also apply to the container selectors for extra specificity */
+.sections-container > .section.projects-section {
+  margin-top: 70px !important; /* Keep projects where it is */
+}
+
+.sections-container > .section.hackathons-section {
+  margin-top: -40px !important; /* Bring hackathons up much more */
+}
+
+.sections-container > .section.conferences-section {
+  margin-top: -10px !important; /* Keep conferences where it is relative to hackathons */
+}
+
+/* Clean slate approach - remove all previous spacing rules */
+
+/* First, reset all section margins */
+.section,
+.section.projects-section,
+.section.hackathons-section,
+.section.conferences-section,
+.sections-container > .section,
+.sections-container section:nth-child(n) {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  transform: none !important;
+  position: static !important;
+  z-index: auto !important;
+}
+
+/* Then apply our specific spacing rules */
+.section.internships-section {
+  margin-top: 0 !important;
+}
+
+.section.projects-section {
+  margin-top: 70px !important;
+}
+
+.section.hackathons-section {
+  margin-top: -40px !important;
+}
+
+.section.conferences-section {
+  margin-top: -10px !important;
+}
+
+/* Remove the compact-section rule that might be causing issues */
+.compact-section {
+  margin-top: 0 !important;
+}
+
+/* Remove any nth-child rules that might be interfering */
+.sections-container section:nth-child(n) {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Re-apply our specific rules with !important to override everything else */
+.section.projects-section {
+  margin-top: 70px !important;
+}
+
+.section.hackathons-section {
+  margin-top: -40px !important;
+}
+
+.section.conferences-section {
+  margin-top: -10px !important;
+}
+
+/* Clean slate approach - final adjustment to bring all sections close together */
+
+/* First, reset all section margins */
+.section,
+.section.projects-section,
+.section.hackathons-section,
+.section.conferences-section,
+.sections-container > .section,
+.sections-container section:nth-child(n) {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  transform: none !important;
+  position: static !important;
+  z-index: auto !important;
+}
+
+/* Then apply our specific spacing rules with minimal spacing */
+.section.internships-section {
+  margin-top: 0 !important;
+}
+
+.section.projects-section {
+  margin-top: 20px !important; /* Reduced from 70px to 20px */
+}
+
+.section.hackathons-section {
+  margin-top: 20px !important; /* Changed from -40px to 20px */
+}
+
+.section.conferences-section {
+  margin-top: 20px !important; /* Changed from -10px to 20px */
+}
+
+/* Apply the same rules with higher specificity */
+.sections-container > .section.projects-section {
+  margin-top: 20px !important;
+}
+
+.sections-container > .section.hackathons-section {
+  margin-top: 20px !important;
+}
+
+.sections-container > .section.conferences-section {
+  margin-top: 20px !important;
+}
+
+/* Final adjustment - bring sections extremely close together */
+
+/* First, reset all section margins */
+.section,
+.section.projects-section,
+.section.hackathons-section,
+.section.conferences-section,
+.sections-container > .section,
+.sections-container section:nth-child(n) {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  transform: none !important;
+  position: static !important;
+  z-index: auto !important;
+  padding-bottom: 0.5rem !important; /* Reduce padding */
+}
+
+/* Then apply our specific spacing rules with minimal spacing */
+.section.internships-section {
+  margin-top: 0 !important;
+}
+
+.section.projects-section {
+  margin-top: 5px !important; /* Reduced from 20px to 5px */
+}
+
+.section.hackathons-section {
+  margin-top: 5px !important; /* Reduced from 20px to 5px */
+}
+
+.section.conferences-section {
+  margin-top: 5px !important; /* Reduced from 20px to 5px */
+}
+
+/* Apply the same rules with higher specificity */
+.sections-container > .section.projects-section {
+  margin-top: 5px !important;
+}
+
+.sections-container > .section.hackathons-section {
+  margin-top: 5px !important;
+}
+
+.sections-container > .section.conferences-section {
+  margin-top: 5px !important;
+}
+
+/* Ultimate close spacing - bring sections extremely tight together */
+
+/* First, reset all section margins and padding */
+.section,
+.section.projects-section,
+.section.hackathons-section,
+.section.conferences-section,
+.sections-container > .section,
+.sections-container section:nth-child(n) {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  transform: none !important;
+  position: static !important;
+  z-index: auto !important;
+  padding-bottom: 0 !important; /* Remove padding completely */
+  padding-top: 0 !important; /* Remove padding completely */
+}
+
+/* Then apply our specific spacing rules with minimal spacing */
+.section.internships-section {
+  margin-top: 0 !important;
+}
+
+.section.projects-section {
+  margin-top: 0 !important; /* No space between internships and projects */
+}
+
+.section.hackathons-section {
+  margin-top: -10px !important; /* Negative margin to overlap with projects */
+}
+
+.section.conferences-section {
+  margin-top: -10px !important; /* Negative margin to overlap with hackathons */
+}
+
+/* Apply the same rules with higher specificity */
+.sections-container > .section.projects-section {
+  margin-top: 0 !important;
+}
+
+.sections-container > .section.hackathons-section {
+  margin-top: -10px !important;
+}
+
+.sections-container > .section.conferences-section {
+  margin-top: -10px !important;
+}
+
+/* Reduce space between section headings and content */
+.section h2 {
+  margin-bottom: -5px !important;
+  padding-bottom: 0 !important;
+}
+
+/* Final perfect spacing adjustment */
+
+/* First, reset all section margins and padding */
+.section,
+.section.projects-section,
+.section.hackathons-section,
+.section.conferences-section,
+.sections-container > .section,
+.sections-container section:nth-child(n) {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  transform: none !important;
+  position: static !important;
+  z-index: auto !important;
+  padding-bottom: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Restore internships to original position */
+.section.internships-section {
+  margin-top: 0 !important;
+  padding-bottom: 1rem !important; /* Add some padding back */
+}
+
+/* Add small gap between section titles and content */
+.section h2 {
+  margin-bottom: 10px !important; /* Space between title and content */
+  padding-bottom: 0 !important;
+}
+
+/* Adjust projects to be closer to internships but with some space */
+.section.projects-section {
+  margin-top: -15px !important; /* Negative margin to move up closer to internships */
+}
+
+/* Bring hackathons much closer to projects */
+.section.hackathons-section {
+  margin-top: -25px !important; /* More negative margin to bring closer to projects */
+}
+
+/* Bring conferences much closer to hackathons */
+.section.conferences-section {
+  margin-top: -25px !important; /* More negative margin to bring closer to hackathons */
+}
+
+/* Apply the same rules with higher specificity */
+.sections-container > .section.projects-section {
+  margin-top: -15px !important;
+}
+
+.sections-container > .section.hackathons-section {
+  margin-top: -25px !important;
+}
+
+.sections-container > .section.conferences-section {
+  margin-top: -25px !important;
+}
+
+/* Ensure items grid has proper spacing from title */
+.items-grid {
+  margin-top: 10px !important;
+}
+
+/* Final perfect spacing adjustment - version 2 */
+
+/* Bring hackathons and conferences up even more */
+.section.hackathons-section {
+  margin-top: -45px !important; /* Increased negative margin from -25px to -45px */
+}
+
+.section.conferences-section {
+  margin-top: -45px !important; /* Increased negative margin from -25px to -45px */
+}
+
+/* Apply the same rules with higher specificity */
+.sections-container > .section.hackathons-section {
+  margin-top: -45px !important; /* Increased negative margin from -25px to -45px */
+}
+
+.sections-container > .section.conferences-section {
+  margin-top: -45px !important; /* Increased negative margin from -25px to -45px */
+}
+
+/* Final perfect spacing adjustment - version 3 */
+
+/* Add padding to top of internships */
+.section.internships-section {
+  margin-top: 0 !important;
+  padding-top: 20px !important; /* Add padding to top of internships */
+  padding-bottom: 1rem !important;
+}
+
+/* Make even more aggressive negative margins for hackathons and conferences */
+.section.hackathons-section {
+  margin-top: -70px !important; /* Much more negative margin */
+}
+
+.section.conferences-section {
+  margin-top: -70px !important; /* Much more negative margin */
+}
+
+/* Apply the same rules with higher specificity */
+.sections-container > .section.hackathons-section {
+  margin-top: -70px !important; /* Much more negative margin */
+}
+
+.sections-container > .section.conferences-section {
+  margin-top: -70px !important; /* Much more negative margin */
+}
+
+/* Force these rules to take precedence over all others */
+.section.hackathons-section,
+.section.conferences-section,
+.sections-container > .section.hackathons-section,
+.sections-container > .section.conferences-section {
+  margin-top: -70px !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* Final extreme spacing adjustment - version 4 */
+
+/* Make the most aggressive negative margins possible for hackathons and conferences */
+.section.hackathons-section {
+  margin-top: -120px !important; /* Extremely negative margin */
+  padding-top: 0 !important;
+}
+
+.section.conferences-section {
+  margin-top: -120px !important; /* Extremely negative margin */
+  padding-top: 0 !important;
+}
+
+/* Apply with maximum specificity */
+.sections-container > .section.hackathons-section {
+  margin-top: -120px !important; /* Extremely negative margin */
+}
+
+.sections-container > .section.conferences-section {
+  margin-top: -120px !important; /* Extremely negative margin */
+}
+
+/* Force these rules to take absolute precedence */
+.section.hackathons-section,
+.section.conferences-section,
+.sections-container > .section.hackathons-section,
+.sections-container > .section.conferences-section,
+body .section.hackathons-section,
+body .section.conferences-section {
+  margin-top: -120px !important;
+  position: relative !important;
+  z-index: 20 !important;
+}
+
+/* Reduce the height of section titles to bring content closer */
+.section.hackathons-section h2,
+.section.conferences-section h2 {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  line-height: 1 !important;
+}
+
+/* Nuclear option - completely reset and rebuild the layout */
+
+/* First, let's add an !important style tag to the head of the document */
+@import url('data:text/css;charset=utf-8,');
+
+/* Reset everything with the highest specificity possible */
+html body .professional .sections-container .section,
+html body .professional .sections-container .section.projects-section,
+html body .professional .sections-container .section.hackathons-section,
+html body .professional .sections-container .section.conferences-section {
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  position: static !important;
+  z-index: auto !important;
+}
+
+/* Add spacing for internships - move down from top */
+html body .professional .sections-container .section.internships-section {
+  padding-top: 40px !important; /* Increased from 20px to 40px to avoid horizontal line */
+  padding-bottom: 10px !important; /* Reduced from 20px to 10px */
+  margin-bottom: 0 !important;
+}
+
+/* Projects section - smaller gap after internships */
+html body .professional .sections-container .section.projects-section {
+  margin-top: 10px !important; /* Reduced from 20px to 10px */
+  padding-bottom: 10px !important; /* Reduced from 20px to 10px */
+}
+
+/* Hackathons - smaller gap after projects */
+html body .professional .sections-container .section.hackathons-section {
+  margin-top: 10px !important; /* Reduced from 20px to 10px */
+  padding-bottom: 10px !important; /* Reduced from 20px to 10px */
+  position: relative !important;
+  z-index: 30 !important;
+}
+
+/* Conferences - smaller gap after hackathons */
+html body .professional .sections-container .section.conferences-section {
+  margin-top: 10px !important; /* Reduced from 20px to 10px */
+  padding-bottom: 10px !important; /* Reduced from 20px to 10px */
+  position: relative !important;
+  z-index: 30 !important;
+}
+
+/* Ensure section titles have minimal spacing */
+html body .professional .sections-container .section h2 {
+  margin: 0 0 5px 0 !important; /* Reduced from 10px to 5px */
+  padding: 0 !important;
+  line-height: 1.2 !important;
+  font-size: 1.25rem !important;
+}
+
+/* Ensure items grid has minimal spacing */
+html body .professional .sections-container .section .items-grid {
+  margin-top: 5px !important; /* Reduced from 10px to 5px */
+  margin-bottom: 0 !important;
+}
+
+/* Final spacing adjustment - ultra-compact layout */
+
+/* Reset everything with the highest specificity possible */
+html body .professional .sections-container .section,
+html body .professional .sections-container .section.projects-section,
+html body .professional .sections-container .section.hackathons-section,
+html body .professional .sections-container .section.conferences-section {
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  position: static !important;
+  z-index: auto !important;
+}
+
+/* Add spacing for internships - move down from top */
+html body .professional .sections-container .section.internships-section {
+  padding-top: 40px !important; /* Keep at 40px to avoid horizontal line */
+  padding-bottom: 5px !important; /* Reduced from 10px to 5px */
+  margin-bottom: 0 !important;
+}
+
+/* Projects section - minimal gap after internships */
+html body .professional .sections-container .section.projects-section {
+  margin-top: 5px !important; /* Reduced from 10px to 5px */
+  padding-bottom: 5px !important; /* Reduced from 10px to 5px */
+}
+
+/* Hackathons - minimal gap after projects */
+html body .professional .sections-container .section.hackathons-section {
+  margin-top: 5px !important; /* Reduced from 10px to 5px */
+  padding-bottom: 5px !important; /* Reduced from 10px to 5px */
+  position: relative !important;
+  z-index: 30 !important;
+}
+
+/* Conferences - minimal gap after hackathons */
+html body .professional .sections-container .section.conferences-section {
+  margin-top: 5px !important; /* Reduced from 10px to 5px */
+  padding-bottom: 5px !important; /* Reduced from 10px to 5px */
+  position: relative !important;
+  z-index: 30 !important;
+}
+
+/* Ensure section titles have ultra-minimal spacing */
+html body .professional .sections-container .section h2 {
+  margin: 0 0 3px 0 !important; /* Reduced from 5px to 3px */
+  padding: 0 !important;
+  line-height: 1.1 !important; /* Reduced from 1.2 to 1.1 */
+  font-size: 1.25rem !important;
+}
+
+/* Ensure items grid has ultra-minimal spacing */
+html body .professional .sections-container .section .items-grid {
+  margin-top: 3px !important; /* Reduced from 5px to 3px */
+  margin-bottom: 0 !important;
+}
+
+/* Remove the previous arrow implementation */
+html body .professional .sections-container .section.hackathons-section .items-grid .item:nth-child(6)::after {
+  content: none !important;
+}
+
+/* Add a more visible arrow next to HawkHacks */
+.hawkhacks-arrow {
+  position: absolute;
+  right: -40px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white !important;
+  font-size: 4rem !important;
+  font-weight: 900 !important;
+  animation: shakeArrow 2s ease-in-out infinite;
+  text-shadow: 0 0 5px rgba(0,0,0,1), 0 0 10px rgba(0,0,0,1), 0 0 15px rgba(255,255,255,0.5);
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+}
+
+@keyframes shakeArrow {
+  0%, 100% { transform: translateY(-50%) scale(1.2); }
+  25% { transform: translateY(-50%) translateX(5px) scale(1.2); }
+  50% { transform: translateY(-50%) translateX(-3px) scale(1.2); }
+  75% { transform: translateY(-50%) translateX(5px) scale(1.2); }
+}
+
+/* Hackathon carousel transition */
+.hackathons-section {
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.hackathons-section.sliding {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+/* Ensure the hackathon section has proper overflow handling */
+.hackathons-section .items-grid {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Add animation for when new items appear */
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Apply animation to items when they appear */
+.hackathons-section:not(.sliding) .items-grid {
+  animation: slideInFromRight 0.5s ease forwards;
 } 

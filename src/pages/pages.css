@@ -8,8 +8,9 @@
   padding: 2rem;
   opacity: 1;
   transition: opacity 0.3s ease;
-  overflow-y: scroll;
-  height: calc(100vh - 160px);
+  overflow-y: auto;
+  height: auto;
+  max-height: calc(100vh - 160px);
   margin-top: 1rem;
 }
 
@@ -42,4 +43,269 @@
   color: white;
 }
 
-/* Add more specific styling as needed */ 
+/* Add more specific styling as needed */
+
+/* Personal page specific styles */
+.personal-page {
+  display: flex;
+  justify-content: center;
+  padding-top: 2rem;
+}
+
+.personal-page.page-container {
+  overflow: visible;
+  height: auto;
+  max-height: none;
+}
+
+.personal-content {
+  max-width: 900px;
+  width: 100%;
+  text-align: left;
+  overflow: visible;
+}
+
+.animated-title {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  color: white;
+  text-align: center;
+  position: relative;
+  animation: fadeInDown 1s ease-out;
+}
+
+.animated-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+}
+
+.centered-intro {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 3rem auto;
+  padding: 1.5rem;
+  border-radius: 10px;
+  background: rgba(30, 30, 30, 0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 1s ease-out;
+}
+
+.intro-text {
+  margin-bottom: 0.8rem;
+  font-size: 1.3rem;
+  line-height: 1.6;
+}
+
+.emoji {
+  font-size: 1.5rem;
+  display: inline-block;
+  transform: translateY(2px);
+}
+
+.personal-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.personal-section {
+  background: rgba(30, 30, 30, 0.5);
+  border-radius: 12px;
+  padding: 1.8rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.personal-section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 0.8rem;
+}
+
+.section-icon {
+  font-size: 1.8rem;
+  margin-right: 0.8rem;
+}
+
+.personal-section h2 {
+  font-size: 1.6rem;
+  color: white;
+  margin: 0;
+}
+
+.personal-section ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.personal-section li {
+  padding: 0.7rem 0;
+  font-size: 1.15rem;
+  transition: transform 0.2s ease;
+}
+
+.personal-section li:hover {
+  transform: translateX(5px);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+/* Countries list styling */
+.countries-list {
+  padding: 0;
+}
+
+.region {
+  margin-bottom: 1.2rem;
+}
+
+.region-name {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #f0f0f0;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.2);
+  padding-bottom: 0.2rem;
+}
+
+.countries-group {
+  line-height: 1.6;
+  margin: 0;
+  padding-left: 0.5rem;
+}
+
+/* Add these classes to disable hover movement for specific sections */
+.no-hover-movement li:hover {
+  transform: none !important;
+}
+
+/* Or we can target specific sections by their content */
+.personal-section:nth-child(2) li:hover, /* Art section */
+.personal-section:nth-child(4) li:hover { /* Waterloo places section */
+  transform: none;
+}
+
+/* Arrow styling */
+.show-more-arrow {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.arrow {
+  font-size: 2rem;
+  background: rgba(30, 30, 30, 0.7);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.arrow:hover {
+  transform: scale(1.1);
+  background: rgba(40, 40, 40, 0.9);
+}
+
+.arrow.down {
+  transform: rotate(90deg);
+}
+
+.arrow.up {
+  transform: rotate(-90deg);
+}
+
+/* Additional projects styling */
+.additional-projects {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.project-item {
+  display: flex;
+  background: rgba(30, 30, 30, 0.5);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.project-item img {
+  width: 300px;
+  height: 200px;
+  object-fit: cover;
+}
+
+.project-info {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+.project-info h3 {
+  margin-top: 0;
+  margin-bottom: 0.8rem;
+  font-size: 1.4rem;
+}
+
+.project-info p {
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.project-tech span {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+} 
