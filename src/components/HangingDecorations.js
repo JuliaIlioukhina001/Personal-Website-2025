@@ -1,8 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import './HangingDecorations.css';
 
 const HangingDecorations = () => {
   const [isAnimating, setIsAnimating] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const location = useLocation();
+
+  // Hide decorations on personal page
+  useEffect(() => {
+    setIsVisible(location.pathname !== '/personal');
+  }, [location.pathname]);
+
+  // If not visible, don't render
+  if (!isVisible) return null;
 
   const decorations = [
     { type: 'star', length: '200px', delay: '0s' },
