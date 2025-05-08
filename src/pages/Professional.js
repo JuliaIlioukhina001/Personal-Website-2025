@@ -70,7 +70,7 @@ const Professional = () => {
       {
         title: "More Coming Soon...",
         description: "Enjoy this astronaut in the meantime",
-        image: "/images/astro.png"
+        image: "/images/astro.webp"
       }
     ],
     hackathons: [
@@ -126,7 +126,7 @@ const Professional = () => {
       {
         title: "Citadel Boundless",
         description: "Quant trading",
-        image: "/images/boundless.png"
+        image: "/images/boundless.webp"
       },
       {
         title: "Jane Street WISE",
@@ -141,7 +141,7 @@ const Professional = () => {
       {
         title: "Harvard WeCode",
         description: "Women Engineers Code",
-        image: "/images/harvard.png"
+        image: "/images/harvard.webp"
       },
       {
         title: "OpenAI DevDay",
