@@ -226,3 +226,20 @@
     left: -8.25%;
   }
 }
+
+/* Modify the media query for 1390px */
+@media (max-width: 1390px) {
+  .circle-container {
+    width: 220px;
+    height: 220px;
+    right: 1%; /* Decreased right value to shift it more to the left */
+    bottom: 60%;
+  }
+  
+  .metallic-circle {
+    width: 112%;
+    height: 112%;
+    left: -6%;
+    top: -2.5%;
+  }
+}

@@ -6,7 +6,7 @@ const MinWidthWarning = () => {
   
   useEffect(() => {
     const checkWidth = () => {
-      setIsVisible(window.innerWidth < 1470);
+      setIsVisible(window.innerWidth < 1300);
     };
     
     // Check on initial load
