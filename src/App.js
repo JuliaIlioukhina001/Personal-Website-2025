@@ -10,6 +10,7 @@ import ClickSpark from './components/ClickSpark';
 import BlackBackground from './components/BlackBackground';
 import Footer from './components/Footer';
 import MinWidthWarning from './components/MinWidthWarning';
+import ScrollToTop from './components/ScrollToTop';
 import './App.css';
 
 // Import your logos - make sure to add these files to your assets folder
@@ -23,6 +24,7 @@ function App() {
   return (
     <>
       <Router>
+        <ScrollToTop />
         <MinWidthWarning />
         <BlackBackground />
         <ClickSpark
