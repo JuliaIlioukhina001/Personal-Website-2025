@@ -1,31 +1,31 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './Professional.css';
 // Import the images from the assets folder
-import faireImage from '../assets/faire.png';
-import jjImage from '../assets/j&j.png';
-import awsImage from '../assets/CloudClub.png';
-import cfpImage from '../assets/poker.png';
-import raytracerImage from '../assets/rayTracer.png';
-import compilerImage from '../assets/compiler.png';
-import octoImage from '../assets/octoprotect.png';
-import soonImage from '../assets/soon.png'; // Import the soon.png image
-import astro from '../assets/astro.png';
+// import faireImage from '../assets/faire.png';
+// import jjImage from '../assets/j&j.png';
+// import awsImage from '../assets/CloudClub.png';
+// import cfpImage from '../assets/poker.png';
+// import raytracerImage from '../assets/rayTracer.png';
+// import compilerImage from '../assets/compiler.png';
+// import octoImage from '../assets/octoprotect.png';
+// import soonImage from '../assets/soon.png'; // Import the soon.png image
+// import astro from '../assets/astro.png';
 
 // Import hackathon images
-import techImage from '../assets/tech.png';
-import mitImage from '../assets/mit.png';
-import sheImage from '../assets/she.png';
-import htnImage from '../assets/htn.png'; // Updated to new image file
-import web3Image from '../assets/web3.png';
-import hawkImage from '../assets/hawk.png';
+// import techImage from '../assets/tech.png';
+// import mitImage from '../assets/mit.png';
+// import sheImage from '../assets/she.png';
+// import htnImage from '../assets/htn.png'; // Updated to new image file
+// import web3Image from '../assets/web3.png';
+// import hawkImage from '../assets/hawk.png';
 
 // Import conference images
-import susqImage from '../assets/sig.png';
-import citadelImage from '../assets/boundless.png';
-import janeStreetImage from '../assets/wise.png';
-import graceHopperImage from '../assets/grace.png';
-import wecodeImage from '../assets/harvard.png';
-import openaiImage from '../assets/openai.png';
+// import susqImage from '../assets/sig.png';
+// import citadelImage from '../assets/boundless.png';
+// import janeStreetImage from '../assets/wise.png';
+// import graceHopperImage from '../assets/grace.png';
+// import wecodeImage from '../assets/harvard.png';
+// import openaiImage from '../assets/openai.png';
 
 const Professional = () => {
   const sections = {
@@ -33,130 +33,120 @@ const Professional = () => {
       {
         title: "Faire - Software Engineering Intern",
         description: "Recommendation System Feature, Latency Reductions, Impression/Context Providers, SDUI",
-        image: faireImage  // Use the imported image
+        image: "/images/faire.png"
       },
       {
         title: "Johnson & Johnson - Data + Backend",
         description: "Backend for Snowflake data updating app, Recon frameworks for data ingestion, ML",
-        image: jjImage  // Use the imported image
+        image: "/images/j&j.png"
       }
     ],
     projects: [
       {
         title: "AWS Cloud Club Founder",
         description: "First one in North America, 400+ members",
-        image: awsImage  // Add image property
+        image: "/images/CloudClub.png"
       },
       {
         title: "CFR Poker Optimization",
         description: "Recursive optimization, Nash equilibrium",
-        image: cfpImage  // Add image property
+        image: "/images/poker.png"
       },
       {
         title: "RayTracer",
         description: "Simulating light rays for image rendering",
-        image: raytracerImage  // Add image property
+        image: "/images/rayTracer.png"
       },
       {
         title: "Compiler",
         description: "Scala - convert text to assembly",
-        image: compilerImage  // Add image property
+        image: "/images/compiler.png"
       },
       {
         title: "Octoproject",
         description: "Bluetooth security for personal belongings",
-        image: octoImage  // Add image property
+        image: "/images/octoprotect.png"
       },
       {
         title: "More Coming Soon...",
         description: "Enjoy this astronaut in the meantime",
-        image:  astro // Add the soon.png image
+        image: "/images/astro.png"
       }
     ],
     hackathons: [
       {
         title: "Technova (WINNER)",
         description: "Gamified stock investments",
-        image: techImage
+        image: "/images/tech.png"
       },
       {
         title: "HackMIT",
         description: "Mood adaptive VR environment",
-        image: mitImage
+        image: "/images/mit.png"
       },
       {
         title: "SheHacks (WINNER)",
         description: "Squid Games for studying",
-        image: sheImage
+        image: "/images/she.png"
       },
       {
         title: "Hack the North",
         description: "Home security discord bot",
-        image: htnImage // Updated to use the new image
+        image: "/images/htn.png"
       },
       {
         title: "Web3Apps (WINNER)",
         description: "Social media...redefined",
-        image: web3Image
+        image: "/images/web3.png"
       },
       {
         title: "HawkHacks",
         description: "Computer vision water intake tracker",
-        image: hawkImage
+        image: "/images/hawk.png"
       }
     ],
-    // Second set of hackathon images
     hackathons2: [
       {
-        title: "EthGlobal",
-        description: "Decentralized identity solution",
-        image: techImage
+        title: "Web3 Hacks",
+        description: "NFT marketplace",
+        image: "/images/web3.png"
       },
       {
-        title: "TreeHacks",
-        description: "AR navigation for accessibility",
-        image: mitImage
-      },
-      {
-        title: "HackHarvard",
-        description: "Smart home energy optimization",
-        image: sheImage
-      },
-      {
-        title: "MHacks",
-        description: "Mental health tracking app",
-        image: htnImage
-      },
-      {
-        title: "PennApps",
-        description: "Blockchain voting platform",
-        image: web3Image
+        title: "HawkHacks",
+        description: "Click to see more hackathons!",
+        image: "/images/hawk.png"
       }
     ],
     conferences: [
       {
-        title: "Susquehanna Discovery",
-        image: susqImage
+        title: "Susquehanna SIG",
+        description: "Trading conference",
+        image: "/images/sig.png"
       },
       {
         title: "Citadel Boundless",
-        image: citadelImage
+        description: "Quant trading",
+        image: "/images/boundless.png"
       },
       {
-        title: "Jane Street WISE & WISE Reunion",
-        image: janeStreetImage
+        title: "Jane Street WISE",
+        description: "Women in Software Engineering",
+        image: "/images/wise.png"
       },
       {
         title: "Grace Hopper",
-        image: graceHopperImage
+        description: "Women in Computing",
+        image: "/images/grace.png"
       },
       {
         title: "Harvard WeCode",
-        image: wecodeImage
+        description: "Women Engineers Code",
+        image: "/images/harvard.png"
       },
       {
-        title: "OpenAI Leadership Exchange",
-        image: openaiImage
+        title: "OpenAI DevDay",
+        description: "AI Development",
+        image: "/images/openai.png"
       }
     ]
   };

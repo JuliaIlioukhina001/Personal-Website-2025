@@ -27,7 +27,9 @@ const MinWidthWarning = () => {
         <h2>Sorry! 🤭</h2>
         <p>I don't support mobile/tablet views at the moment.</p>
         <p>Please check out my site on a laptop or try again in August 2025 after my study term is over.</p>
-        <div className="astronaut-icon"></div>
+        <div className="astronaut-icon">
+          <img src="/images/circle.png" alt="Astronaut" style={{width: '100%', height: '100%', objectFit: 'contain'}} />
+        </div>
       </div>
     </div>
   );

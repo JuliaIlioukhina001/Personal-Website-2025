@@ -13,13 +13,6 @@ import MinWidthWarning from './components/MinWidthWarning';
 import ScrollToTop from './components/ScrollToTop';
 import './App.css';
 
-// Import your logos - make sure to add these files to your assets folder
-import juliaLogo from './assets/julia-logo.png';
-import uwLogo from './assets/uw-logo.png';
-import linkedinIcon from './assets/linkedin.png';
-import githubIcon from './assets/github.png';
-import seWebringLogo from './assets/logo_bg_b.png';
-
 function App() {
   return (
     <>
@@ -38,8 +31,8 @@ function App() {
             <header className="header">
               <div className="header-left">
                 <div className="logo-container">
-                  <img src={juliaLogo} alt="Julia Logo" className="julia-logo" />
-                  <img src={uwLogo} alt="UWaterloo Logo" className="uw-logo" />
+                  <img src="/images/julia-logo.png" alt="Julia Logo" className="julia-logo" />
+                  <img src="/images/uw-logo.png" alt="UWaterloo Logo" className="uw-logo" />
                   <span className="subtitle">Software Engineering @ UWaterloo</span>
                 </div>
               </div>
@@ -50,13 +43,13 @@ function App() {
                 <div className="motto">Dream it? → Build it.</div>
                 <div className="social-links">
                   <a href="https://www.linkedin.com/in/julia-ilioukhina/" target="_blank" rel="noopener noreferrer">
-                    <img src={linkedinIcon} alt="LinkedIn" />
+                    <img src="/images/linkedin.png" alt="LinkedIn" />
                   </a>
                   <a href="https://github.com/juliailioukhina001" target="_blank" rel="noopener noreferrer">
-                    <img src={githubIcon} alt="GitHub" />
+                    <img src="/images/github.png" alt="GitHub" />
                   </a>
                   <a href="https://se-webring.xyz/" target="_blank" rel="noopener noreferrer">
-                    <img src={seWebringLogo} alt="SE Webring" />
+                    <img src="/images/logo_bg_b.png" alt="SE Webring" />
                   </a>
                 </div>
               </div>
