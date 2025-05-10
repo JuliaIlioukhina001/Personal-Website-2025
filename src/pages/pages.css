@@ -308,4 +308,166 @@
   padding: 0.3rem 0.8rem;
   border-radius: 20px;
   font-size: 0.85rem;
+}
+
+/* Popup styling */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  z-index: 99999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.popup-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.popup-content {
+  background: rgba(25, 25, 25, 0.95);
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 800px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transform: scale(0.9);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  margin: 120px auto 40px auto;
+  z-index: 10000;
+}
+
+.popup-overlay.active .popup-content {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.popup-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 2rem;
+  background: rgba(50, 50, 50, 0.5);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  color: white;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+  z-index: 10001;
+}
+
+.popup-close:hover {
+  opacity: 1;
+  background: rgba(70, 70, 70, 0.7);
+}
+
+.popup-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: left;
+}
+
+.popup-title {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: white;
+  text-align: left;
+}
+
+.popup-subtitle {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: left;
+}
+
+.popup-body {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: left;
+}
+
+.popup-body p {
+  text-align: left;
+  margin-bottom: 0.5rem;
+}
+
+.popup-body ul {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.popup-body li {
+  margin-bottom: 0.3rem;
+}
+
+.popup-body div[style*="text-align: center"] {
+  text-align: left !important;
+}
+
+/* Style the scrollbar in the popup */
+.popup-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.popup-content::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.popup-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.popup-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Force all decorative elements behind when popup is active */
+body:has(.popup-overlay.active) .hanging-decorations,
+body:has(.popup-overlay.active) .circle-container,
+body:has(.popup-overlay.active) .string,
+body:has(.popup-overlay.active) .decoration,
+body:has(.popup-overlay.active) .star,
+body:has(.popup-overlay.active) .circle,
+body:has(.popup-overlay.active) .particles-wrapper,
+body:has(.popup-overlay.active) canvas:not(.popup-overlay canvas) {
+  z-index: -1 !important;
+  pointer-events: none !important;
+}
+
+/* Make sure popup has highest possible z-index */
+.popup-overlay {
+  z-index: 2147483647 !important; /* Maximum possible z-index value */
+}
+
+.popup-content {
+  z-index: 2147483647 !important;
+}
+
+.popup-close {
+  z-index: 2147483647 !important;
 } 

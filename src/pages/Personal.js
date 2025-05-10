@@ -67,7 +67,7 @@ const Personal = () => {
             </div>
             <ul className="no-hover-movement">
               <li>Axe throwing</li>
-              <li>Midnight Run Cafe</li>
+              <li>Midnight Run Cafe (here almost every weekend!)</li>
               <li>Foodie Fruttie</li>
               <li>Woodsworth Books</li>
             </ul>

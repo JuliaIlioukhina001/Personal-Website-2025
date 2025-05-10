@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './Professional.css';
+import './pages.css';
+import projectDescriptions from '../data/projectDescriptions';
 // Import the images from the assets folder
 // import faireImage from '../assets/faire.png';
 // import jjImage from '../assets/j&j.png';
@@ -28,6 +30,73 @@ import './Professional.css';
 // import openaiImage from '../assets/openai.png';
 
 const Professional = () => {
+  // Remove carousel-related state and refs
+  // const [showHackathonSet, setShowHackathonSet] = useState(1);
+  // const hackathonsSectionRef = useRef(null);
+  // const hawkHacksRef = useRef(null);
+  
+  // Keep popup state
+  const [popupActive, setPopupActive] = useState(false);
+  const [popupContent, setPopupContent] = useState({
+    title: '',
+    subtitle: '',
+    description: '',
+    image: ''
+  });
+
+  // Remove carousel-related functions
+  // const toggleHackathonSet = () => { ... }
+
+  // Remove carousel-related useEffect
+  // useEffect(() => { ... }, []);
+
+  // Update openPopup function
+  const openPopup = (item) => {
+    setPopupContent({
+      title: item.title,
+      subtitle: item.subtitle || '',
+      description: getDescription(item.title),
+      image: item.image
+    });
+    setPopupActive(true);
+    // Prevent body scrolling when popup is open
+    document.body.style.overflow = 'hidden';
+  };
+
+  // Function to get description from the imported file
+  const getDescription = (title) => {
+    return projectDescriptions[title] || 
+      `Detailed information about "${title}" will be coming soon. This is a placeholder description that will be updated with specific details about the project, including technologies used, challenges overcome, and outcomes achieved.`;
+  };
+
+  // Function to close popup
+  const closePopup = () => {
+    setPopupActive(false);
+    // Re-enable body scrolling
+    document.body.style.overflow = 'auto';
+  };
+
+  // Close popup when clicking outside of it
+  const handleOverlayClick = (e) => {
+    if (e.target.classList.contains('popup-overlay')) {
+      closePopup();
+    }
+  };
+
+  // Close popup when pressing Escape key
+  useEffect(() => {
+    const handleEscKey = (e) => {
+      if (e.key === 'Escape' && popupActive) {
+        closePopup();
+      }
+    };
+
+    window.addEventListener('keydown', handleEscKey);
+    return () => {
+      window.removeEventListener('keydown', handleEscKey);
+    };
+  }, [popupActive]);
+
   const sections = {
     internships: [
       {
@@ -105,37 +174,21 @@ const Professional = () => {
         image: "/images/hawk.png"
       }
     ],
-    hackathons2: [
-      {
-        title: "Web3 Hacks",
-        description: "NFT marketplace",
-        image: "/images/web3.png"
-      },
-      {
-        title: "HawkHacks",
-        description: "Click to see more hackathons!",
-        image: "/images/hawk.png"
-      }
-    ],
     conferences: [
       {
-        title: "Susquehanna SIG",
-        description: "Trading conference",
+        title: "Susquehanna Discovery",
         image: "/images/sig.png"
       },
       {
         title: "Citadel Boundless",
-        description: "Quant trading",
         image: "/images/boundless.webp"
       },
       {
         title: "Jane Street WISE",
-        description: "Women in Software Engineering",
         image: "/images/wise.png"
       },
       {
         title: "Grace Hopper",
-        description: "Women in Computing",
         image: "/images/grace.png"
       },
       {
@@ -144,78 +197,33 @@ const Professional = () => {
         image: "/images/harvard.webp"
       },
       {
-        title: "OpenAI DevDay",
-        description: "AI Development",
+        title: "OpenAI Leadership Exchange",
         image: "/images/openai.png"
       }
     ]
   };
 
-  // Find the HawkHacks item and position the arrow next to it
-  const [showHackathonSet, setShowHackathonSet] = useState(1); // 1 for first set, 2 for second set
-  const hackathonsSectionRef = useRef(null);
-  const hawkHacksRef = useRef(null);
-
-  // Function to handle hackathon carousel transition
-  const toggleHackathonSet = () => {
-    // Add transition class to the hackathons section
-    if (hackathonsSectionRef.current) {
-      hackathonsSectionRef.current.classList.add('sliding');
-      
-      // After animation completes, switch the hackathon set
-      setTimeout(() => {
-        setShowHackathonSet(prev => prev === 1 ? 2 : 1);
-        
-        // Remove the transition class after a brief delay
-        setTimeout(() => {
-          if (hackathonsSectionRef.current) {
-            hackathonsSectionRef.current.classList.remove('sliding');
-          }
-        }, 50);
-      }, 500); // Match this with your CSS transition duration
-    }
-  };
-
-  // Add click handler to the HawkHacks item to trigger the carousel
-  useEffect(() => {
-    if (hawkHacksRef.current) {
-      hawkHacksRef.current.addEventListener('click', toggleHackathonSet);
-    }
-    
-    return () => {
-      if (hawkHacksRef.current) {
-        hawkHacksRef.current.removeEventListener('click', toggleHackathonSet);
-      }
-    };
-  }, []);
-
   return (
     <div className="professional">
       <div className="sections-container">
         {Object.entries(sections).map(([sectionName, items], index) => {
-          // Skip rendering hackathons2 as a separate section
-          if (sectionName === 'hackathons2') return null;
-          
-          // For hackathons section, conditionally show the current set
-          const displayItems = sectionName === 'hackathons' 
-            ? (showHackathonSet === 1 ? sections.hackathons : sections.hackathons2)
-            : items;
-          
+          // Remove special handling for hackathons2
           return (
             <section 
               key={sectionName} 
               className={`section ${sectionName}-section ${sectionName === 'hackathons' || sectionName === 'conferences' ? 'compact-section' : ''}`}
-              ref={sectionName === 'hackathons' ? hackathonsSectionRef : null}
+              // Remove ref for hackathons section
             >
-              <h2>{sectionName === 'hackathons' ? 'Featured Hackathons' : sectionName.charAt(0).toUpperCase() + sectionName.slice(1)}</h2>
+              <h2>{sectionName.charAt(0).toUpperCase() + sectionName.slice(1)}</h2>
               <div className="items-grid">
-                {displayItems.map((item, itemIndex) => (
+                {items.map((item, itemIndex) => (
                   <div 
                     key={itemIndex} 
                     className="item"
-                    ref={sectionName === 'hackathons' && item.title === 'HawkHacks' ? hawkHacksRef : null}
+                    // Remove ref for HawkHacks
                     data-title={item.title}
-                    style={sectionName === 'hackathons' && item.title === 'HawkHacks' ? {cursor: 'pointer'} : {}}
+                    style={{cursor: 'pointer'}}
+                    onClick={() => openPopup(item)}
                   >
                     {item.image ? (
                       <div className="company-image-container">
@@ -247,7 +255,39 @@ const Professional = () => {
         })}
       </div>
       
-      {/* Removed the arrow element completely */}
+      {/* Popup overlay */}
+      <div 
+        className={`popup-overlay ${popupActive ? 'active' : ''}`}
+        onClick={handleOverlayClick}
+      >
+        <div className="popup-content">
+          <button className="popup-close" onClick={closePopup}>×</button>
+          <div className="popup-header">
+            <h2 className="popup-title">{popupContent.title}</h2>
+            {popupContent.subtitle && <h3 className="popup-subtitle">{popupContent.subtitle}</h3>}
+          </div>
+          <div className="popup-body">
+            {popupContent.image && (
+              <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
+                <img 
+                  src={popupContent.image} 
+                  alt={popupContent.title}
+                  style={{ 
+                    maxWidth: '100%', 
+                    maxHeight: '300px', 
+                    objectFit: 'contain',
+                    borderRadius: '8px',
+                    border: '1px solid rgba(255, 255, 255, 0.1)'
+                  }}
+                />
+              </div>
+            )}
+            {popupContent.description.split('\n\n').map((paragraph, index) => (
+              <p key={index} style={{ marginBottom: '1rem' }}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
