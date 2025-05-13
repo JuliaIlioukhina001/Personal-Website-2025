@@ -193,7 +193,6 @@ const Professional = () => {
       },
       {
         title: "Harvard WeCode",
-        description: "Women Engineers Code",
         image: "/images/harvard.webp"
       },
       {
