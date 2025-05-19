@@ -13,7 +13,7 @@ More about my work:
 
 • Migrated 30+ components from MobX/class-based architecture with Vanilla Extract to React hooks or RSCs with Tailwind CSS to support a server-driven UI
 
-• Implemented impression context providers in TypeScript that track over 500k clicks and views daily across all product carousels<br/>
+• Implemented impression context providers in TypeScript that track over 500k clicks and views daily across all product carousels.
 `,
   
   "Johnson & Johnson - Data + Backend": `
