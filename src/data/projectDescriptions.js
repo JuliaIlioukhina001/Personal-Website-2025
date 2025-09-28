@@ -223,7 +223,8 @@ Azure, identifying 472 faulty ingestions from the summer
 
     <p>Jasper, you are now officially part of the family though it already feels like you have always been.</p>
 
-    <p>Jasper, we hope you enjoy growing old with stacey as much as we enjoyed growing up with her.\n To the newlyweds!</p>
+    <p>Jasper, we hope you enjoy growing old with stacey as much as we enjoyed growing up with her.</p>
+    <p>To the newlyweds!</p>
 
     <p>My sisters reaction to the speech ❤️:</p>
 
