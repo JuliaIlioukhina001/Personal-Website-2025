@@ -2,6 +2,70 @@
   --linear-ease: linear(0, 0.068, 0.19 2.7%, 0.804 8.1%, 1.037, 1.199 13.2%, 1.245, 1.27 15.8%, 1.274, 1.272 17.4%, 1.249 19.1%, 0.996 28%, 0.949, 0.928 33.3%, 0.926, 0.933 36.8%, 1.001 45.6%, 1.013, 1.019 50.8%, 1.018 54.4%, 1 63.1%, 0.995 68%, 1.001 85%, 1);
 }
 
+/* Regular navigation styles for mobile */
+.regular-nav-container {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 5px;
+  z-index: 1001;
+  width: 100%;
+  max-width: 90%;
+  padding: 0 1rem;
+}
+
+.regular-nav {
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 25px;
+  padding: 0.5rem;
+  backdrop-filter: blur(10px);
+}
+
+.regular-nav ul {
+  display: flex;
+  justify-content: space-around;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 0.5rem;
+}
+
+.regular-nav ul li {
+  flex: 1;
+  text-align: center;
+  padding: 0.5rem 0.3rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 500;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.regular-nav ul li:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.regular-nav ul li.active {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .regular-nav-container {
+    top: 0px;
+    max-width: 95%;
+    padding: 0 0.5rem;
+  }
+  
+  .regular-nav ul li {
+    font-size: 0.7rem;
+    padding: 0.4rem 0.2rem;
+  }
+}
+
 .gooey-nav-container {
   margin: 0;
   padding: 0;

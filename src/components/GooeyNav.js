@@ -9,6 +9,7 @@ const GooeyNav = () => {
   const navRef = useRef(null);
   const filterRef = useRef(null);
   const textRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(false);
 
   const navItems = [
     { path: '/', label: 'Professional' },
@@ -29,6 +30,18 @@ const GooeyNav = () => {
   });
 
   const noise = (n = 1) => n / 2 - Math.random() * n;
+
+  // Check if screen is mobile size
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   const getXY = (distance, pointIndex, totalPoints) => {
     const angle = ((360 + noise(8)) / totalPoints) * pointIndex * (Math.PI / 180);
@@ -178,6 +191,28 @@ const GooeyNav = () => {
     return () => resizeObserver.disconnect();
   }, [activeIndex]);
 
+  // Render regular nav for mobile
+  if (isMobile) {
+    return (
+      <div className="regular-nav-container">
+        <nav className="regular-nav">
+          <ul>
+            {navItems.map((item, index) => (
+              <li
+                key={item.label}
+                className={activeIndex === index ? "active" : ""}
+                onClick={() => handleClick(item, index)}
+              >
+                {item.label}
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    );
+  }
+
+  // Render gooey nav for desktop
   return (
     <div className="gooey-nav-container" ref={containerRef}>
       <nav>
