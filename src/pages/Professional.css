@@ -18,6 +18,18 @@
   position: relative;
 }
 
+@media (max-width: 768px) {
+  .section {
+    padding: 0.2rem 0.5rem 1rem 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: 0.1rem 0.25rem 0.75rem 0.25rem;
+  }
+}
+
 .section h2 {
   margin-bottom: 0;
   font-size: 1.25rem;
@@ -38,6 +50,22 @@
   flex-direction: column;
 }
 
+@media (max-width: 768px) {
+  .sections-container {
+    margin-top: 120px; /* Reduced from 150px to move carousel up */
+    max-width: 98%;
+    padding: 0.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .sections-container {
+    margin-top: 120px; /* Reduced from 150px to move carousel up */
+    max-width: 99%;
+    padding: 0.1rem;
+  }
+}
+
 .section:not(:first-child) {
   margin-top: 0 !important;
 }
@@ -52,8 +80,33 @@
   flex-direction: column;
 }
 
+@media (max-width: 768px) {
+  .item {
+    height: 185px; /* Keep same height as desktop */
+    width: 250px; /* Set fixed width for carousel */
+  }
+}
+
+@media (max-width: 480px) {
+  .item {
+    height: 185px; /* Keep same height as desktop */
+    width: 220px; /* Slightly smaller width for mobile */
+  }
+}
+
 .item:hover {
   transform: translateY(-5px);
+}
+
+/* Touch-friendly hover effects */
+@media (hover: none) and (pointer: coarse) {
+  .item:hover {
+    transform: none;
+  }
+  
+  .item:active {
+    transform: translateY(-2px);
+  }
 }
 
 .placeholder-image {
@@ -101,6 +154,7 @@
   line-height: 1.2;
   display: -webkit-box;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
   margin-bottom: 0.2rem;
@@ -127,13 +181,46 @@
 
 @media (max-width: 768px) {
   .items-grid {
-    grid-template-columns: repeat(2, 1fr);
+    display: flex;
+    overflow-x: auto;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .items-grid .item {
+    flex: 0 0 250px; /* Match the width set above */
+    scroll-snap-align: start;
+  }
+  
+  /* Style the scrollbar */
+  .items-grid::-webkit-scrollbar {
+    height: 6px;
+  }
+  
+  .items-grid::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+  }
+  
+  .items-grid::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+  }
+  
+  .items-grid::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
   }
 }
 
 @media (max-width: 480px) {
   .items-grid {
-    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  
+  .items-grid .item {
+    flex: 0 0 220px; /* Match the width set above */
   }
 }
 
@@ -163,14 +250,57 @@
   display: none;
 }
 
+/* Section header with arrow */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  border-bottom: none !important;
+}
+
 /* Align section titles with the start of the gray rectangles */
 .section h2 {
-  margin-bottom: 0;
+  margin-bottom: 0 !important;
+  margin-top: 0 !important;
   font-size: 1.25rem;
   color: white;
   text-align: left;
-  padding-left: 0;
-  padding-bottom: 0;
+  padding-left: 0 !important;
+  padding-bottom: 0 !important;
+  padding-top: 0 !important;
+  border-bottom: none !important;
+}
+
+/* Scroll arrow styling */
+.scroll-arrow {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  margin-left: 10px;
+}
+
+.scroll-arrow:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: scale(1.1);
+}
+
+/* Hide arrows on mobile since they use touch scrolling */
+@media (max-width: 768px) {
+  .scroll-arrow {
+    display: none;
+  }
 }
 
 /* Ensure the items grid aligns with the section title */
@@ -195,6 +325,20 @@
   border: 2px solid white;
   border-radius: 4px;
   overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .company-image-container {
+    height: 140px; /* Keep same height as desktop */
+    margin-bottom: 5px; /* Keep same margin as desktop */
+  }
+}
+
+@media (max-width: 480px) {
+  .company-image-container {
+    height: 140px; /* Keep same height as desktop */
+    margin-bottom: 5px; /* Keep same margin as desktop */
+  }
 }
 
 .company-image {
@@ -815,7 +959,7 @@ html body .professional .sections-container .section.conferences-section {
 
 /* Ensure section titles have minimal spacing */
 html body .professional .sections-container .section h2 {
-  margin: 0 0 5px 0 !important; /* Reduced from 10px to 5px */
+  margin: 0 0 2px 0 !important; /* Reduced from 5px to 2px */
   padding: 0 !important;
   line-height: 1.2 !important;
   font-size: 1.25rem !important;
@@ -823,7 +967,7 @@ html body .professional .sections-container .section h2 {
 
 /* Ensure items grid has minimal spacing */
 html body .professional .sections-container .section .items-grid {
-  margin-top: 5px !important; /* Reduced from 10px to 5px */
+  margin-top: 2px !important; /* Reduced from 5px to 2px */
   margin-bottom: 0 !important;
 }
 
@@ -927,7 +1071,15 @@ html body .professional .sections-container .section.hackathons-section .items-g
 /* Ensure the hackathon section has proper overflow handling */
 .hackathons-section .items-grid {
   position: relative;
-  overflow: hidden;
+  /* Remove overflow: hidden to allow mobile carousel scrolling */
+}
+
+/* Allow mobile carousel behavior for hackathons section */
+@media (max-width: 768px) {
+  .hackathons-section .items-grid {
+    overflow-x: auto; /* Enable horizontal scrolling on mobile */
+    overflow-y: hidden; /* Prevent vertical scrolling */
+  }
 }
 
 /* Add animation for when new items appear */

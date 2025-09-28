@@ -5,15 +5,28 @@ import './HangingDecorations.css';
 const HangingDecorations = () => {
   const [isAnimating, setIsAnimating] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
+  const [scrollVisible, setScrollVisible] = useState(true);
   const location = useLocation();
 
-  // Hide decorations on personal page
+  // Hide decorations on personal and blogs pages
   useEffect(() => {
-    setIsVisible(location.pathname !== '/personal');
+    setIsVisible(location.pathname !== '/personal' && location.pathname !== '/blogs');
   }, [location.pathname]);
 
+  // Hide decorations when scrolling down
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      // Hide when scrolled down more than 50px
+      setScrollVisible(scrollY < 50);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   // If not visible, don't render
-  if (!isVisible) return null;
+  if (!isVisible || !scrollVisible) return null;
 
   const decorations = [
     { type: 'star', length: '200px', delay: '0s' },

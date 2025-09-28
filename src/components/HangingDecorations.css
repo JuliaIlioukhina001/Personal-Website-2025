@@ -8,6 +8,15 @@
   padding: 20px; /* Add padding to increase hover area */
 }
 
+@media (max-width: 768px) {
+  .hanging-decorations {
+    left: 50%; /* Center horizontally */
+    right: auto;
+    top: 170px; /* Position to start on the white line (carousel) */
+    transform: translateX(-50%); /* Center the container */
+  }
+}
+
 .string {
   display: flex;
   flex-direction: column;
@@ -43,7 +52,7 @@
 .swing {
   animation: swinging 2s ease-in-out infinite;
   animation-delay: var(--animation-delay);
-  pointer-events: none; /* Prevent hover issues during animation */
+  pointer-events: auto; /* Allow touch interactions on mobile */
 }
 
 @keyframes swinging {

@@ -10,6 +10,12 @@
   pointer-events: none;
 }
 
+@media (max-width: 768px) {
+  .circle-container {
+    display: none; /* Hide metallic wheel on mobile */
+  }
+}
+
 .circle-container.visible {
   opacity: 1;
   pointer-events: auto;

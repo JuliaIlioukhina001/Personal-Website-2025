@@ -66,7 +66,10 @@ const Professional = () => {
   // Function to get description from the imported file
   const getDescription = (title) => {
     return projectDescriptions[title] || 
-      `Detailed information about "${title}" will be coming soon. This is a placeholder description that will be updated with specific details about the project, including technologies used, challenges overcome, and outcomes achieved.`;
+      `Got flown out to New York with some really inspiring students for these 3 programs.\n
+      Insight - OCaml bootcamp\n
+      WiSE + WiSE Reunion - Leaning probabilities, market making, and liquidity provision
+      `;
   };
 
   // Function to close popup
@@ -100,6 +103,11 @@ const Professional = () => {
   const sections = {
     internships: [
       {
+        title: "Rundoo - Software Engineering Intern",
+        description: "Full-stack development, React, Node.js, database management",
+        image: "/images/rundoo1.png"
+      },
+      {
         title: "Faire - Software Engineering Intern",
         description: "Recommendation System Feature, Latency Reductions, Impression/Context Providers, SDUI",
         image: "/images/faire.png"
@@ -117,14 +125,14 @@ const Professional = () => {
         image: "/images/CloudClub.png"
       },
       {
-        title: "CFR Poker Optimization",
-        description: "Recursive optimization, Nash equilibrium",
-        image: "/images/poker.png"
+        title: "MCP Marketplace Integration",
+        description: "Poke + Custom MCP",
+        image: "/images/mijiji.png"
       },
       {
-        title: "RayTracer",
-        description: "Simulating light rays for image rendering",
-        image: "/images/rayTracer.png"
+        title: "Linguini",
+        description: "Inspired by Worldle, full database logic",
+        image: "/images/linguini1..png"
       },
       {
         title: "Compiler",
@@ -137,8 +145,8 @@ const Professional = () => {
         image: "/images/octoprotect.png"
       },
       {
-        title: "More Coming Soon...",
-        description: "Enjoy this astronaut in the meantime",
+        title: "Other - Raiinet",
+        description: "More projects",
         image: "/images/astro.webp"
       }
     ],
@@ -176,16 +184,16 @@ const Professional = () => {
     ],
     conferences: [
       {
-        title: "Susquehanna Discovery",
-        image: "/images/sig.png"
+        title: "Jane Street (x3) - Insight (SWE Track), WiSE, WiSE Reunion",
+        image: "/images/wise.png"
       },
       {
         title: "Citadel Boundless",
         image: "/images/boundless.webp"
       },
       {
-        title: "Jane Street WISE",
-        image: "/images/wise.png"
+        title: "Susquehanna Discovery",
+        image: "/images/sig.png"
       },
       {
         title: "Grace Hopper",
@@ -213,7 +221,9 @@ const Professional = () => {
               className={`section ${sectionName}-section ${sectionName === 'hackathons' || sectionName === 'conferences' ? 'compact-section' : ''}`}
               // Remove ref for hackathons section
             >
-              <h2>{sectionName.charAt(0).toUpperCase() + sectionName.slice(1)}</h2>
+              <div className="section-header">
+                <h2>{sectionName.charAt(0).toUpperCase() + sectionName.slice(1)}</h2>
+              </div>
               <div className="items-grid">
                 {items.map((item, itemIndex) => (
                   <div 
@@ -272,9 +282,9 @@ const Professional = () => {
                   src={popupContent.image} 
                   alt={popupContent.title}
                   style={{ 
-                    maxWidth: '100%', 
-                    maxHeight: '300px', 
-                    objectFit: 'contain',
+                    width: '100%', 
+                    height: '300px', 
+                    objectFit: 'cover',
                     borderRadius: '8px',
                     border: '1px solid rgba(255, 255, 255, 0.1)'
                   }}

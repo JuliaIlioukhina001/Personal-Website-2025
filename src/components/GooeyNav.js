@@ -12,11 +12,18 @@ const GooeyNav = () => {
 
   const navItems = [
     { path: '/', label: 'Professional' },
+    { path: '/blogs', label: 'Thoughts/Blogs' },
     { path: '/personal', label: 'Personal' },
   ];
 
   const [activeIndex, setActiveIndex] = useState(() => {
     const currentPath = location.pathname;
+    
+    // Handle blog post routes - if path starts with /blog/, consider it as blogs tab
+    if (currentPath.startsWith('/blog/')) {
+      return 1; // Blogs tab index
+    }
+    
     const index = navItems.findIndex(item => item.path === currentPath);
     return index >= 0 ? index : 0;
   });
@@ -81,22 +88,39 @@ const GooeyNav = () => {
 
   const updateEffectPosition = (element) => {
     if (!containerRef.current || !filterRef.current || !textRef.current) return;
-    const containerRect = containerRef.current.getBoundingClientRect();
-    const pos = element.getBoundingClientRect();
-
-    const styles = {
-      left: `${pos.x - containerRect.x}px`,
-      top: `${pos.y - containerRect.y}px`,
-      width: `${pos.width}px`,
-      height: `${pos.height}px`,
-    };
     
-    Object.assign(filterRef.current.style, styles);
-    Object.assign(textRef.current.style, styles);
-    textRef.current.innerText = element.innerText;
+    // Use requestAnimationFrame to ensure smooth positioning
+    requestAnimationFrame(() => {
+      const containerRect = containerRef.current.getBoundingClientRect();
+      const pos = element.getBoundingClientRect();
+
+      const styles = {
+        left: `${pos.x - containerRect.x}px`,
+        top: `${pos.y - containerRect.y}px`,
+        width: `${pos.width}px`,
+        height: `${pos.height}px`,
+      };
+      
+      // Apply styles without transition first to prevent sliding
+      filterRef.current.style.transition = 'none';
+      textRef.current.style.transition = 'none';
+      
+      Object.assign(filterRef.current.style, styles);
+      Object.assign(textRef.current.style, styles);
+      textRef.current.innerText = element.innerText;
+      
+      // Re-enable transitions after positioning
+      requestAnimationFrame(() => {
+        filterRef.current.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+        textRef.current.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+      });
+    });
   };
 
-  const handleClick = (item) => {
+  const handleClick = (item, index) => {
+    // Update active index immediately to prevent sliding
+    setActiveIndex(index);
+    
     if (item.external) {
       window.open(item.href, '_blank', 'noopener,noreferrer');
     } else {
@@ -107,7 +131,15 @@ const GooeyNav = () => {
   // Update effect position on mount and route change
   useEffect(() => {
     const currentPath = location.pathname;
-    const index = navItems.findIndex(item => item.path === currentPath);
+    
+    // Handle blog post routes - if path starts with /blog/, consider it as blogs tab
+    let index;
+    if (currentPath.startsWith('/blog/')) {
+      index = 1; // Blogs tab index
+    } else {
+      index = navItems.findIndex(item => item.path === currentPath);
+    }
+    
     if (index >= 0) {
       setActiveIndex(index);
       
@@ -154,7 +186,7 @@ const GooeyNav = () => {
             <li
               key={item.label}
               className={activeIndex === index ? "active" : ""}
-              onClick={() => handleClick(item)}
+              onClick={() => handleClick(item, index)}
             >
               {item.label}
             </li>

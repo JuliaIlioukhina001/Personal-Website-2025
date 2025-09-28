@@ -13,7 +13,25 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-  z-index: 1000;
+  z-index: 1001;
+}
+
+@media (max-width: 768px) {
+  .gooey-nav-container {
+    height: 60px;
+    width: auto;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    justify-content: center;
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .gooey-nav-container {
+    height: 50px;
+    padding: 0 0.5rem;
+  }
 }
 
 .gooey-nav-container nav {
@@ -44,6 +62,25 @@
   position: relative;
   cursor: pointer;
   transition: color 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transform: translateZ(0); /* Force hardware acceleration */
+  backface-visibility: hidden; /* Prevent flickering */
+}
+
+@media (max-width: 768px) {
+  .gooey-nav-container nav ul li {
+    padding: 0.2em 0.6em 0.15em;
+    margin-bottom: 2px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .gooey-nav-container nav ul li {
+    padding: 0.2em 0.5em 0.15em;
+    font-size: 0.75rem;
+  }
 }
 
 .gooey-nav-container nav ul li a {
@@ -54,9 +91,49 @@
 
 .gooey-nav-container nav ul li.active {
   background: rgba(0, 0, 0, 0.3);
-  padding-bottom: 0.3em;
   color: black;
   font-weight: normal;
+  font-size: inherit; /* Prevent size change on mobile */
+  transform: translateZ(0); /* Maintain hardware acceleration */
+  backface-visibility: hidden; /* Prevent flickering */
+}
+
+/* Ensure active state uses same padding as normal state on all screen sizes */
+@media (max-width: 768px) {
+  .gooey-nav-container nav ul li.active {
+    padding: 0.2em 0.6em 0.15em !important; /* Match normal state padding */
+    font-size: 0.8rem !important; /* Match normal state font size */
+    margin-bottom: 2px !important; /* Match normal state margin */
+    transform: none !important; /* Prevent any transforms */
+  }
+}
+
+@media (max-width: 480px) {
+  .gooey-nav-container nav ul li.active {
+    padding: 0.2em 0.5em 0.15em !important; /* Match normal state padding */
+    font-size: 0.75rem !important; /* Match normal state font size */
+    margin-bottom: 2px !important; /* Match normal state margin */
+    transform: none !important; /* Prevent any transforms */
+  }
+}
+
+/* Ensure effect positioning doesn't interfere on mobile */
+@media (max-width: 768px) {
+  .gooey-nav-container .effect {
+    transition: all 0.3s ease !important;
+  }
+  
+  .gooey-nav-container .effect.text {
+    font-size: 0.8rem !important;
+    padding: 0.2em 0.6em 0.15em !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .gooey-nav-container .effect.text {
+    font-size: 0.75rem !important;
+    padding: 0.2em 0.5em 0.15em !important;
+  }
 }
 
 .gooey-nav-container .effect {
@@ -70,11 +147,15 @@
   display: grid;
   place-items: center;
   z-index: 1;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, width, height;
 }
 
 .gooey-nav-container .effect.text {
   color: white;
   transition: color 0.3s ease;
+  white-space: nowrap; /* Prevent text wrapping */
+  text-align: center; /* Center the text */
 }
 
 .gooey-nav-container .effect.text.active {

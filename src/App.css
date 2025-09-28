@@ -11,6 +11,9 @@ body {
   min-height: 100vh;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
     Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 .App {
@@ -20,6 +23,18 @@ body {
   position: relative;
   padding-top: 80px;
   overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+  .App {
+    padding-top: 160px;
+  }
+}
+
+@media (max-width: 480px) {
+  .App {
+    padding-top: 160px;
+  }
 }
 
 .App-logo {
@@ -67,7 +82,134 @@ body {
   top: 0;
   z-index: 1000;
   height: 85px;
+  padding: 0 1rem;
 }
+
+/* Desktop layout - show on desktop, hide on mobile */
+.desktop-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+  height: 100%;
+}
+
+/* Mobile layout - hide on desktop, show on mobile */
+.mobile-header {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  justify-content: space-between;
+}
+
+@media (max-width: 768px) {
+  .header {
+    height: 160px;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem;
+    justify-content: space-between;
+  }
+  
+  /* Hide desktop layout on mobile */
+  .desktop-header {
+    display: none !important;
+  }
+  
+  /* Show mobile layout on mobile */
+  .mobile-header {
+    display: flex !important;
+  }
+  
+  .mobile-header .header-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 60px;
+    margin-bottom: 0.9rem;
+  }
+  
+  .mobile-logo-section {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  
+  .mobile-julia-logo {
+    height: 40px;
+    transform: translateY(8px);
+  }
+  
+  .mobile-subtitle {
+    display: none; /* Hide Software Engineering text on mobile */
+  }
+  
+  .mobile-header .social-links {
+    display: flex;
+    gap: 0.5rem;
+    align-items: baseline;
+    transform: translateY(-0.5px);
+  }
+  
+  .mobile-header .social-links img {
+    height: 24px;
+    width: 24px;
+  }
+  
+  .mobile-header .header-bottom-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 40px;
+    margin-top: 0.75rem;
+    transform: translateY(3px);
+  }
+
+  /* Black section between navigation and carousel */
+  .mobile-header .header-spacer {
+    width: 100%;
+    height: 20px;
+    background: black;
+    position: relative;
+    z-index: -1;
+  }
+}
+
+@media (min-width: 769px) {
+  /* Hide mobile layout on desktop */
+  .header-top-row,
+  .header-middle-row,
+  .header-bottom-row {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    height: 150px;
+    padding: 0.25rem;
+  }
+  
+  .header-top-row {
+    height: 35px;
+    margin-bottom: 0.25rem;
+  }
+  
+  .header-middle-row {
+    height: 45px;
+    margin-bottom: 0.25rem;
+  }
+  
+  .header-bottom-row {
+    height: 35px;
+  }
+}
+
+/* Mobile header adjustments - removed duplicate */
 
 .header-left {
   display: flex;
@@ -78,12 +220,44 @@ body {
   bottom: 0;
 }
 
+@media (max-width: 768px) {
+  .header-left {
+    height: auto;
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-left {
+    height: auto;
+  }
+}
+
 .header-right {
   margin-right: 1rem;
   transform: translateY(4px);
   display: flex;
   align-items: flex-end;
   padding-bottom: 3px;
+}
+
+@media (max-width: 768px) {
+  .header-right {
+    margin-right: 0;
+    transform: translateY(0);
+    padding-bottom: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-right {
+    margin-right: 0;
+    gap: 0.25rem;
+  }
 }
 
 .logo-container {
@@ -105,11 +279,50 @@ body {
   margin-right: 0.1rem;
 }
 
+@media (max-width: 768px) {
+  .julia-logo {
+    height: 45px;
+    margin-right: -1rem;
+    transform: translateY(3px);
+  }
+  
+  .uw-logo {
+    height: 35px;
+    margin-right: 0.05rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .julia-logo {
+    height: 35px;
+    margin-right: -0.5rem;
+    transform: translateY(2px);
+  }
+  
+  .uw-logo {
+    height: 28px;
+    margin-right: 0.02rem;
+  }
+}
+
 .subtitle {
   color: white;
   font-size: 1.1rem;
   margin-left: 0;
   white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .subtitle {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .subtitle {
+    font-size: 0.8rem;
+    display: none; /* Hide on very small screens */
+  }
 }
 
 .motto, .social-links {
@@ -127,6 +340,22 @@ body {
   margin-bottom: -2px;
 }
 
+@media (max-width: 768px) {
+  .motto {
+    font-size: 0.9rem;
+    margin-right: 0.5rem;
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .motto {
+    font-size: 0.8rem;
+    margin-right: 0.25rem;
+    display: none; /* Hide on very small screens */
+  }
+}
+
 .social-links {
   display: flex;
   align-items: flex-end;
@@ -136,11 +365,44 @@ body {
   margin-bottom: -2px;
 }
 
+@media (max-width: 768px) {
+  .social-links {
+    gap: 0.25rem;
+    margin-right: 0.5rem;
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .social-links {
+    gap: 0.2rem;
+    margin-right: 0.25rem;
+  }
+}
+
 .social-links img {
   height: 40px;
   width: 40px;
   display: block;
   margin-bottom: -1px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+@media (max-width: 768px) {
+  .social-links img {
+    height: 32px;
+    width: 32px;
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .social-links img {
+    height: 28px;
+    width: 28px;
+  }
 }
 
 /* Only apply the white filter to GitHub icon */
@@ -157,7 +419,7 @@ body {
 .social-links img[alt="SE Webring"] {
   height: 48px;
   width: 48px;
-  transform: translateY(3px);
+  transform: translateY(6px);
   margin-bottom: -3px;
   margin-left: -2px;
 }

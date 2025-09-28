@@ -4,7 +4,7 @@ import './TechStack.css';
 const TechStack = () => {
   const technologies = [
     // Languages
-    'JavaScript', 'Kotlin', 'TypeScript', 'Scala', 'C/C++', 'SQL', 'Python', 'HTML/CSS/SASS', 'VHDL', 'Java',
+    'JavaScript', 'Kotlin', 'TypeScript', 'Scala', 'C/C++', 'SQL', 'Golang', 'Python', 'HTML/CSS/SASS', 'VHDL', 'Java',
     // Frameworks & Libraries
     'React Native', 'React', 'Tailwind', 'Flask', 'FastAPI', 'Pandas', 'NumPy', 'Matplotlib',
     // Tools & Platforms

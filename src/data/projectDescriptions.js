@@ -1,5 +1,16 @@
 // Project descriptions for popups
 const projectDescriptions = {
+  "Rundoo - Software Engineering Intern": `
+  Rundoo is a series A startup in Redwood City known by some waterloo students as the "dog startup" becuase of all our office dogs.
+  Rundoo is an online POS platform for hardware/paint stores.
+  So far I've:
+
+  • Created the backend for a push notification system in Go
+
+  • Created summary cards that aggregate data on our report builder in TypeScript
+
+  `,
+  
   // Internships
   "Faire - Software Engineering Intern": `
 Faire is a late stage YC startup and a Forbes 2025 Top Startup Employer. They're an online wholesale marketplace that connects brands to retailers, with a mission
@@ -27,6 +38,7 @@ Azure, identifying 472 faulty ingestions from the summer
 • Prepared over 3000 datasets from survey collections for ML training using Pandas.
   `,
   
+  
   // Projects
   "AWS Cloud Club Founder": `
     Founded the first AWS Cloud Club in Canada! Hosted a 100+ studnet conference at the AWS office, featuring GenAI + Infrastructure labs, and industry panels. Led a Machine Learning API Camp for 50+ students on integrating Amazon Rekognition and Textract into a Vue3 app. Ran workshops on S3 hosting, SageMaker, and more.
@@ -46,6 +58,199 @@ Azure, identifying 472 faulty ingestions from the summer
   
   "Octoproject": `
     Built a Bluetooth-based anti-theft system using accelerometers to detect when personal items are touched. Sends real-time alerts via a React Native app using push notifications and WebSockets. Backend built in Go and Python, with firmware in C on Raspberry Pi. Secured with JWT, deployed via Docker and GitLab CI/CD
+  `,
+  
+  "Linguini": `
+    My friendgroup built Linguini, a daily linguistic puzzle game where players generate the longest possible words within random categories and compete on global and group leaderboards. The project includes secure account management, group creation and invitations, daily CRON-generated games, word validation with requests, and both global and local leaderboard views. We implemented the system with a Postgres database, the T3 stack (TypeScript, React, Next.js, tRPC, Tailwind), and dataset-driven category parsing to ensure accurate gameplay.
+    
+     https://github.com/BalajiLeninrajan/linguini
+  `,
+  
+  "MCP Marketplace Integration": `
+    Mijiji is a tool that enitrely automates the online selling pipeline. A user uploads a photo, and the system handles the posting through autonomous browser agents. It also negotiates with buyers and notifies the user when a deal is made. Built with Poke's API, FastMCP, browser-use, and Anthropic Sonnet 4.
+    https://github.com/16BitNarwhal/Mijiji
+  `,
+  
+  "Ranking Redwood City Cafes Until I Go Broke": `
+    At my Airbnb you can only book the kitchen twice a week for 2 hours max (im dead serious). I've therefore decided to use this term to go to tons of cafes.
+
+    Note I'm ranking them kind of harshly. If it's over a 5 then it's probably worth a visit.
+
+    <h3>The Baker Next Door → 6/10</h3>
+    <ul>
+      <li>Order: Grain salad with smoked salmon and iced latte</li>
+      <li>Literally no thoughts. It was good I guess. It tasted healthy.</li>
+    </ul>
+
+    <h3>Philz Coffee → 3/10</h3>
+    <ul>
+      <li>Order: rose latte</li>
+      <li>Reminded me of starbucks but with worse options</li>
+      <li>Studying pros: Has outlets</li>
+      <li>Accidentally went twice because I forgot I've been here and ordered the same thing</li>
+    </ul>
+
+    <h3>Cafe Stellato → 10/10</h3>
+    <ul>
+      <li>Icecream/sorbet bar</li>
+      <li>Order: dubai chocolate on chocolate chip cookie dough icecream</li>
+      <li>They also have a lot of fruit sorbet flavours ill try next time</li>
+    </ul>
+
+    <h3>Coffebar → 7/10</h3>
+    <ul>
+      <li>Great vanilla latte</li>
+      <li>A peanut butter + banana toast should not cost $12</li>
+    </ul>
+
+    <h3>Con Azucar Cafe → 100/10</h3>
+    <ul>
+      <li>Order: chiquito Iced duvalin latte (I have no clue what duvalin is but it was so good) and a torta de jamon sandwich</li>
+      <li>Mexican cafe with STUNNING colorful decor everywhere. The atmosphere is really relaxed. The food was great too. It literally feels like you're on vacation. I will 100% come here again.</li>
+      <li>Studying pros: Dim lighting and spanish music makes it easy to lock in. I was here for like 6 hours.</li>
+      <li>I went like 3 more times after this (do not get the pepino con limon please)</li>
+    </ul>
+  `,
+  
+  "Ranking Broadway Musicals": `
+    Note: There isn't a single one that I would say don't watch, these rankings are purely based on my opinions.
+
+    <h3>Wicked - 8/10</h3>
+    <ul>
+      <li>A classic. Met all my expectations the singing was amazing!</li>
+    </ul>
+
+    <h3>Hadestown - 10+/10</h3>
+    <ul>
+      <li>I used to love greek mythology growing up</li>
+      <li>Hadestown is a retelling of the orpheus and eurydice myth. You know how it will end but you still root for the characters anyways.</li>
+      <li>some politics —> the underworld mirrors capitalism and Hades is forcing the workers to build "the wall"</li>
+      <li>Catchy songs</li>
+      <li>I watched it with the original cast and the actor who played Hades is recognized for singing some of the lowest notes ever performed in a Broadway show</li>
+    </ul>
+
+    <h3>Hell's Kitchen - 2.5/10</h3>
+    <ul>
+      <li>Apparently it's supposed to partially be about the life story of Alicia Keys. I didn't know this until someone told me after the show. The plot felt all over the place. It was about a girl growing up in a poor part of new york and her struggles with her relationship with her mom (who was divorced). The girl was also falling in love with a street drummer boy, and a lady who was dying who lived in her building was teaching her how to play the piano.</li>
+      <li>They sang empire state of mind during it which was so cringe</li>
+      <li>The one positive thing I have to say about it is the main actress was really good she reminded me of Zendaya</li>
+    </ul>
+
+    <h3>Moulin Rouge - 2/10</h3>
+    <ul>
+      <li>I completely forgot the plot already</li>
+      <li>It was a jukebox musical so they used regular pop songs and tried to fit them into the musical. Like for example I remember them breaking out into singing chandelier by sia during an emotional scene.</li>
+    </ul>
+
+    <h3>Hamilton - 8/10</h3>
+    <ul>
+      <li>I was listening to the songs for many months afterwards</li>
+    </ul>
+
+    <h3>SIX - 7/10</h3>
+    <ul>
+      <li>It was about the 6 wives of King Henry the VIII. The songs were catchy and it was nice that they gave the wives a way to tell the story from their perspectives (instead of just being remembered as Henrys failed relationships)</li>
+      <li>The idea that the wives are singing their stories and competing for who had it worse is definitely unique but it undermined the supposed female empowerment aspect of the musical</li>
+    </ul>
+
+    <h3>Chicago - 4/10</h3>
+    <ul>
+      <li>The cell block tango was great</li>
+      <li>The stage set barely changed throughout the play it was pretty boring honestly</li>
+    </ul>
+
+    <h3>Operation Mincemeat - 3/10</h3>
+    <ul>
+      <li>The concept was cool it was about an operation during WW2 where the British used a dead body with fake invasion plans to trick the Germans</li>
+      <li>I personally didn't find all the british humor funny and the main character annoyed tf out of me</li>
+    </ul>
+
+    <h3>Great Gatsby - 10/10</h3>
+    <ul>
+      <li>Tied for personal favorite with hadestown</li>
+      <li>Haven't watched the movie or read the book beforehand so the plot was a surprise</li>
+      <li>I felt touched by the idea that Gatsby was chasing a dream that was obviously impossible, and his belief in it was so strong that it made you believe in it too until it all came crashing down at the end. It makes you reflect on your own dreams of the future and how hope can be both a driving factor but also extremely blinding.</li>
+    </ul>
+
+    <h3>Ones I want to watch next:</h3>
+    <ul>
+      <li>Mamma mia —> had an abba summer phase a couple of years ago so I still know the songs pretty well</li>
+      <li>Merrily We Roll Along —> I heard its about a friend group but the plot moves backwards in time. It starts with a huge argument the friends have, then goes back through their lives. At the end of the musical you see the friends meet and they're all so full of hope. It feels bittersweet because you know they will make many good memories but also how it will turn out. At the same time, knowing their long history makes you hopeful they will sort everything out and come back together in the future.</li>
+      <li>Maybe Happy Endings —> Won a bunch of tonys</li>
+      <li>Les Miserables → I love sad stories I don't think its on broadway rn though</li>
+    </ul>
+  `,
+  
+  "Life Milestones": `
+    <h3>Planning Stacey's Surprise Bachelorette</h3>
+    <p>Just a really core memory.</p>
+    <p>To impress a New Yorker who has seen all of the West Coast we chose to do the lower middle of the US. Santa Fe has really cute architecture, group craft/sport activities, and places to go out.</p>
+
+    <h3>Toronto Half Marathon</h3>
+    <p>Honestly the choice to run this was really spontaneous and I don't think I trained enough for it (I had to search up mid race how many miles a half-marathon is). The crowd energy and signs (ex, "you're faster than the ttc") made the race a lot of fun though. I will definitely do a half marathon again, maybe the golden gate one if I'm removed from the waitlist.</p>
+
+    <h3>AGG Team Canada</h3>
+    <img src="/images/gymn.jpg" alt="Gymnastics" style="max-width: 100%; height: auto; margin-bottom: 20px;">
+    
+    <p>I've been doing gymnastics since I was 5 and I'm really grateful I got to spend the last few years leading up to uni (and a little into uni) travelling and competing with the best team + coach I could've asked for.</p>
+
+    <h3>Maid of Honor Speech</h3>
+    <img src="/images/bd.jpg" alt="Bridal party" style="max-width: 100%; height: auto; margin-bottom: 20px;">
+    
+    <p>I'm really honored to be giving this speech in front of all of you. Thank you for coming all this way to make Staceys and Jaspers day so special. Shoutout to my family for not being late for once, it really is a miracle. Lastly, shoutout to Stacey's mom, who's really got it going on.</p>
+
+    <p>It feels so surreal to be standing here in Niagara-on-the-Lake on Stacey and Jasper's wedding day especially because it was right here, around eight years ago, that we met Jasper for the first time. I remember seeing Jasper and Stacey hold hands. It was really cute but I also remember being SO confused. When I was younger Stacey told me she wants to be the cool single aunt who travels the world. Who was this man who convinced her otherwise?</p>
+
+    <p>Honestly though, Stacey has never been predictable and that's what makes her story so great. So before we get to this part with Jasper, let's rewind to where it all began.</p>
+
+    <p>*Rewind*\n Growing up with Stacey. Stacey could make even the most boring things fun. Whether it was her running full speed as she slid me or Nika across the hallway in costco cardboard boxes, her creating makeshift indoor tents out of chairs and blankets or her going out into the backyard during thunderstorms to do cartwheels with us and then afterwards coming in soaked and covered in grass.</p>
+
+    <p>We also learned some really cool skills from her. We learned how to whistle with blades of grass, , and how to catch frogs. No, really, one time we caught 111 frogs in one day. On a more serious note, she taught me how to make the most out of life, how to always have a positive energy, and how to be a good older sister for nika.</p>
+
+    <p>When she headed off to university, it was the first time home felt a little incomplete. We went from placing seven forks at the dinner table to six, and that tiny difference felt bigger than we could have imagined. Our home became a place to gather, but never again a place where we all live together. We started by going to visit her every weekend. Then it was once a month. And when she moved to Seattle, we had to get used to catching up over our family whatsapp calls instead.</p>
+
+    <p>I've come to realize though, that she was never really fully gone. This was visible through subtle things at first, like her paintings hanging on every wall of the house, all the hand-me-downs we wore, and her room being left exactly how she left it 10 years ago. Then we started noticing holidays like new years became so much more special when she came home. And it wasn't just the things she left behind, it was all the life choices I ended up taking because she chose them first and she was my rolemodel.</p>
+
+    <p>In so many ways, Stacey has always been someone whose presence shapes everything around her. And tonight shows just how many people she and Jasper have touched along the way. All of you here have been such an important part of their lives, whether you grew up with them, helped them find each other, or stood by their side, you've helped create thousands of memories and you'll be part of so many more.</p>
+
+    <p>Now to the couple, when I first visited you guys in New york, something that struck me was the figurines on your shelves. I could easily identify which ones were jaspers and which ones were staceys. Jaspers dragons were sleek and intimidating and staceys were somehow cute??? Yet the mix of them sitting side by side on a shelf looked like a full collection. It looked complete. You two complement each other perfectly. Stacey's love for the unknown and Jasper's love for thinking things through. How calm and collected Jasper is while playing overcooked yet how chaotic Stacey is running around and putting out fires.</p>
+
+    <p>You also extend each other though. The way you both love adventures, games, exploring the world and that weird cooking show called delicious in the dungeon i will forever judge you for watching.</p>
+
+    <p>Jasper, you are the most perfect person for Stacey and you both bring out the best in each other.</p>
+
+    <p>Your future has so much in store for the two of you. On a smaller scale, dnd plot twists, discovering new brooklyn coffee/matcha shops, assembling new lego sets and maybe opening up a restaurant in santa fe stacey. On a large scale, love and accomplishing your dreams together.</p>
+
+    <p>Jasper, you are now officially part of the family though it already feels like you have always been.</p>
+
+    <p>Jasper, we hope you enjoy growing old with stacey as much as we enjoyed growing up with her.\n To the newlyweds!</p>
+
+    <p>My sisters reaction to the speech ❤️:</p>
+
+    <img src="/images/stacey.jpg" alt="Stacey" style="max-width: 100%; height: auto; margin-top: 20px;">
+  `,
+  
+  "Short Thoughts": `
+    <h3>My Grandparents</h3>
+    
+    <h4>Same stories</h4>
+    <p>Whenever I visit my grandparents place I hear the same stories over and over again... the story of her pet parrot, the first time she saw me, how she met my grandpa, my mother moving abroad for uni, etc. Stories I know by heart. Every time she tells them she's just as excited to tell it as she was last time. Does she remember she told me these already? I never ask because I don't really want to know.</p>
+    
+    <p>I always wonder if I'll tell the same memories repeatedly when I'm older. If yes, which moments will be so meaningful to me that my eyes will light up thinking about them almost 60 years later as I retell them over and over again?</p>
+    
+    <h4>Time passing</h4>
+    <p>When I was younger and my grandpa was in the garden, I would always open the curtain and wave to him from the window.</p>
+    
+    <p>Last week, my grandpa was in the garden. He doesn't live with us anymore, he was just visiting. I open the curtain. He looks up at the movement. I wave... as I always used to. He stands there looking blankly in my direction. He can't see me. He's losing his vision.</p>
+    
+    <p>I go outside to the garden. I yell "dedyshka" (grandpa!). "Nika?" He asks.</p>
+    
+    <p>This isn't a sad story. He recognized me as soon as I approached him. It's just a reminder that nothing stays the same forever, and I should appreciate the little moments.</p>
+    
+    <h3>People of the future/past</h3>
+    <p>I've come to realize that sometimes people I'm close with now are people I briefly crossed paths with many months earlier, back when they weren't really part of my life. It makes me wonder how many people we meet without realizing how significant they might eventually become.</p>
+    
+    <p>It works the other way too. When I read Circe by Madeline Miller, I found it interesting that since she's immortal, countless lives touched hers but only for a moment. Our lives are like that in smaller ways. Sometimes someone is part of your everyday, and then without realizing it, you've already had your last interaction with them.</p>
   `,
   
   // Hackathons
@@ -84,7 +289,7 @@ Azure, identifying 472 faulty ingestions from the summer
     At the Philadelphia Museum of Art, I met Judit Polgár, the top female chess player in history. She shared how she prepared for tournaments, her strategy to beat Kasparov using his own techniques, and her advice for succeeding as a woman in a male-dominated field. We watched her beat four of us at once in a live match, then ended the evening networking with Citadel traders and engineers.
   `,
   
-  "Jane Street WISE": `
+  "Jane Street WISE (2023), WiSE Reunion (2024), Insight - SWE Track (2025)": `
     Travelled to NYC with some of the coolest students I've ever met. We learned OCAML programming and probabilities, played strategic thinking games, learned about
     market making + liquidity provision, and more about the firm in general.
 
@@ -96,15 +301,19 @@ Azure, identifying 472 faulty ingestions from the summer
   `,
   
   "Harvard WeCode": `
-    Netowrking conference that I received the WiCS Innovation fund to attend. I met Tracy from AWS here, who inspired me to start the AWS Club at Waterloo.
+    Networking conference that I received the WiCS Innovation fund to attend. I met Tracy from AWS here, who inspired me to start the AWS Club at Waterloo.
   `,
   
   "OpenAI Leadership Exchange": `
-    Discussing the future of AI.
+    Met cool people
   `,
   
   "More Coming Soon...": `
     Feel free to reach out if you'd like to collaborate on something interesting!
+  `,
+  
+  "Other - Raiinet": `
+    Raiinet (with graphics and multiplayer capabilities, pinned on my GitHub)
   `
 };
 

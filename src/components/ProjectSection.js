@@ -3,9 +3,10 @@ import './ProjectSection.css';
 
 // Import images directly
 import faireImg from '../assets/faire.png';
+const rundooImg = '/images/rundoo.png';
 import jjImg from '../assets/j&j.png';
 import cloudClubImg from '../assets/CloudClub.png';
-import pokerImg from '../assets/poker.png';
+import pokerImg from '../assets/mijiji.png';
 import rayTracerImg from '../assets/rayTracer.png';
 import compilerImg from '../assets/compiler.png';
 import octoprotectImg from '../assets/octoprotect.png';
@@ -14,6 +15,12 @@ import soonImg from '../assets/soon.png';
 const ProjectSection = () => {
   const sections = {
     internships: [
+      {
+        title: "Rundoo",
+        subtitle: "Fullstack Engineering Intern",
+        description: "Push Notifications, Report Builderxx",
+        image: rundooImg
+      },
       {
         title: "Faire",
         subtitle: "Software Engineering Intern",
@@ -33,8 +40,8 @@ const ProjectSection = () => {
         image: cloudClubImg
       },
       {
-        title: "CFR Poker Optimization",
-        description: "Recursive optimization, Nash equilibrium",
+        title: "MIJIJI",
+        description: "MCP Marketplace Integration",
         image: pokerImg
       },
       {

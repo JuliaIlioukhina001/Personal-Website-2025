@@ -10,6 +10,18 @@
   overflow: hidden;
 }
 
+@media (max-width: 768px) {
+  .tech-stack {
+    top: 140px; /* Moved up from 160px */
+  }
+}
+
+@media (max-width: 480px) {
+  .tech-stack {
+    top: 140px; /* Moved up from 160px */
+  }
+}
+
 .scroll-container {
   width: 100%;
   overflow: hidden;
@@ -122,7 +134,4 @@
   z-index: 1;
 }
 
-/* If there are specific styles for the stars inside the wheel, adjust those too */
-.tech-item {
-  /* Keep the same relative positioning within the wheel */
-} 
+/* If there are specific styles for the stars inside the wheel, adjust those too */ 

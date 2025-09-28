@@ -121,18 +121,13 @@ const ClickSpark = ({
     extraScale,
   ]);
 
-  const handleClick = (e) => {
-    // Skip if clicking on an item
-    if (e.target.closest('.item')) return;
-    if (e.target.closest('button')) return;
-    if (e.target.closest('a')) return;
-    
+  const lastTouchTimeRef = useRef(0);
+  const touchCooldown = 300; // 300ms cooldown between touches
+
+  const createSparks = (x, y) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
+    
     const now = performance.now();
     const newSparks = Array.from({ length: sparkCount }, (_, i) => ({
       x,
@@ -144,6 +139,51 @@ const ClickSpark = ({
     sparksRef.current.push(...newSparks);
   };
 
+  const handleClick = (e) => {
+    // Skip if clicking on an item
+    if (e.target.closest('.item')) return;
+    if (e.target.closest('button')) return;
+    if (e.target.closest('a')) return;
+    
+    // Prevent double triggering on mobile
+    const now = performance.now();
+    if (now - lastTouchTimeRef.current < touchCooldown) {
+      return;
+    }
+    
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    lastTouchTimeRef.current = now;
+    createSparks(x, y);
+  };
+
+  const handleTouch = (e) => {
+    // Skip if touching on an item
+    if (e.target.closest('.item')) return;
+    if (e.target.closest('button')) return;
+    if (e.target.closest('a')) return;
+    
+    // Prevent double triggering
+    const now = performance.now();
+    if (now - lastTouchTimeRef.current < touchCooldown) {
+      return;
+    }
+    
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const touch = e.touches[0];
+    const x = touch.clientX - rect.left;
+    const y = touch.clientY - rect.top;
+
+    lastTouchTimeRef.current = now;
+    createSparks(x, y);
+  };
+
   return (
     <div 
       style={{
@@ -152,6 +192,7 @@ const ClickSpark = ({
         height: '100%'
       }}
       onClick={handleClick}
+      onTouchStart={handleTouch}
     >
       <canvas
         ref={canvasRef}

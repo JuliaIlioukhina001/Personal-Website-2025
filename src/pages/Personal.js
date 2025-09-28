@@ -18,7 +18,7 @@ const Personal = () => {
               <span className="section-icon">🏆</span>
               <h2>Sports</h2>
             </div>
-            <ul>
+            <ul className="no-hover-movement">
               <li>Ultimate Frisbee Intramurals</li>
               <li>Half Marathon May 2025</li>
               <li>Former Rhythmic Gymnastics Coach</li>
@@ -66,8 +66,8 @@ const Personal = () => {
               <h2>Favourite Places in Waterloo</h2>
             </div>
             <ul className="no-hover-movement">
-              <li>Axe throwing</li>
-              <li>Midnight Run Cafe (here almost every weekend!)</li>
+              <li>Williams Cafe (I actually have an addiction)</li>
+              <li>Midnight Run Cafe</li>
               <li>Foodie Fruttie</li>
               <li>Woodsworth Books</li>
             </ul>
