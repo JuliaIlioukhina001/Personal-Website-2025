@@ -104,7 +104,7 @@ const Professional = () => {
     internships: [
       {
         title: "Rundoo - Software Engineering Intern",
-        description: "Full-stack development, React, Node.js, database management",
+        description: "Report Builder, Notification Systems",
         image: "/images/rundoo1.png"
       },
       {
