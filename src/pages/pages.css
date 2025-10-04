@@ -415,6 +415,11 @@
   opacity: 1;
 }
 
+/* Prevent page shift when popup opens by maintaining scrollbar space */
+body.popup-open {
+  overflow: hidden;
+}
+
 .popup-close {
   position: absolute;
   top: 15px;

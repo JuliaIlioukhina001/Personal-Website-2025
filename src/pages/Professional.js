@@ -59,8 +59,8 @@ const Professional = () => {
       image: item.image
     });
     setPopupActive(true);
-    // Prevent body scrolling when popup is open
-    document.body.style.overflow = 'hidden';
+    // Prevent body scrolling when popup is open and maintain scrollbar space
+    document.body.classList.add('popup-open');
   };
 
   // Function to get description from the imported file
@@ -75,8 +75,8 @@ const Professional = () => {
   // Function to close popup
   const closePopup = () => {
     setPopupActive(false);
-    // Re-enable body scrolling
-    document.body.style.overflow = 'auto';
+    // Re-enable body scrolling and remove scrollbar space
+    document.body.classList.remove('popup-open');
   };
 
   // Close popup when clicking outside of it
