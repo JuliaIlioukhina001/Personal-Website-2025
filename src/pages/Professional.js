@@ -52,6 +52,9 @@ const Professional = () => {
 
   // Update openPopup function
   const openPopup = (item) => {
+    // Store current scroll position
+    const scrollY = window.scrollY;
+    
     setPopupContent({
       title: item.title,
       subtitle: item.subtitle || '',
@@ -59,7 +62,9 @@ const Professional = () => {
       image: item.image
     });
     setPopupActive(true);
+    
     // Prevent body scrolling when popup is open and maintain scrollbar space
+    document.body.style.top = `-${scrollY}px`;
     document.body.classList.add('popup-open');
   };
 
@@ -75,8 +80,12 @@ const Professional = () => {
   // Function to close popup
   const closePopup = () => {
     setPopupActive(false);
-    // Re-enable body scrolling and remove scrollbar space
+    
+    // Restore scroll position
+    const scrollY = document.body.style.top;
     document.body.classList.remove('popup-open');
+    document.body.style.top = '';
+    window.scrollTo(0, parseInt(scrollY || '0') * -1);
   };
 
   // Close popup when clicking outside of it

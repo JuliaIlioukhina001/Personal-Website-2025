@@ -417,7 +417,9 @@
 
 /* Prevent page shift when popup opens by maintaining scrollbar space */
 body.popup-open {
-  overflow: hidden;
+  overflow-y: scroll;
+  position: fixed;
+  width: 100%;
 }
 
 .popup-close {
