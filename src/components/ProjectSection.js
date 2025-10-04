@@ -56,7 +56,7 @@ const ProjectSection = () => {
       },
       {
         title: "Octoproject",
-        description: "Bluetooth security for personal belongings",
+        description: "Bluetooth security for belongings",
         image: octoprotectImg
       }
     ],

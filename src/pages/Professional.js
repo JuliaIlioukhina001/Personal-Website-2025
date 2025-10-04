@@ -141,7 +141,7 @@ const Professional = () => {
       },
       {
         title: "Octoproject",
-        description: "Bluetooth security for personal belongings",
+        description: "Bluetooth security for belongings",
         image: "/images/octoprotect.png"
       },
       {
