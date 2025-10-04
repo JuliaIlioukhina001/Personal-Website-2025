@@ -279,6 +279,8 @@ body {
   margin-right: 0.1rem;
   animation: coinSpin 4s ease-in-out infinite;
   transform-style: preserve-3d;
+  position: relative;
+  left: -5px;
 }
 
 @keyframes coinSpin {
