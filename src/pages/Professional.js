@@ -104,7 +104,7 @@ const Professional = () => {
     internships: [
       {
         title: "Rundoo - Software Engineering Intern",
-        description: "Report Builder, Notification Systems",
+        description: "Dynamic Report Builder (summary cards, aggregations, filterable), Notification Systems",
         image: "/images/rundoo1.png"
       },
       {
@@ -121,7 +121,7 @@ const Professional = () => {
     projects: [
       {
         title: "AWS Cloud Club Founder",
-        description: "First one in North America, 400+ members",
+        description: "400+ members, AWS Sponsored",
         image: "/images/CloudClub.png"
       },
       {
