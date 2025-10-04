@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import GooeyNav from './components/GooeyNav';
 import Professional from './pages/Professional';
@@ -15,6 +15,41 @@ import ScrollToTop from './components/ScrollToTop';
 import './App.css';
 
 function App() {
+  // Xeyes mouse tracking effect - clean transform approach
+  useEffect(() => {
+    const handleMouseMove = (e) => {
+      const pupils = document.querySelectorAll('.pupil');
+      pupils.forEach(pupil => {
+        const eye = pupil.parentElement;
+        const eyeRect = eye.getBoundingClientRect();
+        
+        // Get the center of the eye
+        const eyeX = eyeRect.left + eyeRect.width / 2;
+        const eyeY = eyeRect.top + eyeRect.height / 2;
+        
+        // Calculate the angle from eye to mouse
+        const angle = Math.atan2(e.clientY - eyeY, e.clientX - eyeX);
+        
+        // Move the pupil in the direction of the mouse
+        const distance = 6; // How far the pupil can move (reduced to stay within boundaries)
+        const pupilX = Math.cos(angle) * distance;
+        const pupilY = Math.sin(angle) * distance;
+        
+        // Use transform for smooth movement
+        pupil.style.transform = `translate(calc(-50% + ${pupilX}px), calc(-50% + ${pupilY}px))`;
+      });
+    };
+
+    // Only add mouse tracking on desktop
+    if (window.innerWidth > 768) {
+      document.addEventListener('mousemove', handleMouseMove);
+    }
+
+    return () => {
+      document.removeEventListener('mousemove', handleMouseMove);
+    };
+  }, []);
+
   return (
     <>
       <Router>
@@ -42,6 +77,16 @@ function App() {
                 <GooeyNav />
 
                 <div className="header-right">
+                  <div className="xeyes-container">
+                    <div className="eye">
+                      <div className="eyebrow"></div>
+                      <div className="pupil"></div>
+                    </div>
+                    <div className="eye">
+                      <div className="eyebrow"></div>
+                      <div className="pupil"></div>
+                    </div>
+                  </div>
                   <div className="motto">Dream it? → Build it.</div>
                   <div className="social-links">
                     <a href="https://www.linkedin.com/in/julia-ilioukhina/" target="_blank" rel="noopener noreferrer">
