@@ -281,14 +281,13 @@ const Professional = () => {
                 <img 
                   src={popupContent.image} 
                   alt={popupContent.title}
+                  className="popup-image"
                   style={{ 
-                    maxWidth: '100%', 
-                    height: 'auto', 
-                    maxHeight: '400px',
-                    objectFit: 'contain',
+                    width: '100%', 
+                    height: '300px', 
+                    objectFit: 'cover',
                     borderRadius: '8px',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
-                    backgroundColor: 'rgba(255, 255, 255, 0.05)'
+                    border: '1px solid rgba(255, 255, 255, 0.1)'
                   }}
                 />
               </div>
