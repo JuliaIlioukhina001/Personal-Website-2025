@@ -6,6 +6,7 @@ const HangingDecorations = () => {
   const [isAnimating, setIsAnimating] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [scrollVisible, setScrollVisible] = useState(true);
+  const [touchTimeout, setTouchTimeout] = useState(null);
   const location = useLocation();
 
   // Hide decorations on personal and blogs pages
@@ -25,6 +26,15 @@ const HangingDecorations = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Cleanup timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (touchTimeout) {
+        clearTimeout(touchTimeout);
+      }
+    };
+  }, [touchTimeout]);
+
   // If not visible, don't render
   if (!isVisible || !scrollVisible) return null;
 
@@ -43,13 +53,29 @@ const HangingDecorations = () => {
     { type: 'circle', length: '170px', delay: '0.6s' },
   ];
 
+  const handleTouchStart = () => {
+    // Clear any existing timeout
+    if (touchTimeout) {
+      clearTimeout(touchTimeout);
+    }
+    setIsAnimating(true);
+  };
+
+  const handleTouchEnd = () => {
+    // Set a timeout to stop animation after a delay
+    const timeout = setTimeout(() => {
+      setIsAnimating(false);
+    }, 2000); // Stop after 2 seconds (same as animation duration)
+    setTouchTimeout(timeout);
+  };
+
   return (
     <div 
       className="hanging-decorations" 
       onMouseEnter={() => setIsAnimating(true)}
       onMouseLeave={() => setIsAnimating(false)}
-      onTouchStart={() => setIsAnimating(true)}
-      onTouchEnd={() => setIsAnimating(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
     >
       {decorations.map((dec, index) => (
         <div 
