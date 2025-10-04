@@ -72,7 +72,7 @@ Azure, identifying 472 faulty ingestions from the summer
   `,
   
   "Ranking Redwood City Cafes Until I Go Broke": `
-    At my Airbnb you can only book the kitchen twice a week for 2 hours max (im dead serious). I've therefore decided to use this term to go to tons of cafes.
+    At my Airbnb you can only book the kitchen twice a week for 2 hours max (im dead serious). I've therefore decided to use this term to go to tons of cafes. There's also not much else to do in redwood.
 
     Note I'm ranking them kind of harshly. If it's over a 5 then it's probably worth a visit.
 
