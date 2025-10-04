@@ -103,6 +103,21 @@ Azure, identifying 472 faulty ingestions from the summer
       <li>A peanut butter + banana toast should not cost $12</li>
     </ul>
 
+
+     <h3>Coupa Cafe → 9/10</h3>
+    <ul>
+      <li>Right next to my office so I go here like every day for breakfast</li>
+      <li>Reminds me of williams</li>
+    </ul>
+
+    <h3>Franklin Street Cafe  → 6/10</h3>
+    <ul>
+      <li>Right next to the caltrain station so its fun to watch the trains go by</li>
+      <li>High quality food, massive portions</li>
+      <li>It feels like this cafe is targeted towards an older generation</li>
+    </ul>
+
+
     <h3>Con Azucar Cafe → 100/10</h3>
     <ul>
       <li>Order: chiquito Iced duvalin latte (I have no clue what duvalin is but it was so good) and a torta de jamon sandwich</li>
