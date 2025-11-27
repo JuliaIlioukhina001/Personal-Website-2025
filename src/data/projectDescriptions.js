@@ -1,16 +1,16 @@
 // Project descriptions for popups
 const projectDescriptions = {
   "Rundoo - Software Engineering Intern": `
-  Rundoo is a series A startup in Redwood City known by some waterloo students as the "dog startup" becuase of all our office dogs.
-  Rundoo is an online POS platform for hardware/paint stores.
-  So far I've:
+  Rundoo is a series A startup in Redwood City. Our core product is an online POS platofrm for paint/hardware stores.
+  So far I've worked on:
 
-  • Created the backend for a push notification system in Go
+  • An ACH payment system backend in Go with Stripe and a cron-powered reversion flow for failed payments
 
-  • Created summary cards that aggregate data on our report builder in TypeScript
-
-  `,
+  • The backbone of Rundoo's AI (dynamic report creation system in Go and TypeScript that can generate any informational and customizable report with groupings, aggregations, summary cards, exporting to multiple formats, and shared templates for clients)
   
+
+  • \nThe backend of a push notification system in Go used by clients to track real-time sales/orders
+  `,
   // Internships
   "Faire - Software Engineering Intern": `
 Faire is a late stage YC startup and a Forbes 2025 Top Startup Employer. They're an online wholesale marketplace that connects brands to retailers, with a mission
@@ -101,10 +101,21 @@ Azure, identifying 472 faulty ingestions from the summer
     <ul>
       <li>Great vanilla latte</li>
       <li>A peanut butter + banana toast should not cost $12</li>
+      <li>Lots of people working with laptops</li>
+    </ul>
+     <h3>Sanaa's Cafe → 8/10</h3>
+    <ul>
+      <li>Really good baklava</li>
+      <li>Open late</li>
     </ul>
 
 
-     <h3>Coupa Cafe → 9/10</h3>
+     <h3>Bloomsgiving Cafe → 10/10</h3>
+    <ul>
+      <li>Plant store and cafe in one</li>
+    </ul>
+
+    <h3>Coupa Cafe → 9/10</h3>
     <ul>
       <li>Right next to my office so I go here like every day for breakfast</li>
       <li>Reminds me of williams</li>

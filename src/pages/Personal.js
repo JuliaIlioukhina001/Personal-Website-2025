@@ -20,7 +20,7 @@ const Personal = () => {
             </div>
             <ul className="no-hover-movement">
               <li>Ultimate Frisbee Intramurals</li>
-              <li>Half Marathon May 2025</li>
+              <li>Half Marathon May 2025 (Toronto), Dec 2025 (St Jose)</li>
               <li>Former Rhythmic Gymnastics Coach</li>
               <li>Former Team Canada Member Aesthetic Group Gymnastics </li>
         
