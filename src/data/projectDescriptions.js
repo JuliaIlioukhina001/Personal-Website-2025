@@ -255,6 +255,19 @@ Azure, identifying 472 faulty ingestions from the summer
     <p>My sisters reaction to the speech ❤️:</p>
 
     <img src="/images/stacey.jpg" alt="Stacey" style="max-width: 100%; height: auto; margin-top: 20px;">
+
+    <h3>WENT SKYDIVING IN HAWAII!!!</h3>
+    <p>The view is gorgeous you can see the whole island (craters, white caps of waves, mountains, etc.)</p>
+    <p>I did NOT believe this would make it out of the gc thanks Iman + Jonathan for being my most spontaneous friends.</p>
+    <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
+      <img src="/images/before.jpg" alt="Before" style="max-width: 280px; height: auto; flex: 0 0 auto;">
+      <img src="/images/plane.jpeg" alt="Plane" style="max-width: 280px; height: auto; flex: 0 0 auto;">
+      <img src="/images/flight.jpeg" alt="Flight" style="max-width: 280px; height: auto; flex: 0 0 auto;">
+    </div>
+
+
+    <h3>Half Marathon #2 (Quarry Lakes Zombie Runner)</h3>
+    <p>First half marathon where I didn't stop to walk! This one also didn't have any crowds so there wasn't any adrenaline and I'm really proud of this one.</p>
   `,
   
   "Short Thoughts": `

@@ -22,7 +22,7 @@ const Blogs = () => {
     },
     {
       title: "Life Milestones",
-      excerpt: "Maid of Honor Speech, Planning Stacey's Surprise Bachelorette, Toronto Half Marathon, AGG Team Canada",
+      excerpt: "Maid of Honor Speech, Planning Stacey's Surprise Bachelorette, Toronto Half Marathon, AGG Team Canada, Skydiving, Half Marathon #2",
       category: "Personal"
     },
     {

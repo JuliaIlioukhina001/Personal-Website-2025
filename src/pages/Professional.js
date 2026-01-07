@@ -113,7 +113,7 @@ const Professional = () => {
     internships: [
       {
         title: "Rundoo - Software Engineering Intern",
-        description: "Dynamic Report Builder (summary cards, aggregations, filterable), Notification Systems",
+        description: "ACH Payment System, Dynamic Report Builder, Notification Systems",
         image: "/images/rundoo1.png"
       },
       {
