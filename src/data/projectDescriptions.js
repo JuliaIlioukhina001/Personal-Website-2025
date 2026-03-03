@@ -1,15 +1,55 @@
 // Project descriptions for popups
 const projectDescriptions = {
   "Rundoo - Software Engineering Intern": `
-  Rundoo is a series A startup in Redwood City. Our core product is an online POS platofrm for paint/hardware stores.
-  So far I've worked on:
+Rundoo is a series A startup!
 
-  • An ACH payment system backend in Go with Stripe and a cron-powered reversion flow for failed payments
+Here's Rundoo's Product:
+An online POS and all-in-one management system for niche verticals (paint, hardware, farm/feed, plant nurseries (upcoming)). Rundoo provides the following software: A client web app, a client app, vendor-specific integrations, and an app for the client's customers.
 
-  • The backbone of Rundoo's AI (dynamic report creation system in Go and TypeScript that can generate any informational and customizable report with groupings, aggregations, summary cards, exporting to multiple formats, and shared templates for clients)
-  
+<img src="/images/main.png" alt="Rundoo product diagram" style="max-width: 100%; height: auto; margin: 20px 0;">
 
-  • \nThe backend of a push notification system in Go used by clients to track real-time sales/orders
+I worked on the client/customer side across 2 teams as a SWE intern using Go/TypeScript.
+
+<strong>Report Builder Team:</strong> Backbone of Rundoo's AI system. The main goal of report builder is to dynamically generate any informational report a customer can ask for. Report builder was fully built in ~1.5 months with a team of around 4 people.
+
+There are 3 main methods for using report builder:
+
+1. <strong>Using the UI:</strong> After selecting a base data (such as transactions), users can:
+• Select columns they want displayed
+• Group by certain rows or columns
+• Apply filters
+• Apply an aggregation to a column (for example, instead of having the amount of total revenue across all transactions per day it can show the max transaction amount for that day)
+• See summary cards at the top which can also apply aggregations to data
+• Reorder columns through a drag-and-drop UI
+• Click into a specific cell to see a drill down view of how that cell was calculated
+• Compare across different date ranges
+• Save, export to any format (pdf, excel, etc.)
+• Reset the report to a previously saved version
+
+2. Users can go onto the saved report sections which includes commonly accessed reports by all customers (such as inventory by month).
+
+3. Almost all requests to the AI chatbot can be converted into an API request to our report builder system that the LLM then analyzes. For example, "what is my best-selling product last year" can be converted into a sold products report grouped by product id, filtered on a time period of last year, and a max aggregation applied to the "amount" column.
+
+<hr style="border: none; border-top: 1px solid rgba(255,255,255,0.3); margin: 1rem 0 0.4rem 0;" />
+
+<strong>Ledger Team:</strong> Managing any financial records.
+
+My main work on the ledger team:
+I built an ACH payment system at Rundoo to let customers pay off their charge balances directly from a bank account. Many Rundoo clients allow customers to make repeated purchases, such as buying supplies weekly, under a running charge, which is settled later through a bill payment. Before this project, most monitored payments were handled through credit cards, which introduced high external processing fees. This project added ACH as a first-class payment method, giving clients a faster, lower-cost alternative while integrating cleanly with existing billing, ledger, and refund flows.
+
+To begin, customers securely add and verify a bank account. On web, the backend creates a Stripe-hosted bank setup session and sends the setup link via email or SMS using SendGrid and Twilio. On mobile, bank verification happens in-session using Stripe's bank-linking flow. In both cases, the verified bank account is saved and can be reused for future bill payments.
+
+Verified bank accounts are stored as saved ACH payment methods using Stripe PaymentMethod objects of type us_bank_account. Customers can list their saved bank accounts by querying Stripe's PaymentMethods API, view key identifying metadata such as the bank name and last four digits, select a specific payment method when creating a bill payment, and delete accounts by detaching the PaymentMethod from the Stripe customer to prevent future use.
+
+Because ACH payments have long processing times, after asking customers we designed the flow around asynchronous settlement. Bill payments initially enter a pending state and are treated as successful for balance calculations, allowing customers to continue operations without waiting for bank settlement. The payment state is later finalized as succeeded or failed once the bank outcome is known, with the ledger updated accordingly.
+
+A scheduled cron job reconciles ACH payments and refunds by querying Stripe for the latest status of associated PaymentIntents. It polls pending ACH PaymentIntents to determine whether they ultimately succeeded or failed, expanding the intent to retrieve charge details when available. If a payment fails, the system triggers a bill payment refund and updates the ledger accordingly. The cron also monitors for failed bill payment refunds on Stripe's side.
+
+Lastly, I extended the existing autopay system to support ACH as a primary payment method, enabling scheduled bill payments to draw from saved bank accounts. I also implemented a notification pipeline that emits events on ACH payment state transitions and routes them to email, SMS, and in-app channels. These notifications are delivered via SendGrid and Twilio and are triggered for key outcomes such as successful settlement and failed payments, ensuring customers receive timely, consistent updates throughout the asynchronous ACH lifecycle.
+
+The flow:
+
+<img src="/images/proj.png" alt="Rundoo flow" style="max-width: 100%; height: auto; margin: 20px 0;">
   `,
   // Internships
   "Faire - Software Engineering Intern": `

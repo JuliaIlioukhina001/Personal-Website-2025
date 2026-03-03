@@ -580,6 +580,22 @@ body.popup-open {
   text-align: left !important;
 }
 
+.popup-body .popup-description {
+  white-space: pre-line;
+}
+
+.popup-body .popup-description img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1rem 0;
+  border-radius: 6px;
+}
+
+.popup-body .popup-description strong {
+  font-weight: 600;
+}
+
 /* Style the scrollbar in the popup */
 .popup-content::-webkit-scrollbar {
   width: 8px;

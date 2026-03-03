@@ -301,9 +301,11 @@ const Professional = () => {
                 />
               </div>
             )}
-            {popupContent.description.split('\n\n').map((paragraph, index) => (
-              <p key={index} style={{ marginBottom: '1rem' }}>{paragraph}</p>
-            ))}
+            <div
+              className="popup-description"
+              dangerouslySetInnerHTML={{ __html: popupContent.description }}
+              style={{ lineHeight: 1.6 }}
+            />
           </div>
         </div>
       </div>
