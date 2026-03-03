@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState } from "react";
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import "./GooeyNav.css";
 
 const GooeyNav = () => {
@@ -170,6 +170,8 @@ const GooeyNav = () => {
         }
       }, 50);
     }
+    // Intentionally only run on pathname change; createParticles/navItems are stable for this effect
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname]);
 
   useEffect(() => {
