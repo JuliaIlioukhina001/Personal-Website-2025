@@ -19,8 +19,8 @@ const Personal = () => {
               <h2>Sports</h2>
             </div>
             <ul className="no-hover-movement">
-              <li>Ultimate Frisbee Intramurals</li>
-              <li>Half Marathon May 2025 (Toronto), Dec 2025 (St Jose)</li>
+              <li>Ultimate Frisbee Intramurals, Spikeball Intramurals</li>
+              <li>Half Marathon May 2025 (Toronto), Dec 2025 (St Jose), Full Marathon Upcoming</li>
               <li>Former Rhythmic Gymnastics Coach</li>
               <li>Former Team Canada Member Aesthetic Group Gymnastics </li>
         

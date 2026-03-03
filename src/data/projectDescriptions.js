@@ -213,7 +213,7 @@ Azure, identifying 472 faulty ingestions from the summer
     <p>To impress a New Yorker who has seen all of the West Coast we chose to do the lower middle of the US. Santa Fe has really cute architecture, group craft/sport activities, and places to go out.</p>
 
     <h3>Toronto Half Marathon</h3>
-    <p>Honestly the choice to run this was really spontaneous and I don't think I trained enough for it (I had to search up mid race how many miles a half-marathon is). The crowd energy and signs (ex, "you're faster than the ttc") made the race a lot of fun though. I will definitely do a half marathon again, maybe the golden gate one if I'm removed from the waitlist.</p>
+    <p>Honestly the choice to run this was really spontaneous and I don't think I trained enough for it (I had to search up mid race how many miles a half-marathon is). The crowd energy and signs (ex, "you're faster than the ttc") made the race a lot of fun though. I will definitely do a half marathon again!</p>
 
     <h3>AGG Team Canada</h3>
     <img src="/images/gymn.jpg" alt="Gymnastics" style="max-width: 100%; height: auto; margin-bottom: 20px;">
