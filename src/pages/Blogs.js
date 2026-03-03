@@ -36,7 +36,7 @@ const Blogs = () => {
     <div className="page-container">
       <div className="blogs-header">
         <h1>Thoughts & Blogs</h1>
-        <p className="blogs-subtitle">Trying to get back into writing a bit!</p>
+        <p className="blogs-subtitle">Anything & Everything!</p>
       </div>
       
       <div className="blogs-content">
