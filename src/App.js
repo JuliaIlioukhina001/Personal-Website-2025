@@ -1,16 +1,16 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import GooeyNav from './components/GooeyNav';
+import GooeyNav from './components/layout/GooeyNav';
 import Professional from './pages/Professional';
 import Blogs from './pages/Blogs';
 import BlogPost from './pages/BlogPost';
 import Personal from './pages/Personal';
-import TechStack from './components/TechStack';
-import CircleParticles from './components/CircleParticles';
-import HangingDecorations from './components/HangingDecorations';
-import ClickSpark from './components/ClickSpark';
-import BlackBackground from './components/BlackBackground';
-import Footer from './components/Footer';
+import TechStack from './components/layout/TechStack';
+import CircleParticles from './components/effects/CircleParticles';
+import HangingDecorations from './components/effects/HangingDecorations';
+import ClickSpark from './components/effects/ClickSpark';
+import BlackBackground from './components/effects/BlackBackground';
+import Footer from './components/layout/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import './App.css';
 
