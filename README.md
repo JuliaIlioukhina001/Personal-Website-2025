@@ -1,4 +1,4 @@
- ## Heyy welcome to my website!
+ ## Hey welcome to my website!
 
 repping the retro theme before it was trending
 
