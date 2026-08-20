@@ -1,7 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import './Professional.css';
 import './pages.css';
 import projectDescriptions from '../data/projectDescriptions';
+import CircleParticles from '../components/effects/CircleParticles';
+import SleepingBear from '../components/effects/SleepingBear';
+import MobileNotice from '../components/effects/MobileNotice';
 // Import the images from the assets folder
 // import faireImage from '../assets/faire.png';
 // import jjImage from '../assets/j&j.png';
@@ -59,7 +63,7 @@ const Professional = () => {
       title: item.title,
       subtitle: item.subtitle || '',
       description: getDescription(item.title),
-      image: item.image
+      image: item.hidePopupImage ? '' : item.image
     });
     setPopupActive(true);
     
@@ -112,6 +116,11 @@ const Professional = () => {
   const sections = {
     internships: [
       {
+        title: "Notion - Infra Backend Intern",
+        description: "Distributed data model inspired by TAO",
+        image: "/images/notion.svg"
+      },
+      {
         title: "Rundoo - Software Engineering Intern",
         description: "ACH Payment System, Dynamic Report Builder, Notification Systems",
         image: "/images/rundoo1.png"
@@ -125,6 +134,18 @@ const Professional = () => {
         title: "Johnson & Johnson - Data + Backend",
         description: "Backend for Snowflake data updating app, Recon frameworks for data ingestion, ML",
         image: "/images/j&j.png"
+      },
+      {
+        title: "Hack the North - Sponsorships Team",
+        description: "Sponsorships, VC involvement",
+        image: "/images/htn-sponsorships.svg"
+      },
+      {
+        title: "Coming Soon...",
+        description: "Stay tuned",
+        image: "/images/astro.webp",
+        astronaut: true,
+        hidePopupImage: true // popup is just the Spotify embed
       }
     ],
     projects: [
@@ -154,9 +175,9 @@ const Professional = () => {
         image: "/images/octoprotect.png"
       },
       {
-        title: "Other - Raiinet",
-        description: "More projects",
-        image: "/images/astro.webp"
+        title: "Mural",
+        description: "Painting",
+        image: "/images/mural.jpg"
       }
     ],
     hackathons: [
@@ -221,44 +242,49 @@ const Professional = () => {
 
   return (
     <div className="professional">
+      <MobileNotice />
       <div className="sections-container">
         {Object.entries(sections).map(([sectionName, items], index) => {
           // Remove special handling for hackathons2
           return (
             <section 
               key={sectionName} 
-              className={`section ${sectionName}-section ${sectionName === 'hackathons' || sectionName === 'conferences' ? 'compact-section' : ''}`}
+              className={`section ${sectionName}-section`}
               // Remove ref for hackathons section
             >
               <div className="section-header">
                 <h2>{sectionName.charAt(0).toUpperCase() + sectionName.slice(1)}</h2>
+                {sectionName === 'internships' && <SleepingBear />}
               </div>
               <div className="items-grid">
                 {items.map((item, itemIndex) => (
-                  <div 
-                    key={itemIndex} 
-                    className="item"
-                    // Remove ref for HawkHacks
+                  item.placeholder ? (
+                    <div key={itemIndex} className="item placeholder-item" data-title={item.title}>
+                      <div className="placeholder-box">✦</div>
+                      <div className="item-content">
+                        <h3>{item.title}</h3>
+                        {item.description && <p>{item.description}</p>}
+                      </div>
+                    </div>
+                  ) : (
+                  <div
+                    key={itemIndex}
+                    className={`item${item.astronaut ? ' astronaut-item' : ''}`}
                     data-title={item.title}
                     style={{cursor: 'pointer'}}
                     onClick={() => openPopup(item)}
                   >
+                    {item.astronaut && <CircleParticles />}
                     {item.image ? (
                       <div className="company-image-container">
-                        <img 
+                        <img
                           src={item.image}
-                          alt={item.title} 
+                          alt={item.title}
                           className="company-image"
-                          style={{ 
-                            width: '100%', 
-                            height: '100%', 
-                            objectFit: 'cover',
-                            objectPosition: 'center'
-                          }}
                         />
                       </div>
                     ) : (
-                      <div className="placeholder-image"></div>
+                      <div className="placeholder-box"></div>
                     )}
                     <div className="item-content">
                       <h3>{item.title}</h3>
@@ -266,6 +292,7 @@ const Professional = () => {
                       <p>{item.description}</p>
                     </div>
                   </div>
+                  )
                 ))}
               </div>
             </section>
@@ -273,8 +300,10 @@ const Professional = () => {
         })}
       </div>
       
-      {/* Popup overlay */}
-      <div 
+      {/* Popup overlay — rendered in a portal so it escapes the
+          route-container stacking context and sits above the fixed header */}
+      {createPortal(
+      <div
         className={`popup-overlay ${popupActive ? 'active' : ''}`}
         onClick={handleOverlayClick}
       >
@@ -308,7 +337,9 @@ const Professional = () => {
             />
           </div>
         </div>
-      </div>
+      </div>,
+      document.body
+      )}
     </div>
   );
 };

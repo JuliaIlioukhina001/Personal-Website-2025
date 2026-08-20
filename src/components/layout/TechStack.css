@@ -10,15 +10,11 @@
   overflow: hidden;
 }
 
-@media (max-width: 768px) {
+/* Below 1430px the two-row header (160px tall) is in use: sit the strip
+   just under it, clear of the nav row */
+@media (max-width: 1430px) {
   .tech-stack {
-    top: 140px; /* Moved up from 160px */
-  }
-}
-
-@media (max-width: 480px) {
-  .tech-stack {
-    top: 140px; /* Moved up from 160px */
+    top: 140px;
   }
 }
 

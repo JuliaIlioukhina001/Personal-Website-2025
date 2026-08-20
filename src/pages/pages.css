@@ -378,13 +378,12 @@
   background-color: rgba(0, 0, 0, 0.7);
   display: flex;
   justify-content: center;
-  align-items: flex-start;
+  align-items: center;
   z-index: 99999;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.3s ease, visibility 0.3s ease;
   padding: 20px;
-  overflow-y: auto;
 }
 
 .popup-overlay.active {
@@ -398,15 +397,17 @@
   padding: 2rem;
   max-width: 800px;
   width: 90%;
-  max-height: 80vh;
-  overflow-y: auto;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   position: relative;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   border: 1px solid rgba(255, 255, 255, 0.1);
   transform: scale(0.9);
   opacity: 0;
   transition: transform 0.3s ease, opacity 0.3s ease;
-  margin: 120px auto 40px auto;
+  margin: 0 auto;
   z-index: 10000;
 }
 
@@ -450,16 +451,16 @@ body.popup-open {
 /* Mobile popup adjustments */
 @media (max-width: 768px) {
   .popup-overlay {
-    padding: 180px 10px 10px 10px; /* Move popup down even more */
-    align-items: flex-start;
+    padding: 15px 10px;
+    align-items: center;
   }
-  
+
   .popup-content {
     width: 95%;
     max-width: 95%;
-    max-height: 70vh; /* Reduced height to ensure X button is visible */
+    max-height: 85vh;
     padding: 1.5rem;
-    margin: 0 auto 20px auto; /* Remove top margin, keep bottom */
+    margin: 0 auto;
     border-radius: 8px;
   }
   
@@ -501,15 +502,15 @@ body.popup-open {
 
 @media (max-width: 480px) {
   .popup-overlay {
-    padding: 200px 10px 10px 10px; /* Move even further down on small mobile */
+    padding: 10px;
   }
-  
+
   .popup-content {
     width: 98%;
     max-width: 98%;
     padding: 1rem;
-    margin: 0 auto 10px auto; /* Remove top margin */
-    max-height: 65vh; /* Further reduced height */
+    margin: 0 auto;
+    max-height: 88vh;
   }
   
   .popup-close {
@@ -538,8 +539,10 @@ body.popup-open {
 .popup-header {
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
+  padding-right: 50px; /* Make room for close button */
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   text-align: left;
+  flex-shrink: 0;
 }
 
 .popup-title {
@@ -560,6 +563,9 @@ body.popup-open {
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.9);
   text-align: left;
+  overflow-y: auto;
+  min-height: 0;
+  padding-right: 6px;
 }
 
 .popup-body p {
@@ -597,21 +603,21 @@ body.popup-open {
 }
 
 /* Style the scrollbar in the popup */
-.popup-content::-webkit-scrollbar {
+.popup-body::-webkit-scrollbar {
   width: 8px;
 }
 
-.popup-content::-webkit-scrollbar-track {
+.popup-body::-webkit-scrollbar-track {
   background: rgba(0, 0, 0, 0.2);
   border-radius: 4px;
 }
 
-.popup-content::-webkit-scrollbar-thumb {
+.popup-body::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.2);
   border-radius: 4px;
 }
 
-.popup-content::-webkit-scrollbar-thumb:hover {
+.popup-body::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.3);
 }
 
@@ -811,6 +817,11 @@ body:has(.popup-overlay.active) canvas:not(.popup-overlay canvas) {
 body:has(.blog-post-page) .hanging-decorations {
   left: 2% !important;
   right: auto !important;
+}
+
+/* Hide the crescent moon on blog post pages — the relocated decorations occupy its spot */
+body:has(.blog-post-page) .crescent-moon {
+  display: none !important;
 }
 
 /* Hide metallic wheel and hanging decorations on mobile for blog pages */

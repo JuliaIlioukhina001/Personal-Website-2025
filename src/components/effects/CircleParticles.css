@@ -1,33 +1,30 @@
+/* The astronaut's head. Positioned relative to the Raiinet tile (its
+   body), centered above it and overlapping slightly so they read as
+   one figure. Sized as a % of the tile, so head and body scale
+   together at every screen width. */
 .circle-container {
   position: absolute;
-  right: 3%;
-  bottom: 60%;
-  width: 260px;
-  height: 260px;
-  z-index: 2;
+  top: 0;
+  left: 50%;
+  width: 76%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -78%);
+  z-index: 3;
   opacity: 0;
   transition: opacity 0.5s ease;
-  pointer-events: none;
+  /* interactive: the star-dust reacts to the mouse, and clicks
+     bubble up to the tile so the popup still opens */
+  pointer-events: auto;
+}
+
+.circle-container.loaded {
+  opacity: 1;
 }
 
 @media (max-width: 768px) {
   .circle-container {
-    display: none; /* Hide metallic wheel on mobile */
+    display: none; /* Hide the head on mobile carousels */
   }
-}
-
-.circle-container.visible {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.circle-container.hidden {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.circle-container.loaded {
-  transition: opacity 0.5s ease;
 }
 
 .metallic-circle {
@@ -64,188 +61,11 @@
   animation: rotate 20s linear infinite;
 }
 
-.particle {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  background: white;
-  border-radius: 50%;
-  opacity: 0.8;
-}
-
-.star {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  background: white;
-  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-  opacity: 0.8;
-}
-
-/* Position particles in a circle */
-.particle-0 { top: 50%; left: 0; }
-.particle-1 { top: 15%; left: 15%; }
-.particle-2 { top: 0; left: 50%; }
-.particle-3 { top: 15%; right: 15%; }
-.particle-4 { top: 50%; right: 0; }
-.particle-5 { bottom: 15%; right: 15%; }
-.particle-6 { bottom: 0; left: 50%; }
-.particle-7 { bottom: 15%; left: 15%; }
-.particle-8 { top: 30%; left: 30%; }
-.particle-9 { bottom: 30%; right: 30%; }
-
-/* Position stars */
-.star-0 { top: 20%; right: 10%; }
-.star-1 { top: 40%; left: 5%; }
-.star-2 { bottom: 30%; left: 15%; }
-.star-3 { bottom: 10%; right: 20%; }
-.star-4 { top: 60%; right: 5%; }
-.star-5 { top: 80%; left: 25%; }
-
-/* Add responsive behavior for the circle container */
-@media (max-width: 1715px) {
-  .circle-container {
-    width: 240px;
-    height: 240px;
-    right: 1.2%;
-    bottom: 63%;
-  }
-}
-
-@media (max-width: 1700px) {
-  .circle-container {
-    width: 245px;
-    height: 245px;
-    right: 2%;
-    bottom: 62%;
-  }
-}
-
-@media (max-width: 1670px) {
-  .circle-container {
-    width: 240px;
-    height: 240px;
-    right: 2.5%;
-    bottom: 61%;
-  }
-}
-
-@media (max-width: 1560px) {
-  .circle-container {
-    width: 230px;
-    height: 230px;
-    right: 1.9%;
-    bottom: 60%;
-  }
-}
-
-@media (max-width: 1500px) {
-  .circle-container {
-    width: 225px;
-    height: 225px;
-    right: 2.55%;
-    bottom: 60%;
-  }
-}
-
-@media (max-width: 1400px) {
-  .circle-container {
-    width: 220px;
-    height: 220px;
-    right: 2.5%;
-    bottom: 60%;
-  }
-}
-
-@media (max-width: 1000px) {
-  .circle-container {
-    width: 180px;
-    height: 180px;
-    right: 2%;
-    bottom: 60%;
-  }
-}
-
-@media (max-width: 768px) {
-  .circle-container {
-    width: 150px;
-    height: 150px;
-    right: 1.5%;
-    bottom: 60%;
-  }
-}
-
-@media (max-width: 480px) {
-  .circle-container {
-    width: 120px;
-    height: 120px;
-    right: 1%;
-    bottom: 60%;
-  }
-}
-
-@media (max-width: 360px) {
-  .circle-container {
-    width: 100px;
-    height: 100px;
-    right: 0.5%;
-    bottom: 60%;
-  }
-}
-
 @keyframes rotate {
   from {
     transform: rotate(0deg);
   }
   to {
     transform: rotate(360deg);
-  }
-}
-
-/* Add responsive behavior for larger screens */
-@media (min-width: 2050px) {
-  .circle-container {
-    width: 300px;
-    height: 300px;
-    right: 3%;
-    bottom: 64%;
-  }
-  
-  .metallic-circle {
-    width: 115%;
-    height: 115%;
-    left: -7.5%;
-  }
-}
-
-@media (min-width: 2250px) {
-  .circle-container {
-    width: 300px;
-    height: 300px;
-    right: 3.1%;
-    bottom: 66%;
-  }
-  
-  .metallic-circle {
-    width: 116.5%;
-    height: 116.5%;
-    left: -8.25%;
-  }
-}
-
-/* Modify the media query for 1390px */
-@media (max-width: 1390px) {
-  .circle-container {
-    width: 220px;
-    height: 220px;
-    right: 1%; /* Decreased right value to shift it more to the left */
-    bottom: 60%;
-  }
-  
-  .metallic-circle {
-    width: 112%;
-    height: 112%;
-    left: -6%;
-    top: -2.5%;
   }
 }

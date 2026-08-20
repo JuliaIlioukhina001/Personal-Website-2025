@@ -1,154 +1,165 @@
-/* Rename this to pages.css and move it to src/pages/pages.css */
+/* ===================== Professional page ===================== */
 
-.page-container {
-  min-height: calc(100vh - 160px);
-  background: black;
-  color: white;
-  width: 100%;
-  position: relative;
-  z-index: 1;
-  padding: 2rem;
-  opacity: 1;
-  transition: opacity 0.3s ease;
-}
-
-.section {
-  padding: 0.3rem 1rem 1.5rem 1rem;
-  margin-bottom: 0;
-  position: relative;
-}
-
-@media (max-width: 768px) {
-  .section {
-    padding: 0.2rem 0.5rem 1rem 0.5rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .section {
-    padding: 0.1rem 0.25rem 0.75rem 0.25rem;
-  }
-}
-
-.section h2 {
-  margin-bottom: 0;
-  font-size: 1.25rem;
-  color: white;
-  text-align: left;
-  padding-left: 0;
-  padding-bottom: 0;
-}
-
-.sections-container {
+.professional .sections-container {
+  max-width: 96.5%;
+  margin: -60px auto 0;
   padding: 0.5rem;
   color: white;
-  margin-top: -60px;
-  max-width: 96.5%;
-  margin-left: auto;
-  margin-right: auto;
   display: flex;
   flex-direction: column;
 }
 
-@media (max-width: 768px) {
-  .sections-container {
-    margin-top: 120px; /* Reduced from 150px to move carousel up */
-    max-width: 98%;
-    padding: 0.25rem;
-  }
+.professional .section {
+  position: relative;
+  margin: 0;
+  padding: 0 1rem 5px 1rem;
 }
 
-@media (max-width: 480px) {
-  .sections-container {
-    margin-top: 120px; /* Reduced from 150px to move carousel up */
-    max-width: 99%;
-    padding: 0.1rem;
-  }
+/* Push the first row down past the hero area (helmet + hanging stars),
+   landing it where Projects used to start */
+.professional .section.internships-section {
+  padding-top: 255px;
 }
 
-.section:not(:first-child) {
-  margin-top: 0 !important;
+/* Section titles: small-caps label with a hairline that runs the full
+   row width, tying the title to its grid (matches the 1px string lines
+   of the hanging decorations) */
+.professional .section-header {
+  position: relative; /* anchor for the sleeping bear */
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 10px 0;
+  padding: 0;
+  border-bottom: none;
 }
 
-.item {
+.professional .section-header::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.04));
+}
+
+.professional .section h2 {
+  margin: 0;
+  padding: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: white;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+/* ---------- Tile grid: always 6 columns on desktop so tiles stay
+   the same size relative to the screen at every width ---------- */
+.professional .items-grid {
+  display: grid;
+  /* minmax(0, 1fr) so long nowrap titles can't stretch their column -
+     every tile stays exactly the same width */
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-top: 3px;
+}
+
+.professional .item {
+  position: relative; /* anchor for the astronaut head */
   background: transparent;
   border-radius: 4px;
-  overflow: hidden;
-  transition: transform 0.3s ease;
-  height: 185px;
+  overflow: visible; /* let the head poke above the Raiinet tile */
   display: flex;
   flex-direction: column;
+  transition: transform 0.3s ease;
 }
 
-@media (max-width: 768px) {
-  .item {
-    height: 185px; /* Keep same height as desktop */
-    width: 250px; /* Set fixed width for carousel */
-  }
-}
-
-@media (max-width: 480px) {
-  .item {
-    height: 185px; /* Keep same height as desktop */
-    width: 220px; /* Slightly smaller width for mobile */
-  }
-}
-
-.item:hover {
+.professional .item:hover {
   transform: translateY(-5px);
 }
 
-/* Touch-friendly hover effects */
+/* Placeholder tiles are not clickable */
+.professional .placeholder-item {
+  cursor: default;
+}
+
+.professional .placeholder-item:hover {
+  transform: none;
+}
+
+/* Touch devices: no hover lift */
 @media (hover: none) and (pointer: coarse) {
-  .item:hover {
+  .professional .item:hover {
     transform: none;
   }
-  
-  .item:active {
+
+  .professional .item:active {
     transform: translateY(-2px);
   }
 }
 
-.placeholder-image {
+/* ---------- Images: one shared aspect ratio at every size.
+   5:2 matches the natural shape of the logo banners (~2.4-2.7:1),
+   so cover fills the box edge-to-edge with barely any cropping ---------- */
+.professional .company-image-container {
   width: 100%;
-  height: 120px;
-  background-color: transparent;
-  margin-bottom: 10px;
+  aspect-ratio: 5 / 2;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  margin-bottom: 5px;
+  /* Grey border with a small black gap between it and the image */
+  background-color: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  padding: 4px;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
-.placeholder-image img {
-  max-width: 80%;
-  max-height: 80%;
-  object-fit: contain;
+.professional .company-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background-color: white; /* backs transparent logos */
+  border-radius: 2px;
 }
 
-.item-content {
-  padding: 0.3rem 0.5rem 0.5rem 0;
+.professional .placeholder-box {
+  width: 100%;
+  aspect-ratio: 5 / 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 5px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 1.5rem;
+}
+
+/* ---------- Tile text ---------- */
+.professional .item-content {
+  padding: 0.2rem 0.5rem 0.5rem 0;
   flex-grow: 1;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding-top: 0.2rem;
   text-align: left;
   background: transparent;
-  padding-left: 0;
 }
 
-.item h3 {
+.professional .item h3 {
   font-size: 0.85rem;
-  margin-bottom: 0.15rem;
+  margin: 0 0 0.15rem 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   text-align: left;
-  padding-left: 0;
-  margin-left: 0;
 }
 
-.item p {
+.professional .item p {
   font-size: 0.7rem;
   color: rgba(255, 255, 255, 0.7);
   line-height: 1.2;
@@ -157,30 +168,35 @@
   line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  margin-bottom: 0.2rem;
+  margin: 0.1rem 0 0.2rem 0;
   text-align: left;
-  padding-left: 0;
-  margin-left: 0;
-  margin-top: 0.1rem;
 }
 
-@media (max-width: 1400px) {
-  .items-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .sections-container {
-    max-width: 98.5%;
+/* Tablet (two-row header + centered decorations): the decorations hang
+   lower, so give the first row extra clearance */
+@media (max-width: 1430px) {
+  .professional .section.internships-section {
+    padding-top: 310px;
   }
 }
 
-@media (max-width: 1000px) {
-  .items-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
+/* ---------- Mobile: horizontal carousels ---------- */
 @media (max-width: 768px) {
-  .items-grid {
+  .professional .sections-container {
+    margin-top: 120px;
+    max-width: 98%;
+    padding: 0.25rem;
+  }
+
+  .professional .section {
+    padding: 0 0.5rem 5px 0.5rem;
+  }
+
+  .professional .section.internships-section {
+    padding-top: 40px;
+  }
+
+  .professional .items-grid {
     display: flex;
     overflow-x: auto;
     gap: 1rem;
@@ -188,913 +204,37 @@
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
   }
-  
-  .items-grid .item {
-    flex: 0 0 250px; /* Match the width set above */
+
+  .professional .items-grid .item {
+    flex: 0 0 250px;
     scroll-snap-align: start;
   }
-  
-  /* Style the scrollbar */
-  .items-grid::-webkit-scrollbar {
+
+  .professional .items-grid::-webkit-scrollbar {
     height: 6px;
   }
-  
-  .items-grid::-webkit-scrollbar-track {
+
+  .professional .items-grid::-webkit-scrollbar-track {
     background: rgba(255, 255, 255, 0.1);
     border-radius: 3px;
   }
-  
-  .items-grid::-webkit-scrollbar-thumb {
+
+  .professional .items-grid::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.3);
     border-radius: 3px;
   }
-  
-  .items-grid::-webkit-scrollbar-thumb:hover {
+
+  .professional .items-grid::-webkit-scrollbar-thumb:hover {
     background: rgba(255, 255, 255, 0.5);
   }
 }
 
 @media (max-width: 480px) {
-  .items-grid {
+  .professional .items-grid {
     gap: 0.8rem;
   }
-  
-  .items-grid .item {
-    flex: 0 0 220px; /* Match the width set above */
+
+  .professional .items-grid .item {
+    flex: 0 0 220px;
   }
 }
-
-/* Add more specific styling as needed */
-
-/* Adjust spacing between sections with fewer rows */
-.section:not(:first-child) {
-  margin-top: 0 !important;
-}
-
-/* Add specific styling for compact sections */
-.compact-section {
-  margin-top: 0 !important;
-}
-
-.items-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 0.8rem;
-  padding: 0;
-  margin-bottom: 0;
-  margin-top: -0.4rem;
-}
-
-/* Remove the blue line indicator */
-.section::before {
-  display: none;
-}
-
-/* Section header with arrow */
-.section-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0 !important;
-  padding-bottom: 0 !important;
-  border-bottom: none !important;
-}
-
-/* Align section titles with the start of the gray rectangles */
-.section h2 {
-  margin-bottom: 0 !important;
-  margin-top: 0 !important;
-  font-size: 1.25rem;
-  color: white;
-  text-align: left;
-  padding-left: 0 !important;
-  padding-bottom: 0 !important;
-  padding-top: 0 !important;
-  border-bottom: none !important;
-}
-
-/* Scroll arrow styling */
-.scroll-arrow {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: white;
-  border-radius: 50%;
-  width: 30px;
-  height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  font-size: 16px;
-  transition: all 0.3s ease;
-  margin-left: 10px;
-}
-
-.scroll-arrow:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.4);
-  transform: scale(1.1);
-}
-
-/* Hide arrows on mobile since they use touch scrolling */
-@media (max-width: 768px) {
-  .scroll-arrow {
-    display: none;
-  }
-}
-
-/* Ensure the items grid aligns with the section title */
-.items-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 0.8rem;
-  padding: 0;
-  margin-bottom: 0;
-  margin-top: -0.4rem;
-}
-
-/* Update the company image container and image styles */
-.company-image-container {
-  width: 100%;
-  height: 140px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 5px;
-  background-color: white;
-  border: 2px solid white;
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-@media (max-width: 768px) {
-  .company-image-container {
-    height: 140px; /* Keep same height as desktop */
-    margin-bottom: 5px; /* Keep same margin as desktop */
-  }
-}
-
-@media (max-width: 480px) {
-  .company-image-container {
-    height: 140px; /* Keep same height as desktop */
-    margin-bottom: 5px; /* Keep same margin as desktop */
-  }
-}
-
-.company-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-/* Direct targeting of the Projects heading to move it up */
-.section.projects-section h2,
-h2:contains("Projects") {
-  margin-top: -50px !important;
-  position: relative !important;
-  z-index: 10 !important;
-}
-
-/* Move the projects section up significantly */
-.section.projects-section {
-  transform: translateY(-80px) !important; /* Use transform instead of margin */
-  padding-top: 0 !important;
-}
-
-/* Move everything below projects up by the same amount */
-.section.open-source-section,
-.section.talks-section,
-.section.publications-section,
-.section.hackathons-section,
-.section.conferences-section {
-  transform: translateY(-80px) !important; /* Use transform instead of margin */
-}
-
-/* Add a specific class to the Projects heading in the HTML if possible */
-.projects-heading {
-  margin-top: -10px !important;
-}
-
-/* Reset all previous attempts */
-.section.projects-section,
-.section.open-source-section,
-.section.talks-section,
-.section.publications-section,
-.section.hackathons-section,
-.section.conferences-section {
-  margin-top: -85px; /* Reset to default */
-  transform: none; /* Remove any transforms */
-  position: static; /* Reset position */
-  z-index: auto; /* Reset z-index */
-}
-
-/* New approach: target the sections container */
-.sections-container {
-  display: flex;
-  flex-direction: column;
-}
-
-/* Target the projects section specifically */
-.sections-container > .section.projects-section {
-  margin-top: 60px !important;
-}
-
-/* Target all sections after projects */
-.sections-container > .section.projects-section ~ .section {
-  margin-top: 30px !important;
-}
-
-/* Target the internships section to create more space */
-.section.internships-section {
-  margin-top: 0;
-}
-
-/* Clean up the Professional.css file */
-
-/* Remove all previous conflicting rules */
-.section.projects-section,
-.section.open-source-section,
-.section.talks-section,
-.section.publications-section,
-.section.hackathons-section,
-.section.conferences-section {
-  transform: none;
-  position: static;
-  z-index: auto;
-}
-
-/* Simple approach to move projects section up */
-.section.projects-section {
-  margin-top: 60px !important;
-}
-
-/* Move sections below projects up */
-.section.open-source-section,
-.section.talks-section,
-.section.publications-section,
-.section.hackathons-section,
-.section.conferences-section {
-  margin-top: 30px !important;
-}
-
-/* Remove invalid selectors */
-h2:contains("Projects") {
-  display: none;
-}
-
-/* Clean solution for Professional.css */
-
-/* Reset all previous styles to avoid conflicts */
-.professional * {
-  transform: none !important;
-}
-
-/* Target sections directly based on their order in the component */
-.sections-container section:nth-child(1) {
-  /* Internships section - default spacing */
-  margin-bottom: -30px !important;
-}
-
-.sections-container section:nth-child(2) {
-  /* Projects section - move up */
-  margin-top: -40px !important;
-}
-
-.sections-container section:nth-child(3),
-.sections-container section:nth-child(4) {
-  /* Hackathons and Conferences sections - move up */
-  margin-top: -100px !important;
-}
-
-/* Adjust spacing for projects section and below */
-.section.projects-section {
-  margin-top: 20px !important; /* Move projects down */
-}
-
-/* Adjust spacing for sections below projects */
-.section.hackathons-section,
-.section.conferences-section {
-  margin-top: -60px !important; /* Less negative margin to move down */
-}
-
-/* Reset any transform properties that might be affecting layout */
-.professional * {
-  transform: none;
-}
-
-/* Override any other conflicting styles */
-.sections-container > .section,
-.sections-container > .section ~ .section,
-.sections-container section:nth-child(n) {
-  margin-top: initial !important; /* Reset all nth-child rules */
-}
-
-/* Re-apply our specific rules with adjusted values */
-.sections-container > .section.projects-section {
-  margin-top: 70px !important; /* Slightly more space after internships */
-}
-
-.sections-container > .section.hackathons-section {
-  margin-top: 15px !important; /* Less space after projects */
-}
-
-.sections-container > .section.conferences-section {
-  margin-top: 15px !important; /* Less space after hackathons */
-}
-
-/* Make sure these rules take precedence */
-.section.projects-section {
-  margin-top: 70px !important;
-}
-
-.section.hackathons-section {
-  margin-top: 15px !important;
-}
-
-.section.conferences-section {
-  margin-top: 15px !important;
-}
-
-/* Fine-tune section spacing - bring hackathons much closer to projects */
-
-/* Make sure these rules take precedence */
-.section.projects-section {
-  margin-top: 70px !important; /* Keep projects where it is */
-}
-
-.section.hackathons-section {
-  margin-top: -40px !important; /* Bring hackathons up much more */
-}
-
-.section.conferences-section {
-  margin-top: -10px !important; /* Keep conferences where it is relative to hackathons */
-}
-
-/* Also apply to the container selectors for extra specificity */
-.sections-container > .section.projects-section {
-  margin-top: 70px !important; /* Keep projects where it is */
-}
-
-.sections-container > .section.hackathons-section {
-  margin-top: -40px !important; /* Bring hackathons up much more */
-}
-
-.sections-container > .section.conferences-section {
-  margin-top: -10px !important; /* Keep conferences where it is relative to hackathons */
-}
-
-/* Clean slate approach - remove all previous spacing rules */
-
-/* First, reset all section margins */
-.section,
-.section.projects-section,
-.section.hackathons-section,
-.section.conferences-section,
-.sections-container > .section,
-.sections-container section:nth-child(n) {
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-  transform: none !important;
-  position: static !important;
-  z-index: auto !important;
-}
-
-/* Then apply our specific spacing rules */
-.section.internships-section {
-  margin-top: 0 !important;
-}
-
-.section.projects-section {
-  margin-top: 70px !important;
-}
-
-.section.hackathons-section {
-  margin-top: -40px !important;
-}
-
-.section.conferences-section {
-  margin-top: -10px !important;
-}
-
-/* Remove the compact-section rule that might be causing issues */
-.compact-section {
-  margin-top: 0 !important;
-}
-
-/* Remove any nth-child rules that might be interfering */
-.sections-container section:nth-child(n) {
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-}
-
-/* Re-apply our specific rules with !important to override everything else */
-.section.projects-section {
-  margin-top: 70px !important;
-}
-
-.section.hackathons-section {
-  margin-top: -40px !important;
-}
-
-.section.conferences-section {
-  margin-top: -10px !important;
-}
-
-/* Clean slate approach - final adjustment to bring all sections close together */
-
-/* First, reset all section margins */
-.section,
-.section.projects-section,
-.section.hackathons-section,
-.section.conferences-section,
-.sections-container > .section,
-.sections-container section:nth-child(n) {
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-  transform: none !important;
-  position: static !important;
-  z-index: auto !important;
-}
-
-/* Then apply our specific spacing rules with minimal spacing */
-.section.internships-section {
-  margin-top: 0 !important;
-}
-
-.section.projects-section {
-  margin-top: 20px !important; /* Reduced from 70px to 20px */
-}
-
-.section.hackathons-section {
-  margin-top: 20px !important; /* Changed from -40px to 20px */
-}
-
-.section.conferences-section {
-  margin-top: 20px !important; /* Changed from -10px to 20px */
-}
-
-/* Apply the same rules with higher specificity */
-.sections-container > .section.projects-section {
-  margin-top: 20px !important;
-}
-
-.sections-container > .section.hackathons-section {
-  margin-top: 20px !important;
-}
-
-.sections-container > .section.conferences-section {
-  margin-top: 20px !important;
-}
-
-/* Final adjustment - bring sections extremely close together */
-
-/* First, reset all section margins */
-.section,
-.section.projects-section,
-.section.hackathons-section,
-.section.conferences-section,
-.sections-container > .section,
-.sections-container section:nth-child(n) {
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-  transform: none !important;
-  position: static !important;
-  z-index: auto !important;
-  padding-bottom: 0.5rem !important; /* Reduce padding */
-}
-
-/* Then apply our specific spacing rules with minimal spacing */
-.section.internships-section {
-  margin-top: 0 !important;
-}
-
-.section.projects-section {
-  margin-top: 5px !important; /* Reduced from 20px to 5px */
-}
-
-.section.hackathons-section {
-  margin-top: 5px !important; /* Reduced from 20px to 5px */
-}
-
-.section.conferences-section {
-  margin-top: 5px !important; /* Reduced from 20px to 5px */
-}
-
-/* Apply the same rules with higher specificity */
-.sections-container > .section.projects-section {
-  margin-top: 5px !important;
-}
-
-.sections-container > .section.hackathons-section {
-  margin-top: 5px !important;
-}
-
-.sections-container > .section.conferences-section {
-  margin-top: 5px !important;
-}
-
-/* Ultimate close spacing - bring sections extremely tight together */
-
-/* First, reset all section margins and padding */
-.section,
-.section.projects-section,
-.section.hackathons-section,
-.section.conferences-section,
-.sections-container > .section,
-.sections-container section:nth-child(n) {
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-  transform: none !important;
-  position: static !important;
-  z-index: auto !important;
-  padding-bottom: 0 !important; /* Remove padding completely */
-  padding-top: 0 !important; /* Remove padding completely */
-}
-
-/* Then apply our specific spacing rules with minimal spacing */
-.section.internships-section {
-  margin-top: 0 !important;
-}
-
-.section.projects-section {
-  margin-top: 0 !important; /* No space between internships and projects */
-}
-
-.section.hackathons-section {
-  margin-top: -10px !important; /* Negative margin to overlap with projects */
-}
-
-.section.conferences-section {
-  margin-top: -10px !important; /* Negative margin to overlap with hackathons */
-}
-
-/* Apply the same rules with higher specificity */
-.sections-container > .section.projects-section {
-  margin-top: 0 !important;
-}
-
-.sections-container > .section.hackathons-section {
-  margin-top: -10px !important;
-}
-
-.sections-container > .section.conferences-section {
-  margin-top: -10px !important;
-}
-
-/* Reduce space between section headings and content */
-.section h2 {
-  margin-bottom: -5px !important;
-  padding-bottom: 0 !important;
-}
-
-/* Final perfect spacing adjustment */
-
-/* First, reset all section margins and padding */
-.section,
-.section.projects-section,
-.section.hackathons-section,
-.section.conferences-section,
-.sections-container > .section,
-.sections-container section:nth-child(n) {
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-  transform: none !important;
-  position: static !important;
-  z-index: auto !important;
-  padding-bottom: 0 !important;
-  padding-top: 0 !important;
-}
-
-/* Restore internships to original position */
-.section.internships-section {
-  margin-top: 0 !important;
-  padding-bottom: 1rem !important; /* Add some padding back */
-}
-
-/* Add small gap between section titles and content */
-.section h2 {
-  margin-bottom: 10px !important; /* Space between title and content */
-  padding-bottom: 0 !important;
-}
-
-/* Adjust projects to be closer to internships but with some space */
-.section.projects-section {
-  margin-top: -15px !important; /* Negative margin to move up closer to internships */
-}
-
-/* Bring hackathons much closer to projects */
-.section.hackathons-section {
-  margin-top: -25px !important; /* More negative margin to bring closer to projects */
-}
-
-/* Bring conferences much closer to hackathons */
-.section.conferences-section {
-  margin-top: -25px !important; /* More negative margin to bring closer to hackathons */
-}
-
-/* Apply the same rules with higher specificity */
-.sections-container > .section.projects-section {
-  margin-top: -15px !important;
-}
-
-.sections-container > .section.hackathons-section {
-  margin-top: -25px !important;
-}
-
-.sections-container > .section.conferences-section {
-  margin-top: -25px !important;
-}
-
-/* Ensure items grid has proper spacing from title */
-.items-grid {
-  margin-top: 10px !important;
-}
-
-/* Final perfect spacing adjustment - version 2 */
-
-/* Bring hackathons and conferences up even more */
-.section.hackathons-section {
-  margin-top: -45px !important; /* Increased negative margin from -25px to -45px */
-}
-
-.section.conferences-section {
-  margin-top: -45px !important; /* Increased negative margin from -25px to -45px */
-}
-
-/* Apply the same rules with higher specificity */
-.sections-container > .section.hackathons-section {
-  margin-top: -45px !important; /* Increased negative margin from -25px to -45px */
-}
-
-.sections-container > .section.conferences-section {
-  margin-top: -45px !important; /* Increased negative margin from -25px to -45px */
-}
-
-/* Final perfect spacing adjustment - version 3 */
-
-/* Add padding to top of internships */
-.section.internships-section {
-  margin-top: 0 !important;
-  padding-top: 20px !important; /* Add padding to top of internships */
-  padding-bottom: 1rem !important;
-}
-
-/* Make even more aggressive negative margins for hackathons and conferences */
-.section.hackathons-section {
-  margin-top: -70px !important; /* Much more negative margin */
-}
-
-.section.conferences-section {
-  margin-top: -70px !important; /* Much more negative margin */
-}
-
-/* Apply the same rules with higher specificity */
-.sections-container > .section.hackathons-section {
-  margin-top: -70px !important; /* Much more negative margin */
-}
-
-.sections-container > .section.conferences-section {
-  margin-top: -70px !important; /* Much more negative margin */
-}
-
-/* Force these rules to take precedence over all others */
-.section.hackathons-section,
-.section.conferences-section,
-.sections-container > .section.hackathons-section,
-.sections-container > .section.conferences-section {
-  margin-top: -70px !important;
-  position: relative !important;
-  z-index: 10 !important;
-}
-
-/* Final extreme spacing adjustment - version 4 */
-
-/* Make the most aggressive negative margins possible for hackathons and conferences */
-.section.hackathons-section {
-  margin-top: -120px !important; /* Extremely negative margin */
-  padding-top: 0 !important;
-}
-
-.section.conferences-section {
-  margin-top: -120px !important; /* Extremely negative margin */
-  padding-top: 0 !important;
-}
-
-/* Apply with maximum specificity */
-.sections-container > .section.hackathons-section {
-  margin-top: -120px !important; /* Extremely negative margin */
-}
-
-.sections-container > .section.conferences-section {
-  margin-top: -120px !important; /* Extremely negative margin */
-}
-
-/* Force these rules to take absolute precedence */
-.section.hackathons-section,
-.section.conferences-section,
-.sections-container > .section.hackathons-section,
-.sections-container > .section.conferences-section,
-body .section.hackathons-section,
-body .section.conferences-section {
-  margin-top: -120px !important;
-  position: relative !important;
-  z-index: 20 !important;
-}
-
-/* Reduce the height of section titles to bring content closer */
-.section.hackathons-section h2,
-.section.conferences-section h2 {
-  margin-bottom: 0 !important;
-  padding-bottom: 0 !important;
-  line-height: 1 !important;
-}
-
-/* Nuclear option - completely reset and rebuild the layout */
-
-/* First, let's add an !important style tag to the head of the document */
-@import url('data:text/css;charset=utf-8,');
-
-/* Reset everything with the highest specificity possible */
-html body .professional .sections-container .section,
-html body .professional .sections-container .section.projects-section,
-html body .professional .sections-container .section.hackathons-section,
-html body .professional .sections-container .section.conferences-section {
-  margin: 0 !important;
-  padding: 0 !important;
-  transform: none !important;
-  position: static !important;
-  z-index: auto !important;
-}
-
-/* Add spacing for internships - move down from top */
-html body .professional .sections-container .section.internships-section {
-  padding-top: 40px !important; /* Increased from 20px to 40px to avoid horizontal line */
-  padding-bottom: 10px !important; /* Reduced from 20px to 10px */
-  margin-bottom: 0 !important;
-}
-
-/* Projects section - smaller gap after internships */
-html body .professional .sections-container .section.projects-section {
-  margin-top: 10px !important; /* Reduced from 20px to 10px */
-  padding-bottom: 10px !important; /* Reduced from 20px to 10px */
-}
-
-/* Hackathons - smaller gap after projects */
-html body .professional .sections-container .section.hackathons-section {
-  margin-top: 10px !important; /* Reduced from 20px to 10px */
-  padding-bottom: 10px !important; /* Reduced from 20px to 10px */
-  position: relative !important;
-  z-index: 30 !important;
-}
-
-/* Conferences - smaller gap after hackathons */
-html body .professional .sections-container .section.conferences-section {
-  margin-top: 10px !important; /* Reduced from 20px to 10px */
-  padding-bottom: 10px !important; /* Reduced from 20px to 10px */
-  position: relative !important;
-  z-index: 30 !important;
-}
-
-/* Ensure section titles have minimal spacing */
-html body .professional .sections-container .section h2 {
-  margin: 0 0 2px 0 !important; /* Reduced from 5px to 2px */
-  padding: 0 !important;
-  line-height: 1.2 !important;
-  font-size: 1.25rem !important;
-}
-
-/* Ensure items grid has minimal spacing */
-html body .professional .sections-container .section .items-grid {
-  margin-top: 2px !important; /* Reduced from 5px to 2px */
-  margin-bottom: 0 !important;
-}
-
-/* Final spacing adjustment - ultra-compact layout */
-
-/* Reset everything with the highest specificity possible */
-html body .professional .sections-container .section,
-html body .professional .sections-container .section.projects-section,
-html body .professional .sections-container .section.hackathons-section,
-html body .professional .sections-container .section.conferences-section {
-  margin: 0 !important;
-  padding: 0 !important;
-  transform: none !important;
-  position: static !important;
-  z-index: auto !important;
-}
-
-/* Add spacing for internships - move down from top */
-html body .professional .sections-container .section.internships-section {
-  padding-top: 40px !important; /* Keep at 40px to avoid horizontal line */
-  padding-bottom: 5px !important; /* Reduced from 10px to 5px */
-  margin-bottom: 0 !important;
-}
-
-/* Projects section - minimal gap after internships */
-html body .professional .sections-container .section.projects-section {
-  margin-top: 5px !important; /* Reduced from 10px to 5px */
-  padding-bottom: 5px !important; /* Reduced from 10px to 5px */
-}
-
-/* Hackathons - minimal gap after projects */
-html body .professional .sections-container .section.hackathons-section {
-  margin-top: 5px !important; /* Reduced from 10px to 5px */
-  padding-bottom: 5px !important; /* Reduced from 10px to 5px */
-  position: relative !important;
-  z-index: 30 !important;
-}
-
-/* Conferences - minimal gap after hackathons */
-html body .professional .sections-container .section.conferences-section {
-  margin-top: 5px !important; /* Reduced from 10px to 5px */
-  padding-bottom: 5px !important; /* Reduced from 10px to 5px */
-  position: relative !important;
-  z-index: 30 !important;
-}
-
-/* Ensure section titles have ultra-minimal spacing */
-html body .professional .sections-container .section h2 {
-  margin: 0 0 3px 0 !important; /* Reduced from 5px to 3px */
-  padding: 0 !important;
-  line-height: 1.1 !important; /* Reduced from 1.2 to 1.1 */
-  font-size: 1.25rem !important;
-}
-
-/* Ensure items grid has ultra-minimal spacing */
-html body .professional .sections-container .section .items-grid {
-  margin-top: 3px !important; /* Reduced from 5px to 3px */
-  margin-bottom: 0 !important;
-}
-
-/* Remove the previous arrow implementation */
-html body .professional .sections-container .section.hackathons-section .items-grid .item:nth-child(6)::after {
-  content: none !important;
-}
-
-/* Add a more visible arrow next to HawkHacks */
-.hawkhacks-arrow {
-  position: absolute;
-  right: -40px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: white !important;
-  font-size: 4rem !important;
-  font-weight: 900 !important;
-  animation: shakeArrow 2s ease-in-out infinite;
-  text-shadow: 0 0 5px rgba(0,0,0,1), 0 0 10px rgba(0,0,0,1), 0 0 15px rgba(255,255,255,0.5);
-  pointer-events: none;
-  z-index: 1000;
-  opacity: 1 !important;
-  visibility: visible !important;
-  display: block !important;
-}
-
-@keyframes shakeArrow {
-  0%, 100% { transform: translateY(-50%) scale(1.2); }
-  25% { transform: translateY(-50%) translateX(5px) scale(1.2); }
-  50% { transform: translateY(-50%) translateX(-3px) scale(1.2); }
-  75% { transform: translateY(-50%) translateX(5px) scale(1.2); }
-}
-
-/* Hackathon carousel transition */
-.hackathons-section {
-  transition: transform 0.5s ease, opacity 0.5s ease;
-}
-
-.hackathons-section.sliding {
-  transform: translateX(-100%);
-  opacity: 0;
-}
-
-/* Ensure the hackathon section has proper overflow handling */
-.hackathons-section .items-grid {
-  position: relative;
-  /* Remove overflow: hidden to allow mobile carousel scrolling */
-}
-
-/* Allow mobile carousel behavior for hackathons section */
-@media (max-width: 768px) {
-  .hackathons-section .items-grid {
-    overflow-x: auto; /* Enable horizontal scrolling on mobile */
-    overflow-y: hidden; /* Prevent vertical scrolling */
-  }
-}
-
-/* Add animation for when new items appear */
-@keyframes slideInFromRight {
-  from {
-    transform: translateX(100%);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-/* Apply animation to items when they appear */
-.hackathons-section:not(.sliding) .items-grid {
-  animation: slideInFromRight 0.5s ease forwards;
-} 

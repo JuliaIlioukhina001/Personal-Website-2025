@@ -1,0 +1,99 @@
+/* Lanyard badge hanging just LEFT of the star cluster.
+   The pivot is a zero-size fixed point; the string stretches from it
+   to the card, which moves on 2D spring physics. */
+.swing-badge-pivot {
+  position: fixed;
+  right: 760px; /* left of the stars (cluster right edge is at 320px) */
+  top: 130px;
+  width: 0;
+  height: 0;
+  z-index: 3;
+}
+
+@media (max-width: 1430px) {
+  .swing-badge-pivot {
+    /* stars are centered here: sit left of them, right of the bear */
+    right: auto;
+    left: calc(50% - 242px);
+    top: 170px;
+  }
+}
+
+/* No room on small screens */
+@media (max-width: 1000px) {
+  .swing-badge-pivot {
+    display: none;
+  }
+}
+
+/* elastic string from pivot to card: height + rotation set by the sim */
+.swing-badge-string {
+  position: absolute;
+  left: -2px;
+  top: 0;
+  width: 4px;
+  height: 118px;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 2px;
+  transform-origin: 50% 0;
+  will-change: transform, height;
+}
+
+/* the badge card: its top-center rides the end of the string */
+.swing-badge-card {
+  position: absolute;
+  left: -42px; /* half the card width, so translate() lands top-center */
+  top: 0;
+  width: 84px;
+  height: 112px;
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.12);
+  cursor: grab;
+  touch-action: none; /* drag, don't scroll, on touch screens */
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.swing-badge-card:active {
+  cursor: grabbing;
+}
+
+/* little clip joining string and card */
+.swing-badge-clip {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 8px;
+  background: white;
+  border-radius: 2px;
+}
+
+/* punched lanyard slot near the top of the card */
+.swing-badge-slot {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 5px;
+  background: black;
+  border-radius: 3px;
+  z-index: 1;
+}
+
+/* the photo, framed by the white card */
+.swing-badge-photo {
+  position: absolute;
+  top: 16px;
+  left: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 20px);
+  object-fit: cover;
+  object-position: 50% 25%; /* keep the face in frame */
+  border-radius: 4px;
+  pointer-events: none; /* drags land on the card */
+  user-select: none;
+}

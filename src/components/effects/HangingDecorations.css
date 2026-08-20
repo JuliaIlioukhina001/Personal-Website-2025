@@ -8,7 +8,9 @@
   padding: 20px; /* Add padding to increase hover area */
 }
 
-@media (max-width: 768px) {
+/* Below 1430px the two-row header is in use: center the decorations
+   under it instead of hanging them off the right side */
+@media (max-width: 1430px) {
   .hanging-decorations {
     left: 50%; /* Center horizontally */
     right: auto;
@@ -47,6 +49,48 @@
 
 .decoration.circle {
   border-radius: 50%;
+}
+
+/* White crescent moon at the far left of the page, in the same band
+   as the hanging decorations. The transparent bite is punched out with
+   a radial gradient. Rocks when the cursor is over it. */
+/* Vertically centered between the tech-strip line (bottom 150px) and
+   the internships divider (~372px), clearing both */
+.crescent-moon {
+  position: fixed;
+  left: 3%;
+  top: 205px;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background: radial-gradient(circle 44px at 68% 46%, transparent 43px, white 44px);
+  transform: rotate(-15deg); /* resting tilt to the left */
+  z-index: 2;
+}
+
+.crescent-moon:hover {
+  animation: moon-rock 0.9s ease-in-out infinite;
+}
+
+/* Rocks around its resting tilt */
+@keyframes moon-rock {
+  0%, 100% {
+    transform: rotate(-31deg);
+  }
+  50% {
+    transform: rotate(1deg);
+  }
+}
+
+/* Below 1430px the two-row header (160px tall) is in use: sit lower */
+@media (max-width: 1430px) {
+  .crescent-moon {
+    /* centered between the strip (bottom 190px) and the row (~455px) */
+    top: 279px;
+    width: 86px;
+    height: 86px;
+    background: radial-gradient(circle 35px at 68% 46%, transparent 34px, white 35px);
+  }
 }
 
 .swing {

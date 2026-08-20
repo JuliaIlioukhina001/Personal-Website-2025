@@ -1,53 +1,25 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
 import './CircleParticles.css';
 import Particles from './Particles';
 
+// The astronaut's head: rendered inside the Raiinet tile (the body),
+// so it stays attached to it at every size and scroll position.
 const CircleParticles = () => {
-  const location = useLocation();
-  const [isVisible, setIsVisible] = useState(location.pathname !== '/personal' && location.pathname !== '/blogs');
-  const [scrollVisible, setScrollVisible] = useState(true);
   const [isLoaded, setIsLoaded] = useState(false);
-  
-  // Handle route changes with smooth transitions
-  useEffect(() => {
-    if (location.pathname === '/personal' || location.pathname === '/blogs') {
-      // Fade out when navigating to personal or blogs page
-      setIsVisible(false);
-      // Don't unmount immediately, wait for fade out
-      // The component will still be in DOM but invisible
-    } else {
-      // Make visible when navigating to other pages
-      setIsVisible(true);
-    }
-  }, [location.pathname]);
 
-  // Hide decorations when scrolling down
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-      // Hide when scrolled down more than 50px
-      setScrollVisible(scrollY < 50);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-  
   // Handle image loading
   useEffect(() => {
     const img = new Image();
     img.src = '/images/circle.png';
     img.onload = () => setIsLoaded(true);
   }, []);
-  
-  // Always render the component, but control visibility with CSS
+
   return (
-    <div className={`circle-container ${isVisible && scrollVisible ? 'visible' : 'hidden'} ${isLoaded ? 'loaded' : ''}`}>
-      <img 
-        src="/images/circle.png" 
-        alt="Metallic Circle" 
-        className="metallic-circle" 
+    <div className={`circle-container ${isLoaded ? 'loaded' : ''}`}>
+      <img
+        src="/images/circle.png"
+        alt="Metallic Circle"
+        className="metallic-circle"
       />
       <div className="particles-wrapper">
         <Particles
@@ -69,4 +41,4 @@ const CircleParticles = () => {
   );
 };
 
-export default CircleParticles; 
+export default CircleParticles;

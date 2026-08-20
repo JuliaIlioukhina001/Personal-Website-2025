@@ -392,8 +392,39 @@ Azure, identifying 472 faulty ingestions from the summer
     Feel free to reach out if you'd like to collaborate on something interesting!
   `,
   
-  "Other - Raiinet": `
-    Raiinet (with graphics and multiplayer capabilities, pinned on my GitHub)
+  "Coming Soon...": `
+    <iframe
+      src="https://open.spotify.com/embed/track/4W6yulge3h7FSy0zGFrNKs?utm_source=generator&theme=0"
+      width="100%"
+      height="152"
+      frameborder="0"
+      style="border-radius: 12px; border: 0;"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy"
+      title="Orbiter - Noah Kahan on Spotify">
+    </iframe>
+  `,
+
+  "Mural": `
+    Spent over 40 hours painting a mural at my highschool. The mural has a hidden message/puzzle — every tile hides one word.
+  `,
+
+  "Notion - Infra Backend Intern": `
+Detailed description coming soon!
+
+<strong>Summary:</strong>
+
+• Built 'Associations', a cross-shard distributed data model in TypeScript and PostgreSQL for arbitrary bidirectional relationships, with paginated lookups, reactive list caching, overflow queue processing, and CDC/Kafka-based reconciliation
+
+• Improved synced-block data consistency by migrating a legacy two-pointer architecture to Associations through automated data backfills, dual writes, dark reads, feature-gated rollout, and latency monitoring
+
+• Built an automated Knip ratchet workflow with cron-based expiry for unused TypeScript exports, reducing the codebase without blocking developer workflows
+  `,
+
+  "Hack the North - Sponsorships Team": `
+<strong>Main quests:</strong> Sponsorships (record $X,XXX,XXX raise), VC involvement + panel
+
+<strong>Side quests:</strong> ceremonies MC + script, decor squad
   `
 };
 

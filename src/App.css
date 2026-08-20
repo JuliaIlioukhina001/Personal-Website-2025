@@ -104,7 +104,10 @@ body {
   justify-content: space-between;
 }
 
-@media (max-width: 768px) {
+/* The desktop header needs ~1430px to fit all three groups
+   (logo+subtitle | centered nav | eyes+motto+socials) without
+   overlapping, so tablets and small laptops use the two-row layout */
+@media (max-width: 1430px) {
   .header {
     height: 160px;
     flex-direction: column;
@@ -112,12 +115,12 @@ body {
     padding: 0.5rem;
     justify-content: space-between;
   }
-  
+
   /* Hide desktop layout on mobile */
   .desktop-header {
     display: none !important;
   }
-  
+
   /* Show mobile layout on mobile */
   .mobile-header {
     display: flex !important;
@@ -144,7 +147,9 @@ body {
   }
   
   .mobile-subtitle {
-    display: none; /* Hide Software Engineering text on mobile */
+    color: white;
+    font-size: 0.95rem;
+    white-space: nowrap;
   }
   
   .mobile-header .social-links {
@@ -179,12 +184,24 @@ body {
   }
 }
 
-@media (min-width: 769px) {
+@media (min-width: 1431px) {
   /* Hide mobile layout on desktop */
   .header-top-row,
   .header-middle-row,
   .header-bottom-row {
     display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-subtitle {
+    display: none; /* No room for the subtitle on phones */
+  }
+
+  /* Pull the nav row up a bit on phones */
+  .mobile-header .header-bottom-row {
+    margin-top: 0.1rem;
+    transform: translateY(-4px);
   }
 }
 
@@ -304,6 +321,25 @@ body {
   transform: translate(-50%, -50%);
   transition: all 0.1s ease;
   will-change: transform;
+}
+
+/* Eyebrows waggle up and down on hover */
+.xeyes-container:hover .eyebrow {
+  animation: brow-waggle 0.5s ease-in-out infinite;
+}
+
+/* Second brow slightly out of sync for personality */
+.xeyes-container:hover .eye:nth-child(2) .eyebrow {
+  animation-delay: 0.12s;
+}
+
+@keyframes brow-waggle {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-6px);
+  }
 }
 
 /* Hide xeyes on mobile */

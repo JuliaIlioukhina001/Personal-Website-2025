@@ -20,7 +20,7 @@ const Personal = () => {
             </div>
             <ul className="no-hover-movement">
               <li>Ultimate Frisbee Intramurals, Spikeball Intramurals</li>
-              <li>Half Marathon May 2025 (Toronto), Dec 2025 (St Jose), Full Marathon Upcoming</li>
+              <li>Lots of running</li>
               <li>Former Rhythmic Gymnastics Coach</li>
               <li>Former Team Canada Member Aesthetic Group Gymnastics </li>
         
@@ -34,7 +34,6 @@ const Personal = () => {
             </div>
             <ul className="no-hover-movement">
               <li>Former Part Time Competitive Dancer (2019-2021) - Acro, Lyrical, Contemporary, Ballet, Jazz, and Hip Hop</li>
-              <li>Spent 70+ hours painting a 20mx2m mural at my highschool</li>
               <li>Felting - I've felted llamas, pandas, and mystical creatures</li>
             </ul>
           </div>

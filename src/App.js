@@ -6,7 +6,6 @@ import Blogs from './pages/Blogs';
 import BlogPost from './pages/BlogPost';
 import Personal from './pages/Personal';
 import TechStack from './components/layout/TechStack';
-import CircleParticles from './components/effects/CircleParticles';
 import HangingDecorations from './components/effects/HangingDecorations';
 import ClickSpark from './components/effects/ClickSpark';
 import BlackBackground from './components/effects/BlackBackground';
@@ -136,8 +135,7 @@ function App() {
             </header>
             
             <TechStack />
-            
-            <CircleParticles />
+
             <HangingDecorations />
             
             <div className="route-container">

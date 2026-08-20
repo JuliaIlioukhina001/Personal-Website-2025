@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import './HangingDecorations.css';
+import SwingBadge from './SwingBadge';
 
 const HangingDecorations = () => {
   const [isAnimating, setIsAnimating] = useState(false);
@@ -70,8 +71,11 @@ const HangingDecorations = () => {
   };
 
   return (
-    <div 
-      className="hanging-decorations" 
+    <>
+    <div className="crescent-moon" />
+    <SwingBadge />
+    <div
+      className="hanging-decorations"
       onMouseEnter={() => setIsAnimating(true)}
       onMouseLeave={() => setIsAnimating(false)}
       onTouchStart={handleTouchStart}
@@ -91,6 +95,7 @@ const HangingDecorations = () => {
         </div>
       ))}
     </div>
+    </>
   );
 };
 
