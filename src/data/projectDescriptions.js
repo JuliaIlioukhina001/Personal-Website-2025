@@ -406,7 +406,7 @@ Azure, identifying 472 faulty ingestions from the summer
   `,
 
   "Mural": `
-    Spent over 40 hours painting a mural at my highschool. The mural has a hidden message/puzzle — every tile hides one word.
+    Spent over 40 hours painting a mural at my highschool. The mural has a hidden message/puzzle —> every tile hides one word. To this day nobody has solved the puzzle :(
   `,
 
   "Notion - Infra Backend Intern": `

@@ -1,4 +1,5 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import GooeyNav from './components/layout/GooeyNav';
 import Professional from './pages/Professional';
@@ -12,6 +13,34 @@ import BlackBackground from './components/effects/BlackBackground';
 import Footer from './components/layout/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import './App.css';
+
+// Hovering the spinning UW sign stops it and peeks the campus photo.
+// The photo is portaled to <body> so it can layer above the tech-stack
+// marquee without lifting the header (and its nav) with it. Kept as its
+// own component so hover state doesn't re-render the rest of the app.
+const UwLogoPeek = () => {
+  const [active, setActive] = useState(false);
+
+  return (
+    <>
+      <span
+        className="uw-logo-wrapper"
+        onMouseEnter={() => setActive(true)}
+        onMouseLeave={() => setActive(false)}
+      >
+        <img src="/images/uw-logo.png" alt="UWaterloo Logo" className="uw-logo" />
+      </span>
+      {createPortal(
+        <img
+          src="/images/uw.jpg"
+          alt="University of Waterloo"
+          className={`uw-peek${active ? ' active' : ''}`}
+        />,
+        document.body
+      )}
+    </>
+  );
+};
 
 function App() {
   // Xeyes mouse tracking effect - clean transform approach
@@ -68,7 +97,7 @@ function App() {
                 <div className="header-left">
                   <div className="logo-container">
                     <img src="/images/julia-logo.png" alt="Julia Logo" className="julia-logo" />
-                    <img src="/images/uw-logo.png" alt="UWaterloo Logo" className="uw-logo" />
+                    <UwLogoPeek />
                     <span className="subtitle">Software Engineering @ UWaterloo</span>
                   </div>
                 </div>

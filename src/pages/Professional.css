@@ -122,8 +122,37 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  background-color: white; /* backs transparent logos */
+  /* transparent by default: a white background peeks through as a 1-2px
+     sliver at the edges when cover + pixel rounding don't quite fill the box */
+  background-color: transparent;
   border-radius: 2px;
+}
+
+/* White backing only for tiles whose logo images are transparent —
+   any rounding sliver there blends into the logo's own white field */
+.professional .item[data-title="Notion - Infra Backend Intern"] .company-image,
+.professional .item[data-title="Hack the North - Sponsorships Team"] .company-image {
+  background-color: white;
+}
+
+/* The WeCode photo has a bright glass door on its left quarter that reads
+   as a white bar in the tile — zoom toward the subjects to crop it out */
+.professional .item[data-title="Harvard WeCode"] .company-image {
+  transform: scale(1.45);
+  transform-origin: 70% 40%;
+}
+
+/* These photos have transparent edge strips baked into the file
+   (formerly showing as white bars) — zoom away from the bad edge */
+.professional .item[data-title="HackMIT"] .company-image,
+.professional .item[data-title="SheHacks (WINNER)"] .company-image {
+  transform: scale(1.08);
+  transform-origin: left center; /* strip is on the right */
+}
+
+.professional .item[data-title="Citadel Boundless"] .company-image {
+  transform: scale(1.06);
+  transform-origin: right center; /* strip is on the left */
 }
 
 .professional .placeholder-box {

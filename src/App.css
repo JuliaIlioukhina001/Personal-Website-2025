@@ -372,6 +372,46 @@ body {
   left: -5px;
 }
 
+.uw-logo-wrapper {
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Hovering the spinning sign stops it and peeks the campus photo */
+.uw-logo-wrapper:hover .uw-logo {
+  animation: none;
+}
+
+
+.uw-peek {
+  position: fixed;
+  top: 95px;
+  left: 48px;
+  width: 110px;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  /* above the tech-stack marquee (1002), below popups */
+  z-index: 1500;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.uw-peek.active {
+  opacity: 1;
+  visibility: visible;
+  animation: uwShake 0.45s ease-in-out infinite;
+}
+
+@keyframes uwShake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-4deg) translateX(-2px); }
+  75% { transform: rotate(4deg) translateX(2px); }
+}
+
 @keyframes coinSpin {
   0% {
     transform: rotateY(0deg);

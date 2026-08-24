@@ -2,6 +2,10 @@ import React, { useState, useEffect } from 'react';
 import './CircleParticles.css';
 import Particles from './Particles';
 
+// Stable identity: an inline array literal would re-trigger the particle
+// init effect (and re-randomize star positions) on every re-render.
+const PARTICLE_COLORS = ['#ffffff'];
+
 // The astronaut's head: rendered inside the Raiinet tile (the body),
 // so it stays attached to it at every size and scroll position.
 const CircleParticles = () => {
@@ -23,7 +27,7 @@ const CircleParticles = () => {
       />
       <div className="particles-wrapper">
         <Particles
-          particleColors={['#ffffff']}
+          particleColors={PARTICLE_COLORS}
           particleCount={600}
           particleSpread={0.35}
           speed={0.01}
