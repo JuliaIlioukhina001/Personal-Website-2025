@@ -27,12 +27,11 @@ const MobileNotice = () => {
   return createPortal(
     <div className="mobile-notice-overlay">
       <div className="mobile-notice-content">
-        <div className="mobile-notice-icon">✨</div>
-        <h2 className="mobile-notice-title">Psst — you're on mobile!</h2>
+        <h2 className="mobile-notice-title">You're on mobile!</h2>
         <p className="mobile-notice-text">
-          This site has extra animations and interactive effects that only
-          come alive on desktop. Feel free to browse here, but visit on a
-          bigger screen for the full experience.
+          This site has animations and interactive effects that only work
+          on desktop. Feel free to browse here, but visit on a bigger
+          screen for the full experience.
         </p>
         <button className="mobile-notice-button" onClick={dismiss}>
           I understand

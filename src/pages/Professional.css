@@ -208,6 +208,14 @@
   .professional .items-grid .item {
     flex: 0 0 250px;
     scroll-snap-align: start;
+    /* nowrap titles otherwise push min-width:auto past the flex-basis,
+       making some cards wider than others */
+    min-width: 0;
+  }
+
+  /* Equal card height across all sections regardless of description length */
+  .professional .items-grid .item-content {
+    min-height: 77px;
   }
 
   .professional .items-grid::-webkit-scrollbar {
