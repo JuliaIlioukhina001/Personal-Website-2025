@@ -98,6 +98,11 @@ const Particles = ({
   sizeRandomness = 1,
   cameraDistance = 20,
   disableRotation = false,
+  // a press or tap gives the field a spin that dies away
+  spinOnTap = false,
+  // CSS selector of an ancestor that should take the pointer instead of
+  // the field itself (a bigger target for a finger)
+  pointerTarget,
   className,
 }) => {
   const containerRef = useRef(null);
@@ -124,15 +129,35 @@ const Particles = ({
     window.addEventListener("resize", resize, false);
     resize();
 
+    // Pointer events, so a finger works as well as a mouse.
+    const target = (pointerTarget && container.closest(pointerTarget)) || container;
+    const clamp = (n) => Math.max(-1.4, Math.min(1.4, n));
+    let spin = 0; // extra turning from a tap, radians a second
+
     const handleMouseMove = (e) => {
       const rect = container.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      const y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+      const x = clamp(((e.clientX - rect.left) / rect.width) * 2 - 1);
+      const y = clamp(-(((e.clientY - rect.top) / rect.height) * 2 - 1));
       mouseRef.current = { x, y };
     };
 
+    const handlePress = (e) => {
+      if (moveParticlesOnHover) handleMouseMove(e);
+      if (spinOnTap) spin = Math.min(spin + 7, 12);
+    };
+
+    // a lifted finger leaves no hover behind: let the field drift back
+    const handleRelease = (e) => {
+      if (e.pointerType !== "mouse") mouseRef.current = { x: 0, y: 0 };
+    };
+
     if (moveParticlesOnHover) {
-      container.addEventListener("mousemove", handleMouseMove);
+      target.addEventListener("pointermove", handleMouseMove);
+    }
+    if (moveParticlesOnHover || spinOnTap) {
+      target.addEventListener("pointerdown", handlePress);
+      target.addEventListener("pointerup", handleRelease);
+      target.addEventListener("pointercancel", handleRelease);
     }
 
     const count = particleCount;
@@ -203,6 +228,11 @@ const Particles = ({
         particles.rotation.y = Math.cos(elapsed * 0.0005) * 0.15;
         particles.rotation.z += 0.01 * speed;
       }
+      if (spin > 0.01) {
+        const dt = Math.min(delta, 100) / 1000;
+        particles.rotation.z += spin * dt;
+        spin *= Math.exp(-dt / 0.9);
+      }
 
       renderer.render({ scene: particles, camera });
     };
@@ -211,9 +241,10 @@ const Particles = ({
 
     return () => {
       window.removeEventListener("resize", resize);
-      if (moveParticlesOnHover) {
-        container.removeEventListener("mousemove", handleMouseMove);
-      }
+      target.removeEventListener("pointermove", handleMouseMove);
+      target.removeEventListener("pointerdown", handlePress);
+      target.removeEventListener("pointerup", handleRelease);
+      target.removeEventListener("pointercancel", handleRelease);
       cancelAnimationFrame(animationFrameId);
       if (container.contains(gl.canvas)) {
         container.removeChild(gl.canvas);
@@ -230,6 +261,8 @@ const Particles = ({
     sizeRandomness,
     cameraDistance,
     disableRotation,
+    spinOnTap,
+    pointerTarget,
     particleColors,
   ]);
 
