@@ -1,0 +1,224 @@
+/* A brain in a jar, standing on the scale left of the record. The top
+   of the scale is centred on about 1140,342 of the 1728x510 room art;
+   the jar's foot (96% down its box) rests on it. */
+.brain-jar {
+  position: absolute;
+  left: 63.7%;
+  top: 46.8%;
+  width: 4.58%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.brain-jar__glow {
+  opacity: 0.6;
+  animation: brain-glow 3.4s ease-in-out infinite;
+}
+
+.brain-jar__line {
+  fill: none;
+  stroke: #1d0812;
+  stroke-opacity: 0.85;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+/* the grip on the cap: a dark groove with a lit edge beside it */
+.brain-jar__ridge {
+  fill: none;
+  stroke: #1c1218;
+  stroke-opacity: 0.34;
+  stroke-width: 0.6;
+  stroke-linecap: round;
+}
+
+.brain-jar__ridge--lit {
+  stroke: #fff;
+  stroke-opacity: 0.3;
+  stroke-width: 0.45;
+}
+
+/* no room to float: it just swells and settles, like something alive */
+.brain-jar__brain {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: brain-throb 2.8s ease-in-out infinite;
+}
+
+.brain-jar__stem {
+  fill: url(#brainStem);
+  stroke: #561036;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
+.brain-jar__deep {
+  fill: #3f0e29;
+  stroke: #3f0e29;
+  stroke-linejoin: round;
+}
+
+.brain-jar__vessels {
+  fill: none;
+  stroke: #a3264f;
+  stroke-opacity: 0.4;
+  stroke-width: 0.4;
+  stroke-linecap: round;
+}
+
+.brain-jar__leaves {
+  fill: none;
+  stroke: #5a153c;
+  stroke-opacity: 0.7;
+  stroke-width: 0.6;
+  stroke-linecap: round;
+}
+
+.brain-jar__leaves.is-lit {
+  stroke: #fff;
+  stroke-opacity: 0.3;
+  stroke-width: 0.4;
+}
+
+.brain-jar__bubble {
+  fill: rgba(255, 255, 255, 0.14);
+  stroke: #fff;
+  stroke-opacity: 0.6;
+  stroke-width: 0.4;
+}
+
+/* The liquid moves two ways at once, each on its own clock so it never
+   quite repeats: the level climbs and drops, and the whole surface tips
+   from side to side. */
+.brain-jar__level {
+  animation: brain-level 4.6s ease-in-out infinite;
+}
+
+.brain-jar__slosh {
+  transform-box: view-box;
+  transform-origin: 50% 31%;
+  animation: brain-slosh 2.9s ease-in-out infinite;
+}
+
+.brain-jar__surface {
+  fill: none;
+  stroke: #fff0f7;
+  stroke-opacity: 0.9;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+
+.brain-jar__scan {
+  opacity: 0.26;
+  animation: brain-scan 4.2s ease-in-out infinite alternate;
+}
+
+.brain-jar__glint {
+  fill: #fff;
+  opacity: 0.75;
+}
+
+.brain-jar__cluster {
+  animation: brain-drift 5.2s ease-in-out infinite;
+}
+
+.brain-jar__cluster--late {
+  animation-delay: -2.6s;
+}
+
+.brain-jar__riser {
+  opacity: 0;
+  animation: brain-rise 5.5s linear infinite;
+}
+
+@keyframes brain-throb {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02, 1.03);
+  }
+}
+
+@keyframes brain-glow {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes brain-level {
+  0%,
+  100% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(13px);
+  }
+}
+
+@keyframes brain-slosh {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes brain-scan {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-66px);
+  }
+}
+
+@keyframes brain-drift {
+  0%,
+  100% {
+    transform: translateY(0.8px);
+  }
+  50% {
+    transform: translateY(-1.2px);
+  }
+}
+
+@keyframes brain-rise {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-74px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brain-jar__glow,
+  .brain-jar__brain,
+  .brain-jar__cluster,
+  .brain-jar__riser,
+  .brain-jar__level,
+  .brain-jar__slosh,
+  .brain-jar__scan {
+    animation: none;
+  }
+
+  .brain-jar__scan {
+    opacity: 0;
+  }
+}
