@@ -1,0 +1,20 @@
+src/components/home/WishJar.js
+  s_d368ae0fff031f::t_370fd63c145c1e 11-12,14-15,21-23,25,28-34
+  s_d368ae0fff031f::t_270410388e3edb 1-10,13,16-20,24,26-27,35-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "246b5160804c5336698714bacf745658b149dee6",
+  "prompts": {},
+  "sessions": {
+    "s_d368ae0fff031f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea1a9fc4-8a8a-45d2-a374-68209b1c1926",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "JuliaIlioukhina001 <jilioukhina@gmail.com>"
+    }
+  }
+}
