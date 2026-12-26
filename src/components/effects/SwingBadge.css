@@ -55,8 +55,18 @@
   will-change: transform;
 }
 
-.swing-badge-card:active {
+.swing-badge-card {
+  transition: box-shadow 0.2s ease;
+}
+
+.swing-badge-card:hover {
+  box-shadow: 0 4px 18px rgba(255, 255, 255, 0.28);
+}
+
+/* held: it lifts off the page a little */
+.swing-badge-card.is-grabbed {
   cursor: grabbing;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 22px rgba(255, 255, 255, 0.35);
 }
 
 /* little clip joining string and card */
@@ -92,7 +102,9 @@
   width: calc(100% - 8px);
   height: calc(100% - 20px);
   object-fit: cover;
-  object-position: 50% 25%; /* keep the face in frame */
+  object-position: 50% 50%; /* the photo is already cropped to this window */
+  /* taken in a dim room: lifted a little so the face reads at this size */
+  filter: brightness(1.18) contrast(1.04);
   border-radius: 4px;
   pointer-events: none; /* drags land on the card */
   user-select: none;
