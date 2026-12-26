@@ -1,0 +1,354 @@
+/* Jar of notes on the desk, left of the laptop. Its base stands at
+   about y 440 of the 1728x510 room art, a little behind the laptop's
+   front. The jar is a button when notes can be left, a plain picture
+   when they can't. */
+.note-jar {
+  position: absolute;
+  left: 0.8%;
+  top: 54.8%;
+  width: 10.4%;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  pointer-events: none;
+}
+
+.note-jar--open {
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.note-jar__art {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  transform-origin: 43% 88%;
+  transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.note-jar--open:hover .note-jar__art,
+.note-jar--open:focus-visible .note-jar__art {
+  transform: rotate(-4deg) scale(1.04);
+}
+
+.note-jar--open:focus-visible {
+  outline: 2px solid #ff9fc4;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* The label wrapped round the glass: how many notes have been left.
+   It is part of the jar's drawing, so it tilts and scales with it. */
+.note-jar__label-text {
+  font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  font-weight: 700;
+  fill: #1f1218;
+}
+
+.note-jar__label-edge {
+  fill: none;
+  stroke: #f1eef4;
+  stroke-opacity: 0.7;
+  stroke-width: 0.8;
+}
+
+.note-jar__label-shade {
+  fill: none;
+  stroke: #14060c;
+  stroke-opacity: 0.45;
+  stroke-width: 1.2;
+}
+
+.note-jar__label-tall {
+  display: none;
+}
+
+.note-jar__pool {
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
+}
+
+.note-jar--open:hover .note-jar__pool {
+  opacity: 0.55;
+}
+
+.note-jar__wire {
+  fill: none;
+  stroke: #7a3350;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+
+.note-jar__wire--back {
+  opacity: 0.45;
+}
+
+.note-jar__bulb {
+  animation: jar-twinkle 2.8s ease-in-out infinite;
+}
+
+.note-jar--open:hover .note-jar__bulb {
+  animation-duration: 0.9s;
+}
+
+@keyframes jar-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* a note just dropped in: falls from the jar's mouth onto the pile */
+.note-jar__slip--falling {
+  animation: jar-slip-fall 0.9s cubic-bezier(0.45, 0, 0.6, 1.25) both;
+}
+
+@keyframes jar-slip-fall {
+  0% {
+    transform: translateY(-78px) rotate(-50deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* ---------- the slip a visitor writes on ---------- */
+.note-slip {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(10, 2, 6, 0.74);
+  backdrop-filter: blur(3px);
+  animation: note-slip-dim 0.2s ease both;
+}
+
+@keyframes note-slip-dim {
+  from {
+    opacity: 0;
+  }
+}
+
+.note-slip__paper {
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 380px);
+  padding: 30px 26px 20px;
+  background: linear-gradient(160deg, #fff0f5, #ffc8db);
+  color: #3b1022;
+  border-radius: 3px 3px 22px 3px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6), 0 0 34px rgba(255, 111, 168, 0.35);
+  rotate: -2deg;
+  animation: note-slip-in 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+/* a strip of tape holding it up */
+.note-slip__paper::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -11px;
+  width: 104px;
+  height: 24px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+@keyframes note-slip-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.92);
+  }
+}
+
+/* sent: the slip folds up and falls away toward the jar */
+.note-slip__paper.is-dropping {
+  animation: note-slip-drop 0.65s cubic-bezier(0.5, 0, 0.9, 0.5) both;
+}
+
+@keyframes note-slip-drop {
+  30% {
+    transform: scale(0.8, 0.42) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-30vw, 46vh) scale(0.1, 0.06) rotate(-40deg);
+    opacity: 0;
+  }
+}
+
+.note-slip__close {
+  position: absolute;
+  right: 6px;
+  top: 4px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: none;
+  color: #7a2f4c;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.note-slip__close:hover {
+  color: #3b1022;
+}
+
+.note-slip__title {
+  font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  /* room on the right for the close button */
+  margin: 0 20px 12px 0;
+  font-size: 26px;
+  white-space: nowrap;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.note-slip__text {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 2px;
+  border: 0;
+  resize: none;
+  /* ruled lines, one per line of handwriting */
+  background: repeating-linear-gradient(to bottom, transparent 0 31px, rgba(122, 47, 76, 0.28) 31px 32px);
+  color: #3b1022;
+  font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.note-slip__text:focus {
+  outline: none;
+}
+
+.note-slip__text:focus-visible {
+  box-shadow: 0 0 0 2px rgba(255, 111, 168, 0.55);
+  border-radius: 2px;
+}
+
+/* off the page: people never see it, form-filling bots do */
+.note-slip__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.note-slip__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.note-slip__count {
+  font-family: var(--font-mono, monospace);
+  font-size: 11.5px;
+  color: #8a3c5a;
+}
+
+.note-slip__send {
+  padding: 4px 20px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: #3b1022;
+  color: #fff0f5;
+  font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  font-size: 23px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.note-slip__send:hover:not(:disabled) {
+  background: #c2336f;
+  transform: translateY(-1px);
+}
+
+.note-slip__send:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.note-slip__close:focus-visible,
+.note-slip__send:focus-visible {
+  outline: 2px solid #c2336f;
+  outline-offset: 2px;
+}
+
+.note-slip__status:empty {
+  display: none;
+}
+
+.note-slip__status {
+  margin: 8px 0 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  color: #8a3c5a;
+}
+
+@media (max-width: 820px) {
+  /* the laptop is out of the room strip here, the hamster's wheel has
+     the book stack and the brain jar has the scale, so the notes jar
+     stands on the desk in front of the books (its glass is centred on
+     about x 1040 of the 1728x510 art, its base at about y 478) */
+  .note-jar {
+    left: 56.4%;
+    top: 61.1%;
+    width: 10.5%;
+  }
+
+  /* the jar is small here, so the label takes two lines of bigger letters */
+  .note-jar__label-wide {
+    display: none;
+  }
+
+  .note-jar__label-tall {
+    display: inline;
+  }
+
+  /* 16px or more, so phones don't zoom the page when the box is tapped */
+  .note-slip__text {
+    font-size: 22px;
+  }
+
+  .note-slip__title {
+    font-size: min(26px, 6.3vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note-jar__bulb,
+  .note-jar__slip--falling,
+  .note-slip,
+  .note-slip__paper,
+  .note-slip__paper.is-dropping {
+    animation: none;
+  }
+
+  .note-jar__art {
+    transition: none;
+  }
+}
