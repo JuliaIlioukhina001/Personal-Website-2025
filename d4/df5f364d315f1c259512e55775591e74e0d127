@@ -1,0 +1,25 @@
+src/components/home/Terminal.js
+  s_d368ae0fff031f::t_e2169a3823f9b9 22
+  s_d368ae0fff031f::t_fe036639443337 17,28-42,45,48,52-58
+  s_d368ae0fff031f::t_23ef9cd1d67fb7 43,46,65-68,70,75,77,80,97-110,113-114,116,118-133
+  s_d368ae0fff031f::t_eb0b47eaa2813d 1-3,16,19-21,23-25,27,44,47,49,60-64,69,71-74,76,78-79,81-96,111-112,115,117,134-138
+  s_d368ae0fff031f::t_e330f8db339a78 4-15,18
+  s_d368ae0fff031f::t_41a00dd8b5e717 26
+  s_d368ae0fff031f::t_b7172365e7bb59 50-51,59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d4df5f364d315f1c259512e55775591e74e0d127",
+  "prompts": {},
+  "sessions": {
+    "s_d368ae0fff031f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea1a9fc4-8a8a-45d2-a374-68209b1c1926",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "JuliaIlioukhina001 <jilioukhina@gmail.com>"
+    }
+  }
+}
