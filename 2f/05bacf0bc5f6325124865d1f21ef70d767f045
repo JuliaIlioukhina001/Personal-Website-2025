@@ -1,0 +1,45 @@
+src/data/projects.js
+  s_d368ae0fff031f::t_f807533155703a 64,69
+  s_d368ae0fff031f::t_40092f63bacb62 3,6-7,23-26
+  s_d368ae0fff031f::t_73e262b5b538bb 33
+  s_d368ae0fff031f::t_aee4e3bc585f16 74,80,82-84
+  s_d368ae0fff031f::t_a1a7dbd5e0cad5 75-79,81
+  s_d368ae0fff031f::t_d948d8cead1c96 39
+  s_d368ae0fff031f::t_801a8349042a68 62-63,66-68,71
+  s_d368ae0fff031f::t_48d11f4314cb09 102
+  s_d368ae0fff031f::t_9eae403c956be3 17,20-21,27-28,31-32,34-38,42-44
+  s_d368ae0fff031f::t_16981774243d77 70
+  s_d368ae0fff031f::t_621c4b6faa7c77 22
+  s_d368ae0fff031f::t_bfa7931ab9a31f 49-50,52-53,55-56
+  s_d368ae0fff031f::t_3f264427dc7191 85,90
+  s_d368ae0fff031f::t_37aeec64d544cd 54,57-61
+  s_d368ae0fff031f::t_62a2395021a559 4-5
+  s_d368ae0fff031f::t_60d1774633f759 95-96
+  s_d368ae0fff031f::t_909699aa5491d1 87-89,91
+  s_d368ae0fff031f::t_0ebcdc4c4c1ff4 65,106
+  s_d368ae0fff031f::t_2d227db8db0086 108-109,111
+  s_d368ae0fff031f::t_318d8e5dbbd425 1-2,12-16,18-19,29-30,40-41,45-48,51,92-94,97,112-116
+  s_d368ae0fff031f::t_d392053a438ef8 103-105,107
+  s_d368ae0fff031f::t_8d4cb91d1d8fa7 110
+  s_d368ae0fff031f::t_9480fb2bb766ab 8-11
+  s_d368ae0fff031f::t_41d852739eee47 86
+  s_d368ae0fff031f::t_7db773c0b3b9ab 98,100-101
+  s_d368ae0fff031f::t_339a4ced15ea39 99
+  s_d368ae0fff031f::t_309a23a924a5f9 72-73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2f05bacf0bc5f6325124865d1f21ef70d767f045",
+  "prompts": {},
+  "sessions": {
+    "s_d368ae0fff031f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea1a9fc4-8a8a-45d2-a374-68209b1c1926",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "JuliaIlioukhina001 <jilioukhina@gmail.com>"
+    }
+  }
+}
