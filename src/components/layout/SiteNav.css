@@ -1,0 +1,485 @@
+/* The new site nav: a ceiling panel across the top of the page.
+   --nav-h is the full height of the panel art (bar plus the fixtures
+   hanging under it); the bar itself is the top ~51% of that. Pages
+   that hang things from the fixtures read the same variable. */
+:root {
+  --nav-h: max(8.68vw, 104px);
+  --nav-bar-h: calc(var(--nav-h) * 0.513);
+}
+
+.site-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-h);
+  z-index: 30;
+  pointer-events: none; /* only the bar's contents take clicks */
+}
+
+.site-nav__panel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.site-nav__bar-shape {
+  fill: url(#navMetal);
+}
+
+.site-nav__bar-sheen {
+  fill: url(#navSheen);
+}
+
+.site-nav__beams {
+  fill: url(#navBeam);
+}
+
+.site-nav__fixtures path {
+  fill: url(#navHousing);
+  stroke: rgba(165, 150, 158, 0.55);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.site-nav__lips {
+  fill: none;
+  stroke: rgba(255, 233, 241, 0.55);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.site-nav__wells rect {
+  fill: #040304;
+  stroke: rgba(120, 108, 115, 0.6);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.site-nav__slats {
+  fill: none;
+  stroke: rgba(150, 136, 144, 0.4);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.site-nav__seam {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.7);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.site-nav__seam-light {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.site-nav__rim {
+  fill: none;
+  stroke: url(#navRim);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.site-nav__rim--inner {
+  stroke-width: 1;
+  opacity: 0.4;
+}
+
+.site-nav__rivet circle {
+  fill: #3a333b;
+  stroke: rgba(0, 0, 0, 0.7);
+  stroke-width: 0.6;
+}
+
+.site-nav__rivet .site-nav__rivet-glint {
+  fill: rgba(255, 255, 255, 0.55);
+  stroke: none;
+}
+
+.site-nav__lights {
+  fill: url(#navLens);
+}
+
+/* Vines on the ship, drawn over everything else in the bar. Each
+   length is its own drawing, so it keeps its shape whatever the screen;
+   the stylesheet lays it onto the bar. The bar's slanted end runs from
+   6.944% across at the top to 13.9% across at the bar's lower edge. */
+.nav-vines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.nav-vine {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.4));
+  transition: filter 0.4s ease;
+}
+
+/* up the slanted end: as long as the slant, turned to lie along it */
+.nav-vine--slant {
+  top: 0;
+  left: 6.944%;
+  width: 8.3vw;
+  width: hypot(6.944vw, var(--nav-bar-h));
+  aspect-ratio: 142 / 32;
+  transform-origin: 0 50%;
+  translate: 0 -50%;
+  rotate: 32.7deg;
+  rotate: atan2(var(--nav-bar-h), 6.944vw);
+}
+
+.nav-vine--slant.is-right {
+  left: 93.056%;
+  rotate: 147.3deg;
+  /* the same slope, run the other way (written without calc(): the build's
+     CSS minifier cannot read a calc() with atan2() inside) */
+  rotate: atan2(var(--nav-bar-h), -6.944vw);
+  scale: 1 -1;
+}
+
+/* along the whole lower rim, from one corner to the other: a row of
+   equal lengths, sitting on the rim's line */
+.nav-vine-rim {
+  position: absolute;
+  top: var(--nav-bar-h);
+  left: 13.9%;
+  right: 13.9%;
+  display: flex;
+  translate: 0 calc(-50% + 3px);
+}
+
+.nav-vine--rim {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  aspect-ratio: 150 / 28;
+}
+
+.nav-vine__reach {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 17;
+  stroke-linecap: butt;
+  pointer-events: stroke;
+}
+
+.nav-vine__stem {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.nav-vine__leaf {
+  fill: #000;
+  stroke: #fff;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.nav-vine__bloom ellipse {
+  fill: #fff;
+  stroke: #000;
+  stroke-width: 0.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.nav-vine__eye {
+  fill: #000;
+}
+
+.nav-vine__bud {
+  fill: #fff;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Blooming: once the pointer has passed over a length (or a finger has
+   tapped it), its flowers swell and turn pink one after another and its
+   buds open, and they stay that way. */
+.nav-vine__bloom,
+.nav-vine__bud {
+  transition: scale 0.5s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+.nav-vine__bloom ellipse,
+.nav-vine__bud,
+.nav-vine__eye {
+  transition: fill 0.45s ease, scale 0.5s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+.nav-vine.is-bloomed {
+  filter: drop-shadow(0 0 5px rgba(255, 111, 168, 0.85));
+}
+
+.nav-vine.is-bloomed .nav-vine__bloom {
+  scale: 1.5;
+  transition-delay: calc(var(--n) * 70ms);
+}
+
+.nav-vine.is-bloomed .nav-vine__bloom ellipse {
+  fill: #ff6fa8;
+  transition-delay: calc(var(--n) * 70ms);
+}
+
+.nav-vine.is-bloomed .nav-vine__eye {
+  fill: #fff2c2;
+  transition-delay: 0.1s;
+}
+
+.nav-vine.is-bloomed .nav-vine__bud {
+  fill: #ff9cc3;
+  scale: 1.9;
+  transition-delay: calc(var(--n) * 70ms + 120ms);
+}
+
+@media (max-width: 1100px) {
+  .nav-vine--rim:nth-child(n + 7) {
+    display: none;
+  }
+}
+
+/* Small screens have no slanted bar: the vine just runs along the whole
+   bottom edge. */
+@media (max-width: 820px) {
+  .nav-vine__stem,
+  .nav-vine__leaf {
+    stroke-width: 1;
+  }
+
+  .nav-vine--slant,
+  .nav-vine--rim:nth-child(n + 5) {
+    display: none;
+  }
+
+  .nav-vine-rim {
+    left: 0;
+    right: 0;
+    translate: 0 -50%;
+  }
+}
+
+.site-nav__bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-bar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  /* left: the logo starts just inside the bar's slanted end */
+  padding: 0 13.2% calc(var(--nav-bar-h) * 0.1) 14.4%;
+  pointer-events: auto;
+  color: var(--ink);
+  font-family: var(--font-serif);
+}
+
+.site-nav__brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.site-nav__home {
+  display: flex;
+  align-items: center;
+  line-height: 0;
+}
+
+/* The Julia language dots, the same height as the Waterloo sign */
+.site-nav .julia-dots {
+  height: calc(var(--nav-h) * 0.28);
+  width: auto;
+  flex: none;
+  /* the turn itself is set from SiteNav.js, one more third per hover;
+     it pivots on the middle of the three dots, not of the box */
+  transform-origin: 50% 57.6%;
+  transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.site-nav__divider {
+  width: 1px;
+  height: calc(var(--nav-h) * 0.2);
+  margin: 0 calc(var(--nav-h) * 0.12);
+  background: rgba(255, 255, 255, 0.55);
+  flex: none;
+}
+
+/* The original spinning Waterloo sign (spin + hover peek from App.css) */
+.site-nav .uw-logo-wrapper {
+  align-items: center;
+  flex: none;
+}
+
+.site-nav .uw-logo {
+  height: calc(var(--nav-h) * 0.28);
+  left: 0;
+  margin: 0;
+}
+
+.site-nav__right {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.2vw, 40px);
+}
+
+/* The page links sit in the middle of the ship, each one a button. */
+.site-nav__links {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - var(--nav-bar-h) * 0.07);
+  translate: -50% -50%;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.1vw, 20px);
+}
+
+.site-nav__link {
+  position: relative;
+  padding: 0.3em 1.05em 0.34em;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 8px rgba(0, 0, 0, 0.55);
+  color: var(--ink);
+  font-size: clamp(15px, 1.2vw, 21px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, translate 0.2s ease;
+}
+
+/* under the pointer it lights up and lifts, like a button being offered */
+.site-nav__link:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #0b090c;
+  translate: 0 -1px;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.6), 0 0 26px rgba(255, 190, 215, 0.4);
+}
+
+.site-nav__link:active {
+  translate: 0 1px;
+}
+
+/* the page you are on: lit, but not as bright as a button being pressed */
+.site-nav__link.is-active:not(:hover) {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 12px rgba(255, 255, 255, 0.45), 0 0 22px rgba(255, 190, 215, 0.35);
+}
+
+.site-nav__link:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+}
+
+/* The original eyes, sitting at the end of the bar */
+.site-nav .xeyes-container {
+  margin: 0;
+  transform: translateY(5px) scale(0.86);
+  transform-origin: center;
+  flex: none;
+}
+
+/* Small screens: no ceiling art, just a compact two-row bar: the logo,
+   the Waterloo sign and the eyes across the top, the page links under
+   them */
+@media (max-width: 820px) {
+  :root {
+    --nav-h: 108px;
+    --nav-bar-h: 108px;
+  }
+
+  .site-nav {
+    background: linear-gradient(#050405, #121013);
+    border-bottom: 1px solid rgba(150, 136, 144, 0.55);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  }
+
+  .site-nav__panel {
+    display: none;
+  }
+
+  .site-nav__bar {
+    flex-flow: row wrap;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    gap: 10px 0;
+    padding: 8px 14px 10px;
+  }
+
+  .site-nav .julia-dots {
+    height: 32px;
+  }
+
+  .site-nav__divider {
+    height: 22px;
+    margin: 0 14px;
+  }
+
+  .site-nav .uw-logo {
+    height: 32px;
+  }
+
+  /* the eyes follow the sign in the top row, after a second divider */
+  .site-nav__right {
+    order: 2;
+    gap: 0;
+  }
+
+  .site-nav__right::before {
+    content: '';
+    width: 1px;
+    height: 22px;
+    margin: 0 14px;
+    background: rgba(255, 255, 255, 0.55);
+  }
+
+  .site-nav__links {
+    order: 3;
+    flex: 0 0 100%;
+    position: static;
+    translate: none;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .site-nav__link {
+    font-size: 16px;
+  }
+
+  /* smaller than on a wide screen; the margins take back the room the
+     shrunken eyes no longer fill */
+  .site-nav .xeyes-container {
+    display: flex;
+    margin: 0 -8px;
+    transform: translateY(4px) scale(0.72);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav__link {
+    transition: none;
+  }
+}
