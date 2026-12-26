@@ -17,7 +17,7 @@ const PROJECTS = [
     photos: true,
     entries: [
       {
-        title: 'Hack the North',
+        title: 'Hack the North Organizer',
         when: 'Feb 2026 – Oct 2026',
         note: 'Partnerships coordinator. Helped raise a record $x,xxx,xxx, MCed ceremonies, VC partnerships lead, and decor squad.',
         href: 'https://hackthenorth.com/',
