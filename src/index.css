@@ -1,3 +1,19 @@
+:root {
+  /* shared tokens for the redesign */
+  --font-serif: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --pink: #ff6fa8;
+  --pink-soft: #f7a8c6;
+  --ink: #f6eef2;
+}
+
+/* Keep room for the scrollbar on every page, whether or not the page
+   is long enough to need one: otherwise the header shifts sideways when
+   going between a page that scrolls and one that does not. */
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
