@@ -1,0 +1,25 @@
+src/pages/Projects.js
+  s_d368ae0fff031f::t_21e8ff9c89dd0b 61,65,71,73-79,81-87,92
+  s_d368ae0fff031f::t_9480fb2bb766ab 18-19
+  s_d368ae0fff031f::t_16cc0b608e7050 2,4-6,11-17,55-59,64,66-70,93-98
+  s_d368ae0fff031f::t_40092f63bacb62 20,41-54
+  s_d368ae0fff031f::t_af89878d8a1649 1,3,7-10,62-63,88-91
+  s_d368ae0fff031f::t_9eae403c956be3 21-40,72,80
+  s_d368ae0fff031f::t_60d1774633f759 60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e2b20c483b32c1c797008bf7d5725bba29aecd63",
+  "prompts": {},
+  "sessions": {
+    "s_d368ae0fff031f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea1a9fc4-8a8a-45d2-a374-68209b1c1926",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "JuliaIlioukhina001 <jilioukhina@gmail.com>"
+    }
+  }
+}
