@@ -377,8 +377,10 @@ body {
   align-items: flex-end;
 }
 
-/* Hovering the spinning sign stops it and peeks the campus photo */
-.uw-logo-wrapper:hover .uw-logo {
+/* Hovering the spinning sign stops it and peeks the campus photo.
+   The stop follows the photo (a class, not :hover): on a phone :hover
+   sticks after a tap and the sign would never spin again. */
+.uw-logo-wrapper.is-peeking .uw-logo {
   animation: none;
 }
 
