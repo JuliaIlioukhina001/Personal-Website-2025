@@ -1,0 +1,26 @@
+src/components/home/HamsterWheel.css
+  s_d368ae0fff031f::t_2b3bb1c27d557c 156-157,161-162,166-167,173,182-183,186-187,189,192,213-214,253,256,259-260,262-263,265
+  s_d368ae0fff031f::t_16b5d7551ae1a6 179-181,184-185,188,190-191,193,196-212,215-217,221-231,234-237,241-249,254-255,269,278-279,292,294-296,299-300,303-306,309-312
+  s_d368ae0fff031f::t_207c548c2cfeaf 293
+  s_d368ae0fff031f::t_b3da9f8d7fd595 252,332
+  s_d368ae0fff031f::t_3ffbe51b60c4bc 301-302
+  s_d368ae0fff031f::t_fa084d73eb147b 4-12,25-155,158-160,163-165,168-170,175-178,218-220,232-233,238-240,266-268,270-277,280-291,297-298,307-308,313-331,334-418
+  s_d368ae0fff031f::t_1881c644b9bc5f 1-3,13-24,171-172,174
+  s_d368ae0fff031f::t_e205aa032f7a4d 194-195,250-251,257-258,261,264,333
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "636068d662c88ca80c9195fedd1861db950d1a9d",
+  "prompts": {},
+  "sessions": {
+    "s_d368ae0fff031f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea1a9fc4-8a8a-45d2-a374-68209b1c1926",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "JuliaIlioukhina001 <jilioukhina@gmail.com>"
+    }
+  }
+}
