@@ -7,7 +7,7 @@ import './SleepingBear.css';
 // lines show. He breathes gently, with Zzz floating above his head.
 const SleepingBear = () => (
   <div className="sleeping-bear" aria-hidden="true">
-    <img className="bear-img" src="/images/sleeping-bear.png" alt="" />
+    <img className="bear-img" src="/images/sleeping-bear.png" alt="" width="1448" height="1086" />
     <span className="bear-eye" />
     <span className="bear-z bear-z1">z</span>
     <span className="bear-z bear-z2">z</span>

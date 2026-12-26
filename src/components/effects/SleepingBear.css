@@ -54,26 +54,35 @@
 
 /* The drawing is white-on-black: screen blending drops the black so
    only the lines show. In the source image the bear's belly sits at
-   ~70.5% of the height, so the image is shifted down until the belly
-   rests exactly on the container bottom (the divider line). */
+   ~70.5% of the height, so the image hangs below the container by the
+   other 29.5% and the belly rests exactly on the container bottom (the
+   divider line).
+
+   All of it is in px, worked out from the 210px box and the 1448x1086
+   drawing (157.5px tall here). It used to be a 29.5% shift inside the
+   breathing animation; a phone that starts that animation before the
+   picture has arrived measures 29.5% of nothing, and he hovers above
+   the line until the page is scrolled. */
 .bear-img {
   position: absolute;
-  bottom: 0;
+  bottom: -46.46px;
   left: 0;
   width: 100%;
+  height: auto;
+  aspect-ratio: 1448 / 1086;
   mix-blend-mode: screen;
-  transform: translateY(29.5%) scaleY(1);
-  transform-origin: 50% 70.5%;
+  transform: scaleY(1);
+  transform-origin: 105px 111.04px;
   animation: bear-breathe 3.2s ease-in-out infinite;
 }
 
 /* Belly rises and falls */
 @keyframes bear-breathe {
   0%, 100% {
-    transform: translateY(29.5%) scaleY(1);
+    transform: scaleY(1);
   }
   50% {
-    transform: translateY(29.5%) scaleY(1.1);
+    transform: scaleY(1.1);
   }
 }
 
