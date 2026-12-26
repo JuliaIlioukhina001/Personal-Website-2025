@@ -1,0 +1,418 @@
+/* The hamster's wheel and the LED string it powers, laid over the whole
+   room: one drawing for the lights, in the room art's coordinates
+   (1728x510), and a small one for the wheel. Only the
+   hamster takes clicks; the rest lets them through to what is beneath.
+   --power (0.22 to 1) is set from HamsterWheel.js: how fast the wheel
+   is turning, which is how bright the LEDs are. */
+.hamster-rig {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  --power: 1;
+}
+
+.hamster-rig svg {
+  position: absolute;
+  overflow: visible;
+}
+
+.hamster-rig__leds {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- LED string ---------- */
+.led-string__wire {
+  fill: none;
+  stroke: #5e2239;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+
+.led-string__tape {
+  fill: rgba(255, 255, 255, 0.28);
+}
+
+.led-stop--pink {
+  stop-color: #ff4f96;
+}
+
+.led-stop--white {
+  stop-color: #ffe3ee;
+}
+
+.led-stop--lilac {
+  stop-color: #c79bff;
+}
+
+.led__glow {
+  opacity: var(--power);
+}
+
+.led__cap {
+  fill: #2b0d18;
+}
+
+.led__bulb {
+  opacity: calc(0.25 + 0.75 * var(--power));
+}
+
+.led__bulb--pink {
+  fill: #ff9cc4;
+}
+
+.led__bulb--white {
+  fill: #fff6fa;
+}
+
+.led__bulb--lilac {
+  fill: #e3ccff;
+}
+
+/* power is failing: every bulb stutters to its own beat
+   (each bulb's own speed and offset are set inline) */
+.is-tired .led {
+  animation-name: led-flicker;
+  animation-timing-function: steps(1, end);
+  animation-iteration-count: infinite;
+}
+
+@keyframes led-flicker {
+  0% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 0.15;
+  }
+  31% {
+    opacity: 0.85;
+  }
+  47% {
+    opacity: 0.05;
+  }
+  58% {
+    opacity: 0.6;
+  }
+  74% {
+    opacity: 0.2;
+  }
+  86% {
+    opacity: 1;
+  }
+}
+
+/* ---------- wheel ---------- */
+.hamster {
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hamster__hit {
+  fill: transparent;
+}
+
+.hamster:focus-visible .hamster__hit {
+  stroke: #ff9fc4;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.hamster__shadow {
+  fill: rgba(10, 2, 6, 0.55);
+}
+
+.hamster__stand {
+  fill: none;
+  stroke: #3a1220;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.hamster__belt {
+  stroke: #2b0d18;
+  stroke-width: 1;
+  stroke-dasharray: 2 1.5;
+}
+
+.hamster__dynamo {
+  fill: #3a1220;
+  stroke: #ff9fc4;
+  stroke-opacity: 0.7;
+  stroke-width: 0.9;
+}
+
+.hamster__bolt {
+  fill: #ffd76a;
+  opacity: calc(0.3 + 0.7 * var(--power));
+}
+
+.hamster__rim {
+  fill: none;
+  stroke: #ffe3ee;
+  stroke-width: 2;
+}
+
+.hamster__rim--inner {
+  stroke-opacity: 0.75;
+  stroke-width: 1.1;
+}
+
+.hamster__rungs {
+  stroke: #ffe3ee;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.hamster__roller {
+  fill: #3a1220;
+  stroke: #ffe3ee;
+  stroke-opacity: 0.8;
+  stroke-width: 1;
+}
+
+/* ---------- hamster ---------- */
+/* a winter white dwarf hamster: grey back, white belly, thin soft line */
+.hamster__belly {
+  fill: #f6f2ee;
+}
+
+.hamster__coat {
+  fill: url(#hamsterCoat);
+}
+
+.hamster__dorsal {
+  fill: none;
+  stroke: #4b4650;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.hamster__under {
+  fill: #cbc4c2;
+  opacity: 0.85;
+}
+
+.hamster__ticks {
+  fill: none;
+  stroke: #605b66;
+  stroke-width: 0.55;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.hamster__ticks.is-pale {
+  stroke: #d6d0d0;
+}
+
+.hamster__line {
+  fill: none;
+  stroke: #37313a;
+  stroke-width: 0.75;
+  stroke-linejoin: round;
+}
+
+.hamster__ear {
+  fill: #8b8691;
+  stroke: #37313a;
+  stroke-width: 0.7;
+}
+
+.hamster__ear.is-far {
+  fill: #625d68;
+}
+
+.hamster__ear-in {
+  fill: #d59aa8;
+}
+
+.hamster__tail {
+  fill: #d9b3bb;
+  stroke: #37313a;
+  stroke-width: 0.6;
+}
+
+.hamster__nose {
+  fill: #e98aa0;
+}
+
+.hamster__whiskers {
+  fill: none;
+  stroke: #f5f1f4;
+  stroke-width: 0.4;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.hamster__smile {
+  fill: none;
+  stroke: #37313a;
+  stroke-width: 0.6;
+  stroke-linecap: round;
+}
+
+/* speed lines: only there while the wheel is really turning */
+.hamster__whoosh {
+  fill: none;
+  stroke: #ffe3ee;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  opacity: calc((var(--power) - 0.5) * 1.6);
+}
+
+.hamster__eye {
+  fill: #130c11;
+}
+
+.hamster__glint {
+  fill: #fff;
+}
+
+.hamster__squint {
+  fill: none;
+  stroke: #130c11;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hamster__mouth {
+  fill: #5a1630;
+}
+
+.hamster__tongue {
+  fill: #ff7fae;
+}
+
+/* legs: white fur like the belly, bare pink feet; the far pair in shadow */
+.hamster__paw {
+  fill: #f0ebe8;
+  stroke: #37313a;
+  stroke-width: 0.6;
+}
+
+.hamster__paw.is-far {
+  fill: #aaa5ad;
+}
+
+.hamster__foot {
+  fill: #f1a9b9;
+  stroke: #37313a;
+  stroke-width: 0.55;
+}
+
+.hamster__foot.is-far {
+  fill: #c98b9c;
+}
+
+.hamster__puffs circle {
+  fill: #fff;
+  opacity: 0;
+}
+
+.hamster__sweat {
+  fill: #bfe6ff;
+  opacity: 0;
+}
+
+/* running, he shows a round eye and a shut mouth ... */
+.hamster__squint,
+.hamster__mouth,
+.hamster__tongue {
+  opacity: 0;
+}
+
+/* ... out of breath, the eye squeezes shut, the mouth hangs open, the
+   cheeks flush, his sides heave, and puffs of breath drift off */
+.is-tired .hamster__eyes,
+.is-tired .hamster__smile {
+  opacity: 0;
+}
+
+.is-tired .hamster__squint,
+.is-tired .hamster__mouth,
+.is-tired .hamster__tongue {
+  opacity: 1;
+}
+
+.hamster__breath {
+  transform-box: fill-box;
+  transform-origin: 40% 100%;
+}
+
+.is-tired .hamster__breath {
+  animation: hamster-pant 0.34s ease-in-out infinite alternate;
+}
+
+@keyframes hamster-pant {
+  from {
+    transform: scale(1, 1);
+  }
+  to {
+    transform: scale(1.035, 0.93);
+  }
+}
+
+.is-tired .hamster__puffs circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hamster-puff 0.68s ease-out infinite;
+}
+
+.is-tired .hamster__puffs circle:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.is-tired .hamster__puffs circle:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+@keyframes hamster-puff {
+  0% {
+    opacity: 0;
+    transform: translate(-4px, 3px) scale(0.4);
+  }
+  30% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(5px, -5px) scale(1.15);
+  }
+}
+
+.is-tired .hamster__sweat {
+  animation: hamster-sweat 1.3s ease-in infinite;
+}
+
+@keyframes hamster-sweat {
+  0% {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  25% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-3px, 9px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-tired .led,
+  .is-tired .hamster__breath,
+  .is-tired .hamster__puffs circle,
+  .is-tired .hamster__sweat {
+    animation: none;
+  }
+
+  .is-tired .hamster__puffs circle {
+    opacity: 0.6;
+  }
+}
