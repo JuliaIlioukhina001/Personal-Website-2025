@@ -1,0 +1,33 @@
+src/components/home/Terminal.css
+  s_d368ae0fff031f::t_e330f8db339a78 173-174,176,181-184
+  s_d368ae0fff031f::t_eb0b47eaa2813d 2,12-13,25-29,31-33,35-40,42,44-71,74-76,79,85-86,89-90,92-95,97-107,109-115,117-125,129,131-135,137-142,145-152,169-171,207-225,227-229,231-232,237,239-240,248-258
+  s_d368ae0fff031f::t_8e2556559fa065 175,179
+  s_d368ae0fff031f::t_23ef9cd1d67fb7 1,34,41,43,72-73,77-78,80-84,87-88,96,116,126,130,136,143-144,153-168,238,241,243-247
+  s_d368ae0fff031f::t_e69a0251634898 230,233,235-236,242
+  s_d368ae0fff031f::t_6c9c6ef8844160 15,17
+  s_d368ae0fff031f::t_87729d4d6c8d66 91,108,127-128
+  s_d368ae0fff031f::t_ee4e106a731ebb 14,16,18-21,24,30
+  s_d368ae0fff031f::t_fe036639443337 185-206
+  s_d368ae0fff031f::t_3f17e5f2c13725 234
+  s_d368ae0fff031f::t_feebcdebbbcac3 172,177-178,180
+  s_d368ae0fff031f::t_e1074db4bbffe0 4
+  s_d368ae0fff031f::t_41a00dd8b5e717 3,5-6,10-11
+  s_d368ae0fff031f::t_2d2313c5e7c0a8 7-8,22-23
+  s_d368ae0fff031f::t_6361b78372b27e 9,226
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "454984f46ed49832d6fc8c3480e3b82728edb00d",
+  "prompts": {},
+  "sessions": {
+    "s_d368ae0fff031f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea1a9fc4-8a8a-45d2-a374-68209b1c1926",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "JuliaIlioukhina001 <jilioukhina@gmail.com>"
+    }
+  }
+}
