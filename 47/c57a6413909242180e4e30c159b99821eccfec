@@ -1,0 +1,21 @@
+src/components/layout/GooeyNav.js
+  s_d368ae0fff031f::t_ee09af1db81e03 100-102,123
+  s_d368ae0fff031f::t_8f26d5de0af4ef 15-16
+  s_d368ae0fff031f::t_415b1346b86a1a 145
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "47c57a6413909242180e4e30c159b99821eccfec",
+  "prompts": {},
+  "sessions": {
+    "s_d368ae0fff031f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea1a9fc4-8a8a-45d2-a374-68209b1c1926",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "JuliaIlioukhina001 <jilioukhina@gmail.com>"
+    }
+  }
+}
