@@ -1,0 +1,94 @@
+/* Snapshots pinned to the wall around the sticky note. Sizes inside a
+   photo are in cqw (hundredths of that photo's own width), so the paper
+   border and the pin shrink with the room on a phone. */
+.wall-photos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.wall-photo {
+  position: absolute;
+  container-type: inline-size;
+  rotate: var(--tilt);
+  pointer-events: auto;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.25s ease, rotate 0.25s ease;
+}
+
+.wall-photo__card {
+  position: relative;
+  padding: 6cqw 6cqw 15cqw;
+  border-radius: 2cqw;
+  background: #f3dbe5;
+  box-shadow: 0 3cqw 6cqw rgba(20, 2, 10, 0.55);
+}
+
+.wall-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  /* sit in the room's pink light until someone looks closer */
+  filter: saturate(0.8) brightness(0.9);
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.wall-photo--tall img {
+  aspect-ratio: 3 / 4;
+}
+
+.wall-photo__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #ff6fa8;
+  mix-blend-mode: multiply;
+  opacity: 0.4;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.wall-photo__pin {
+  position: absolute;
+  left: 50%;
+  top: -3cqw;
+  width: 11cqw;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 18%, #ff4f9a 42%, #a3134f 100%);
+  box-shadow: 0 2cqw 3cqw rgba(20, 2, 10, 0.6);
+}
+
+.wall-photo:hover {
+  z-index: 6;
+  scale: 3;
+  rotate: 0deg;
+}
+
+.wall-photo:hover img {
+  filter: none;
+}
+
+.wall-photo:hover .wall-photo__card::after {
+  opacity: 0;
+}
+
+/* on a phone the whole room is shown small, so the photos shrink a
+   little further to leave some wall between them */
+@media (max-width: 820px) {
+  .wall-photo:not(:hover) {
+    scale: 0.72;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall-photo,
+  .wall-photo__card::after {
+    transition: none;
+  }
+}
