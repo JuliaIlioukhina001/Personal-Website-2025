@@ -1,0 +1,19 @@
+src/components/effects/Particles.js
+  s_d368ae0fff031f::t_b51dd91ddc0ac4 101-105,132-136,139-140,144-153,155-160,231-235,244-247,264-265
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2defb29245d9f5ce3145c0e7a01c9c5cdb4a8524",
+  "prompts": {},
+  "sessions": {
+    "s_d368ae0fff031f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea1a9fc4-8a8a-45d2-a374-68209b1c1926",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "JuliaIlioukhina001 <jilioukhina@gmail.com>"
+    }
+  }
+}
