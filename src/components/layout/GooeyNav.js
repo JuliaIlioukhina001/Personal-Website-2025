@@ -12,19 +12,12 @@ const GooeyNav = () => {
   const [isMobile, setIsMobile] = useState(false);
 
   const navItems = [
-    { path: '/', label: 'Professional' },
-    { path: '/blogs', label: 'Thoughts/Blogs' },
-    { path: '/personal', label: 'Personal' },
+    { path: '/', label: 'Home' },
+    { path: '/projects', label: 'Projects' },
   ];
 
   const [activeIndex, setActiveIndex] = useState(() => {
     const currentPath = location.pathname;
-    
-    // Handle blog post routes - if path starts with /blog/, consider it as blogs tab
-    if (currentPath.startsWith('/blog/')) {
-      return 1; // Blogs tab index
-    }
-    
     const index = navItems.findIndex(item => item.path === currentPath);
     return index >= 0 ? index : 0;
   });
@@ -104,6 +97,9 @@ const GooeyNav = () => {
     
     // Use requestAnimationFrame to ensure smooth positioning
     requestAnimationFrame(() => {
+      // The home page has its own header, so this nav can be gone by the
+      // time the frame runs (clicking Home from here unmounts it).
+      if (!containerRef.current || !filterRef.current || !textRef.current) return;
       const containerRect = containerRef.current.getBoundingClientRect();
       const pos = element.getBoundingClientRect();
 
@@ -124,6 +120,7 @@ const GooeyNav = () => {
       
       // Re-enable transitions after positioning
       requestAnimationFrame(() => {
+        if (!filterRef.current || !textRef.current) return;
         filterRef.current.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
         textRef.current.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
       });
@@ -145,13 +142,7 @@ const GooeyNav = () => {
   useEffect(() => {
     const currentPath = location.pathname;
     
-    // Handle blog post routes - if path starts with /blog/, consider it as blogs tab
-    let index;
-    if (currentPath.startsWith('/blog/')) {
-      index = 1; // Blogs tab index
-    } else {
-      index = navItems.findIndex(item => item.path === currentPath);
-    }
+    const index = navItems.findIndex(item => item.path === currentPath);
     
     if (index >= 0) {
       setActiveIndex(index);
