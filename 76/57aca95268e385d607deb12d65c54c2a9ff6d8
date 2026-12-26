@@ -1,0 +1,21 @@
+src/components/effects/SwingBadge.css
+  s_d368ae0fff031f::t_3387bfe30f1a15 106-107
+  s_d368ae0fff031f::t_a99913e4c34673 105
+  s_d368ae0fff031f::t_49f672bc26fbaa 58-67,69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7657aca95268e385d607deb12d65c54c2a9ff6d8",
+  "prompts": {},
+  "sessions": {
+    "s_d368ae0fff031f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea1a9fc4-8a8a-45d2-a374-68209b1c1926",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "JuliaIlioukhina001 <jilioukhina@gmail.com>"
+    }
+  }
+}
