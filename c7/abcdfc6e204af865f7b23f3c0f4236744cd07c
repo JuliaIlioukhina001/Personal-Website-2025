@@ -1,0 +1,21 @@
+src/components/home/JellyPoster.css
+  s_d368ae0fff031f::t_e7813d23ac4c4e 1-11,19,21-45
+  s_d368ae0fff031f::t_5d3d4595ae52e8 46,50-65,72-73,78-80,84-86,88,103-110,134-136,142,145-156,181-182
+  s_d368ae0fff031f::t_fdf9b3759ea1d4 12-18,20,47-49,66-71,74-77,81-83,87,89-102,111-133,137-141,143-144,157-180
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c7abcdfc6e204af865f7b23f3c0f4236744cd07c",
+  "prompts": {},
+  "sessions": {
+    "s_d368ae0fff031f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea1a9fc4-8a8a-45d2-a374-68209b1c1926",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "JuliaIlioukhina001 <jilioukhina@gmail.com>"
+    }
+  }
+}
