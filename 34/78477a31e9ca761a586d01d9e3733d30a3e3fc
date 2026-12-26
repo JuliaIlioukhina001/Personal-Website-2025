@@ -1,0 +1,24 @@
+src/components/home/NoteJar.js
+  s_d368ae0fff031f::t_8abd62b9bfc15e 314-315,356,364
+  s_d368ae0fff031f::t_19868a0a9c228e 17-18,325-328
+  s_d368ae0fff031f::t_0249d2bec96e78 88-134,136,157-163,193-195,368
+  s_d368ae0fff031f::t_c3755b0093340b 1-4,16,19,30,34-35,39,47-87,135,137-156,164-192,196-210,212-258,261,263-281,283-312,316-318,322,342-347,349-354,357-363,365-367,369-371,373,375,377-385
+  s_d368ae0fff031f::t_f131523f68ca5c 282
+  s_d368ae0fff031f::t_277d372df7cf85 5-15,20-29,31-33,36-38,40-46,211,259-260,262,313,319-321,323-324,329-341,348,355,372,374,376
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3478477a31e9ca761a586d01d9e3733d30a3e3fc",
+  "prompts": {},
+  "sessions": {
+    "s_d368ae0fff031f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea1a9fc4-8a8a-45d2-a374-68209b1c1926",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "JuliaIlioukhina001 <jilioukhina@gmail.com>"
+    }
+  }
+}
