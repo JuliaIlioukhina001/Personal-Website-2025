@@ -64,11 +64,6 @@ const PROJECTS = [
         href: 'https://github.com/JuliaIlioukhina001/Mijiji-2025',
         note: 'Built an autonomous marketplace agent using MCP and browser automation to generate listings, post items, and negotiate with buyers; won at HackMIT.',
       },
-      {
-        title: 'Multi-LoRA Inference Scheduling',
-        href: 'https://github.com/JuliaIlioukhina001/multi-LoRA-inference',
-        note: 'Built and benchmarked a simulated multi-LoRA inference scheduler.',
-      },
       { title: 'Compiler', note: 'Compiler for a custom language in Scala, outputting MIPS assembly.' },
       { title: 'Octoproject', note: 'Bluetooth anti-theft system that alerts your phone when your things are touched.' },
       {
