@@ -1,0 +1,21 @@
+src/components/effects/SleepingBear.js
+  s_d368ae0fff031f::t_78a3cb6b953d18 10
+src/components/effects/SleepingBear.css
+  s_d368ae0fff031f::t_e707b3e2d88969 57-65,68,71-72,74-75,82,85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9c29c04c1a81c5c140e805977ac91ff26e5a6902",
+  "prompts": {},
+  "sessions": {
+    "s_d368ae0fff031f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea1a9fc4-8a8a-45d2-a374-68209b1c1926",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "JuliaIlioukhina001 <jilioukhina@gmail.com>"
+    }
+  }
+}
