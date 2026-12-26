@@ -1,0 +1,21 @@
+package.json
+  s_d368ae0fff031f::t_fc8c0912c51426 6
+package-lock.json
+  s_d368ae0fff031f::t_493ada568fb03c 11,74,715,1580,2962-2970,3823,3877,4247,4334,5222,7046,9813,12078,13266,13626,13758,13783,14277,14520,16135,16565,16636,17049
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "44bfb9dacb8b6c33b0a2ebad473ed68e2d84ab10",
+  "prompts": {},
+  "sessions": {
+    "s_d368ae0fff031f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea1a9fc4-8a8a-45d2-a374-68209b1c1926",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "JuliaIlioukhina001 <jilioukhina@gmail.com>"
+    }
+  }
+}
