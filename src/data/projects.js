@@ -66,6 +66,10 @@ const PROJECTS = [
       },
       { title: 'Compiler', note: 'Compiler for a custom language in Scala, outputting MIPS assembly.' },
       { title: 'RAIInet', note: 'C++ recreation of the two-player strategy game of hidden links on an 8×8 board, with text and graphical displays.' },
+      {
+        title: 'CFR Poker Optimization',
+        note: 'Counterfactual Regret Minimization solver that converges on near-optimal strategies for simplified poker.',
+      },
       { title: 'Octoproject', note: 'Bluetooth anti-theft system that alerts your phone when your things are touched.' },
       {
         title: 'Flock $tocks',
@@ -77,7 +81,7 @@ const PROJECTS = [
         href: 'https://github.com/JuliaIlioukhina001/SqWiTs-Game-SheHacks-2025',
         note: 'Squid Game-inspired study app that uses computer vision to punish you for checking your phone; won at SheHacks.',
       },
-      { title: 'Fraud Guardian', note: 'Detects job posting scams from descriptions or screenshots, in English and Spanish.' },
+      { title: 'Fraud Guardian', note: 'Detects job posting scams from descriptions or screenshots.' },
       { title: 'Terra Taskers', note: 'Gamified sustainability: complete weekly eco-tasks and earn crypto rewards; won at Web3Apps.' },
       { title: 'VR Tea with Iroh', note: 'Therapeutic VR tea with Uncle Iroh, where the scene and music adapt to your mood.' },
       { title: 'SocialEye', note: 'Raspberry Pi home security system that sends motion alerts and footage to Discord.' },
@@ -86,21 +90,15 @@ const PROJECTS = [
         href: 'https://github.com/JuliaIlioukhina001/HydroPal-HawkHacks-2024',
         note: 'Computer vision water intake tracker that grows a virtual plant as you drink.',
       },
-      {
-        title: 'Upleafed',
-        note: '3D-printed tree whose leaves turn from red to green as coworkers complete wellness tasks together; won at SHAD.',
-      },
+      { title: 'Upleafed', note: '3D-printed tree whose leaves turn from red to green as tasks on an app are completed.' },
       {
         title: 'Stock Price Prediction',
         note: 'Python LSTM model trained on historical stock prices, with its predictions tested statistically against the real ones.',
       },
-      { title: 'BudgetMaster', note: 'Platform to help university students manage their finances.' },
-      { title: 'NIM', note: 'The game of Nim in Java, against a computer that is guaranteed to win if you go first.' },
-      {
-        title: 'CPAP Redesign',
-        note: 'Studied why sleep apnea patients avoid the CPAP machine and redesigned its mask as thin tubing; silver medal at the York Region Science and Technology Fair.',
-      },
+      { title: 'CPAP Redesign', note: 'Studied why sleep apnea patients avoid the CPAP machine and redesigned its mask.' },
       { title: 'Lawnmower', note: 'Assembled a lawnmower from scratch.' },
+      { title: 'NIM', note: 'The game of Nim in Java, against a computer that is guaranteed to win if you go first.' },
+      { title: 'BudgetMaster', note: 'Platform to help university students manage their finances.' },
     ],
   },
   {
