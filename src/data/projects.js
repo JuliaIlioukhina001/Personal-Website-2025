@@ -110,7 +110,7 @@ const PROJECTS = [
         note: 'Did gymnastics for 15 years and competed at 2 world cups.',
       },
       { title: 'Quant Programs', note: 'Jane Street Insight (2025), SIG Discovery (2024), Jane Street WiSE (2023).' },
-      { title: 'Conferences', note: 'Harvard WeCode, Grace Hopper.' },
+      { title: 'Conferences', note: 'Harvard WeCode, Grace Hopper, YC Startup School.' },
       {
         title: 'Hackathons',
         note: 'HackMIT (x2), Hack the North, SheHacks, Technova, Web3Apps, HawkHacks, Waterloo Design Challenge, SHAD, JamHacks, Build Hackathon (startup accelerator), Waterloo Engineering Competition, Scotiabank Hacks, CxC Datathon, Poke MCP Hackathon.',
