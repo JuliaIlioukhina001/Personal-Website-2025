@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 // how long the photo stays up after a tap, if nothing else closes it
-const TOUCH_PEEK_MS = 3500;
+const TOUCH_PEEK_MS = 1500;
 
 // Hovering the spinning UW sign stops it and peeks the campus photo.
 // The photo is portaled to <body> so it can layer above everything
