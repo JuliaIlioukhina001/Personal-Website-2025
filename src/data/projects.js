@@ -97,7 +97,7 @@ const PROJECTS = [
       },
       { title: 'CPAP Redesign', note: 'Studied why sleep apnea patients avoid the CPAP machine and redesigned its mask.' },
       { title: 'Lawnmower', note: 'Assembled a lawnmower from scratch.' },
-      { title: 'NIM', note: 'The game of Nim in Java, against a computer that is guaranteed to win if you go first.' },
+      { title: 'NIM', note: 'The game of Nim against a computer that is guaranteed to win if you go first.' },
       { title: 'BudgetMaster', note: 'Platform to help university students manage their finances.' },
     ],
   },
